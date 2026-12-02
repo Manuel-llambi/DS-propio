@@ -6,7 +6,8 @@ How this repo reads its design source, and what it has recorded so far.
 [`manifest.json`](./manifest.json) → `sources.main` holds its key, name and URL; everything else
 reads them from there. [`maps/tokens.json`](./maps/tokens.json) records all 183 variables against
 their tokens, and [`maps/components.json`](./maps/components.json) records the four components that
-have a Figma representation (Button, Switch, Input, Combobox) and the five Phosphor icons they use.
+have a Figma representation (Button, Switch, Input, Combobox) and no icons: the design file has none yet, and the icon set is Lucide
+([ADR 0010](../docs/ADR/0010-icons-come-from-lucide.md)).
 
 **Build isolation.** `.figma/` is development-time tooling only: it sits at the repo root outside
 every workspace package, no package source imports from it, and no build target reads it. Nothing

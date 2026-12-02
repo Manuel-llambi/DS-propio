@@ -17,21 +17,23 @@
 //
 // USAGE
 //   Edit SRC / VB / TARGET below, then `node svg-to-figma-path.cjs`.
-//   VB is the source viewBox edge (Phosphor is 256), TARGET the icon rung in px.
+//   VB is the source viewBox edge (Lucide is 24), TARGET the icon rung in px.
+//   Lucide glyphs are STROKES (fill none, stroke-width 2): give the vector a
+//   stroke, not a fill, scaled by TARGET / VB. Only <path> elements convert;
+//   rewrite a <circle>, <rect> or <line> as path data first.
 //   Output: { name: { d, box:{x,y,w,h} } } — inline `d` and `box` into the
 //   figma_execute script that builds the components.
 //
-// Used on 2026-08-24 to bring the 13 shipped Phosphor glyphs into the file.
+// Inherited from the template, where it converted Phosphor glyphs; not yet run in this repo.
 
 // SVG path -> Figma-safe absolute M/L/C/Z, arcs flattened to cubics, scaled to a target box.
 // { name: "<svg path d>" } — paste raw path data here, or point this at a JSON file
-// you extracted (e.g. from node_modules/@phosphor-icons/react/dist/defs/<Name>.es.js,
-// taking the FIRST `d:` after the "regular" weight key).
+// you extracted (e.g. from lucide-react, dist/cjs/lucide-react.js: each icon is
+// `node: [["path", { d: "..." }], ...]`; take every path `d` of the glyph).
 const SRC = {
-  Check:
-    'M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z',
+  Check: 'M20 6 9 17l-5-5',
 };
-const VB = 256,
+const VB = 24,
   TARGET = 20,
   S = TARGET / VB;
 
