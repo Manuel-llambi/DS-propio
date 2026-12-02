@@ -54,7 +54,7 @@ system start at **0007**.
 | [0007](./0007-tokens-are-authored-as-dtcg-json-one-file-per-collection.md)                              | Los tokens se escriben como JSON DTCG 2025.10, un archivo por colección                                                   | Draft    |
 | [0008](./0008-two-token-tiers-semantic-colour-references-primitives.md)                                 | Dos niveles de tokens: el color semántico referencia primitivos, y las rutas reflejan los nombres de Figma                | Draft    |
 | [0009](./0009-tokens-build-to-one-stylesheet-of-custom-properties-and-the-theme-is-a-root-attribute.md) | Los tokens se compilan en una sola stylesheet de custom properties, y el tema es un atributo en el elemento raíz          | Draft    |
-| [0010](./0010-icons-come-from-phosphor.md)                                                              | Los iconos provienen de Phosphor, a través de `@phosphor-icons/react`                                                     | Draft    |
+| [0010](./0010-icons-come-from-lucide.md)                                                                | Los iconos provienen de Lucide, a través de `lucide-react`                                                                | Draft    |
 
 <!-- adr-index:end -->
 

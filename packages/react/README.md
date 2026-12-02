@@ -12,7 +12,7 @@ their stylesheets no longer resolved.
 | Behaviour comes from `@base-ui/react`, re-exported unchanged        | [ADR 0003](../../docs/ADR/0003-the-library-re-exports-base-ui-entry-points-unchanged.md)                                 |
 | Styles are CSS Modules beside the component                         | [ADR 0004](../../docs/ADR/0004-component-styles-are-written-as-css-modules.md)                                           |
 | A stylesheet reads tokens as `var(--ds-…)` and holds no other value | [ADR 0009](../../docs/ADR/0009-tokens-build-to-one-stylesheet-of-custom-properties-and-the-theme-is-a-root-attribute.md) |
-| Icons are Phosphor, imported from `@phosphor-icons/react`           | [ADR 0010](../../docs/ADR/0010-icons-come-from-phosphor.md)                                                              |
+| Icons are Lucide, imported from `lucide-react`                      | [ADR 0010](../../docs/ADR/0010-icons-come-from-lucide.md)                                                                |
 | One folder per component, named after its Base UI entry point       | [ADR 0005](../../docs/ADR/0005-one-folder-per-component-named-after-its-base-ui-entry-point.md)                          |
 | React 18 and 19 are supported as peers                              | `package.json` → `peerDependencies`                                                                                      |
 | The package scope and the CSS / data-attribute prefixes             | `/ds.config.json` — never hard-code                                                                                      |
@@ -149,7 +149,7 @@ Each is a decision that was not made, recorded so it is not mistaken for one.
 - **The focus ring.** `border.focus` at `border-width.2`, offset by `spacing.2` on Button and
   Switch, and drawn over the border on Input and the Combobox field. The offset was chosen here,
   not decided.
-- **Icon weight.** See [ADR 0010](../../docs/ADR/0010-icons-come-from-phosphor.md).
+- **Icon stroke width.** See [ADR 0010](../../docs/ADR/0010-icons-come-from-lucide.md).
 
 ## What is not decided
 
