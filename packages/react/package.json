@@ -1,0 +1,24 @@
+{
+  "name": "@ds/react",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "React component library.",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "peerDependencies": {
+    "react": "^18 || ^19",
+    "react-dom": "^18 || ^19"
+  },
+  "devDependencies": {
+    "@storybook/react-vite": "^9.1.21",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "dependencies": {
+    "@base-ui/react": "^1.9.0"
+  }
+}

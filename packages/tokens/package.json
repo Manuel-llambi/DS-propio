@@ -1,0 +1,7 @@
+{
+  "name": "@ds/tokens",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Design tokens. None exist yet; how tokens are authored is undecided."
+}
