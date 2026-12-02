@@ -1,0 +1,79 @@
+{
+  "name": "ds tokens",
+  "version": "2025.10",
+  "description": "Every single-mode file forms one set; theme is the one modifier and switches the semantic colour roles.",
+  "sets": {
+    "base": {
+      "sources": [
+        {
+          "$ref": "color-primitives.tokens.json"
+        },
+        {
+          "$ref": "spacing.tokens.json"
+        },
+        {
+          "$ref": "size.tokens.json"
+        },
+        {
+          "$ref": "border-width.tokens.json"
+        },
+        {
+          "$ref": "radius.tokens.json"
+        },
+        {
+          "$ref": "opacity.tokens.json"
+        },
+        {
+          "$ref": "font-family.tokens.json"
+        },
+        {
+          "$ref": "font-size.tokens.json"
+        },
+        {
+          "$ref": "line-height.tokens.json"
+        },
+        {
+          "$ref": "font-weight.tokens.json"
+        },
+        {
+          "$ref": "duration.tokens.json"
+        },
+        {
+          "$ref": "z-index.tokens.json"
+        },
+        {
+          "$ref": "breakpoint.tokens.json"
+        },
+        {
+          "$ref": "shadow.tokens.json"
+        }
+      ]
+    }
+  },
+  "modifiers": {
+    "theme": {
+      "description": "Colour theme.",
+      "contexts": {
+        "light": [
+          {
+            "$ref": "color-semantic.light.tokens.json"
+          }
+        ],
+        "dark": [
+          {
+            "$ref": "color-semantic.dark.tokens.json"
+          }
+        ]
+      },
+      "default": "light"
+    }
+  },
+  "resolutionOrder": [
+    {
+      "$ref": "#/sets/base"
+    },
+    {
+      "$ref": "#/modifiers/theme"
+    }
+  ]
+}

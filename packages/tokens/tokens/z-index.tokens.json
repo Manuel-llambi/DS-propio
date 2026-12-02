@@ -1,0 +1,30 @@
+{
+  "z-index": {
+    "$type": "number",
+    "$description": "Stacking order for layered UI. Named by role, not by value. Not applied on the Figma canvas.",
+    "base": {
+      "$value": 0
+    },
+    "raised": {
+      "$value": 10
+    },
+    "sticky": {
+      "$value": 100
+    },
+    "popover": {
+      "$value": 1000
+    },
+    "backdrop": {
+      "$value": 1100
+    },
+    "dialog": {
+      "$value": 1200
+    },
+    "toast": {
+      "$value": 1300
+    },
+    "tooltip": {
+      "$value": 1400
+    }
+  }
+}

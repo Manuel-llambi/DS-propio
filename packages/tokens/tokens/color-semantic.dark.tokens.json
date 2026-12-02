@@ -1,0 +1,182 @@
+{
+  "color": {
+    "$type": "color",
+    "$description": "Semantic colour roles, dark theme. Each value references a primitive; only bg.backdrop is raw, because a reference cannot carry alpha.",
+    "bg": {
+      "default": {
+        "$value": "{color.neutral.1100}"
+      },
+      "subtle": {
+        "$value": "{color.neutral.1000}"
+      },
+      "muted": {
+        "$value": "{color.neutral.900}"
+      },
+      "inverse": {
+        "$value": "{color.neutral.50}"
+      },
+      "backdrop": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [0, 0, 0],
+          "alpha": 0.7,
+          "hex": "#000000"
+        }
+      }
+    },
+    "surface": {
+      "default": {
+        "$value": "{color.neutral.1000}"
+      },
+      "raised": {
+        "$value": "{color.neutral.900}"
+      },
+      "overlay": {
+        "$value": "{color.neutral.900}"
+      }
+    },
+    "text": {
+      "default": {
+        "$value": "{color.neutral.50}"
+      },
+      "muted": {
+        "$value": "{color.neutral.300}"
+      },
+      "subtle": {
+        "$value": "{color.neutral.400}"
+      },
+      "disabled": {
+        "$value": "{color.neutral.700}"
+      },
+      "inverse": {
+        "$value": "{color.neutral.1100}"
+      },
+      "link": {
+        "$value": "{color.primary.300}"
+      }
+    },
+    "border": {
+      "default": {
+        "$value": "{color.neutral.800}"
+      },
+      "subtle": {
+        "$value": "{color.neutral.900}"
+      },
+      "strong": {
+        "$value": "{color.neutral.500}"
+      },
+      "focus": {
+        "$value": "{color.primary.400}"
+      }
+    },
+    "brand": {
+      "default": {
+        "$value": "{color.primary.400}"
+      },
+      "hover": {
+        "$value": "{color.primary.300}"
+      },
+      "active": {
+        "$value": "{color.primary.200}"
+      },
+      "subtle": {
+        "$value": "{color.primary.1000}"
+      },
+      "subtle-hover": {
+        "$value": "{color.primary.900}"
+      },
+      "on": {
+        "$value": "{color.neutral.1100}"
+      },
+      "text": {
+        "$value": "{color.primary.300}"
+      },
+      "border": {
+        "$value": "{color.primary.800}"
+      }
+    },
+    "brand-secondary": {
+      "default": {
+        "$value": "{color.secondary.900}"
+      },
+      "hover": {
+        "$value": "{color.secondary.800}"
+      },
+      "active": {
+        "$value": "{color.secondary.700}"
+      },
+      "subtle": {
+        "$value": "{color.secondary.1100}"
+      },
+      "on": {
+        "$value": "{color.secondary.100}"
+      },
+      "text": {
+        "$value": "{color.secondary.300}"
+      },
+      "border": {
+        "$value": "{color.secondary.800}"
+      }
+    },
+    "success": {
+      "default": {
+        "$value": "{color.green.400}"
+      },
+      "hover": {
+        "$value": "{color.green.300}"
+      },
+      "subtle": {
+        "$value": "{color.green.1100}"
+      },
+      "on": {
+        "$value": "{color.neutral.1100}"
+      },
+      "text": {
+        "$value": "{color.green.300}"
+      },
+      "border": {
+        "$value": "{color.green.800}"
+      }
+    },
+    "danger": {
+      "default": {
+        "$value": "{color.red.400}"
+      },
+      "hover": {
+        "$value": "{color.red.300}"
+      },
+      "subtle": {
+        "$value": "{color.red.1100}"
+      },
+      "on": {
+        "$value": "{color.neutral.1100}"
+      },
+      "text": {
+        "$value": "{color.red.300}"
+      },
+      "border": {
+        "$value": "{color.red.800}"
+      }
+    },
+    "warning": {
+      "default": {
+        "$value": "{color.yellow.400}"
+      },
+      "hover": {
+        "$value": "{color.yellow.300}"
+      },
+      "subtle": {
+        "$value": "{color.yellow.1100}"
+      },
+      "on": {
+        "$value": "{color.neutral.1100}"
+      },
+      "text": {
+        "$value": "{color.yellow.300}"
+      },
+      "border": {
+        "$value": "{color.yellow.800}"
+      }
+    }
+  }
+}

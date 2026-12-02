@@ -21,21 +21,25 @@ Everything is in `tokens/`.
 
 | File                               | Tokens | Type         | Notes                                                         |
 | ---------------------------------- | ------ | ------------ | ------------------------------------------------------------- |
-| `color-primitives.tokens.json`     | 74     | `color`      | Six 12-step ramps, plus white and black                       |
-| `color-semantic.light.tokens.json` | 42     | `color`      | Roles, as references to primitives                            |
-| `color-semantic.dark.tokens.json`  | 42     | `color`      | The same 42 paths, pointed at other steps                     |
-| `spacing.tokens.json`              | 15     | `dimension`  |                                                               |
-| `size.tokens.json`                 | 9      | `dimension`  |                                                               |
-| `border-width.tokens.json`         | 3      | `dimension`  |                                                               |
+| `color-primitives.tokens.json`     | 74     | `color`      | Six 12-step ramps (50–1100), plus white and black             |
+| `color-semantic.light.tokens.json` | 51     | `color`      | Roles, as references to primitives                            |
+| `color-semantic.dark.tokens.json`  | 51     | `color`      | The same 51 paths, pointed at other steps                     |
+| `spacing.tokens.json`              | 18     | `dimension`  |                                                               |
+| `size.tokens.json`                 | 15     | `dimension`  |                                                               |
+| `border-width.tokens.json`         | 4      | `dimension`  |                                                               |
 | `radius.tokens.json`               | 9      | `dimension`  | `full` is 9999px                                              |
 | `opacity.tokens.json`              | 8      | `number`     | 0–1. The Figma variable holds the same value as 0–100         |
-| `font-size.tokens.json`            | 8      | `dimension`  |                                                               |
-| `line-height.tokens.json`          | 7      | `dimension`  | Absolute, in px                                               |
-| `font-weight.tokens.json`          | 3      | `fontWeight` |                                                               |
-| `duration.tokens.json`             | 5      | `duration`   |                                                               |
+| `font-family.tokens.json`          | 2      | `fontFamily` | Inter and Roboto Mono, each with a generic fallback           |
+| `font-size.tokens.json`            | 10     | `dimension`  |                                                               |
+| `line-height.tokens.json`          | 9      | `dimension`  | Absolute, in px                                               |
+| `font-weight.tokens.json`          | 4      | `fontWeight` |                                                               |
+| `duration.tokens.json`             | 6      | `duration`   |                                                               |
+| `z-index.tokens.json`              | 8      | `number`     | Named by role, not by value                                   |
+| `breakpoint.tokens.json`           | 5      | `dimension`  | Named by role, not by value                                   |
+| `shadow.tokens.json`               | 6      | `shadow`     | Effect styles in Figma; no variable can hold a shadow         |
 | `tokens.resolver.json`             | —      | resolver     | Combines the files; `theme` (light, dark) is the one modifier |
 
-A reference is written `{color.blue.800}`. The correspondence to Figma variables is in
+A reference is written `{color.primary.700}`. The correspondence to Figma variables is in
 [`.figma/maps/tokens.json`](../../.figma/maps/tokens.json).
 
 ## Editing
@@ -52,10 +56,7 @@ A reference is written `{color.blue.800}`. The correspondence to Figma variables
   build tool replaces the script
 - **Validation of shape** — the build fails on a broken reference and on mode files that declare
   different paths; nothing validates the files against the DTCG schema
-- **Typeface** — there is no font family token
-- **Shadow and easing** — four shadows and three easing curves were explored on the Figma canvas and
-  are not in these files. Figma variables cannot hold them, so they had no collection to come from
-- **Component tier** — none exists
+- **Easing** — no cubicBezier token exists yet
 - **Whether a numeric token keeps its value as its name**
 
 ## The build

@@ -1,0 +1,12 @@
+{
+  "font-family": {
+    "$type": "fontFamily",
+    "$description": "Typefaces.",
+    "sans": {
+      "$value": ["Inter", "sans-serif"]
+    },
+    "mono": {
+      "$value": ["Roboto Mono", "monospace"]
+    }
+  }
+}
