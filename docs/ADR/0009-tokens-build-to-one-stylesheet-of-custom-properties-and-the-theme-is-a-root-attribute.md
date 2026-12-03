@@ -1,6 +1,6 @@
 # ADR 0009 — Los tokens se compilan en una sola stylesheet de custom properties, y el tema es un atributo en el elemento raíz
 
-- **Status:** Draft
+- **Status:** Accepted
 - **Fecha:** 2026-11-14
 - **Responsables:** cris
 - **Etiquetas:** tokens, components, packaging
@@ -33,12 +33,12 @@ La restricción: los componentes no se pueden estilizar con tokens hasta que alg
 en algo que una stylesheet pueda leer, y el pedido no solicitaba diseñar un pipeline de tokens. Este
 registro indica la forma que debe tener ese build, para que cambiarla sea una edición visible.
 
-**Estado de la implementación (2026-12-03): el build no existe.** El script que la primera versión
-de este registro citaba como contrato, `build.mjs` en una carpeta `scripts/` de `@ds/tokens`, no está
-en el repositorio ni en su historial de git, `packages/tokens/package.json` no declara
-`scripts.build` ni `exports`, y ninguna stylesheet de componente ni la app de vista previa cargan
-`tokens.css`. La decisión se mantiene; su contrato todavía no existe. Por eso el registro sigue en
-**Draft**: solo se acepta una decisión ya mecanizada en código.
+**Estado de la implementación (2026-12-03): el build existe y está en CI.** Es un script propio en
+Node, sin dependencias, en la carpeta `scripts/` de `@ds/tokens`; `pnpm build` lo ejecuta, y el job
+`verify` de CI ejecuta `pnpm build` y `pnpm test`, así que las reglas 1 a 5 y la 8 están mecanizadas
+y aplicadas. Las reglas 6 y 7 no lo están: ninguna stylesheet de componente ni la app de vista
+previa cargan `tokens.css` todavía, y nada verifica la regla 7. Por eso el registro pasa a
+**Accepted** por su parte mecanizada, y el contrato indica lo que falta.
 
 ## Decisión
 
@@ -65,23 +65,23 @@ en el repositorio ni en su historial de git, `packages/tokens/package.json` no d
 
 ## Contrato
 
-| Aspecto                                | Ubicación                                                                   |
-| -------------------------------------- | --------------------------------------------------------------------------- |
-| El build                               | Ninguno: no está implementado.                                              |
-| La salida y su exportación             | Ninguna: `packages/tokens/package.json` no declara `exports` ni un `build`. |
-| Dónde se carga la stylesheet           | En ningún lado todavía; no hay stylesheet que cargar.                       |
-| Las primeras stylesheets que la siguen | Ninguna.                                                                    |
-| Aplicación de la regla 8               | Ninguna: `pnpm build` no ejecuta nada en `@ds/tokens`.                      |
-| Aplicación de la regla 7               | Ninguna.                                                                    |
+| Aspecto                                   | Ubicación                                                                                                                                                              |
+| ----------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| El build                                  | [`packages/tokens/scripts/build.mjs`](../../packages/tokens/scripts/build.mjs), ejecutado por `pnpm build`                                                             |
+| La salida y su exportación                | `packages/tokens/build/tokens.css` (generada, ignorada por git), exportada bajo el subpath `tokens.css` en `packages/tokens/package.json`                              |
+| Formas de valor que este registro no fija | [`packages/tokens/README.md`](../../packages/tokens/README.md#the-build): `fontFamily`, `fontWeight`, `number` y `shadow`                                              |
+| Aplicación de la regla 8                  | El build termina con código distinto de cero; `pnpm build` corre en el job `verify` de CI. Pruebas: [`tests/tokens-build.test.mjs`](../../tests/tokens-build.test.mjs) |
+| Dónde se carga la stylesheet              | En ningún lado todavía: la app de vista previa (`apps/storybook/.storybook/preview.ts`) no la importa.                                                                 |
+| Las primeras stylesheets que la siguen    | Ninguna.                                                                                                                                                               |
+| Aplicación de la regla 7                  | Ninguna.                                                                                                                                                               |
 
 ## Consecuencias
 
 **Positivas**
 
 - Los componentes se pueden estilizar con tokens, y un cambio de tema es un solo atributo.
-- Cuando exista, la regla 8 cerrará dos de los fallos silenciosos que nombra el ADR 0007: una
-  referencia rota y un archivo de modo al que le falta una ruta harán fallar `pnpm verify`. Hoy
-  ninguno de los dos falla.
+- La regla 8 cierra dos de los fallos silenciosos que nombra el ADR 0007: una referencia rota y un
+  archivo de modo al que le falta una ruta hacen fallar `pnpm build`, y con él `pnpm verify` y CI.
 - La stylesheet mantiene visibles los dos niveles, así que el inspector de un navegador muestra a qué
   primitivo apunta un rol.
 
@@ -92,10 +92,13 @@ en el repositorio ni en su historial de git, `packages/tokens/package.json` no d
 - La salida en `px` no respeta la preferencia de tamaño de fuente del usuario. Pasar a `rem` es un
   cambio a la regla 4.
 - El tema no sigue `prefers-color-scheme`. Un consumidor establece el atributo.
-- Mientras el build no exista, ningún componente puede consumir un token, y la regla 7 no se puede
-  cumplir.
+- Mientras ninguna stylesheet ni la vista previa carguen `tokens.css`, ningún componente consume un
+  token.
 - La regla 8 obliga a que el build sepa imprimir cada forma de valor presente: hoy eso incluye
-  `shadow` (`shadow.tokens.json`) y `fontFamily`, además de las formas simples.
+  `shadow` (`shadow.tokens.json`) y `fontFamily`, además de las formas simples. Una forma nueva
+  exige cambiar el script.
+- El script propio es código a mantener: cada tipo DTCG nuevo, o una forma del resolver que no
+  entiende, hace fallar el build hasta que alguien lo extienda.
 - El scope del paquete y los prefijos están escritos literalmente en las stylesheets de los
   componentes (`--ds-…`). El codemod de branding (`pnpm init-ds`) reescribe los archivos `.css`; un
   formato de stylesheet que no recorra quedaría sin actualizar.
@@ -107,8 +110,8 @@ en el repositorio ni en su historial de git, `packages/tokens/package.json` no d
 
 **Style Dictionary u otra herramienta de build publicada**: la opción habitual. No se adoptó aquí
 porque elegir una herramienta es una decisión mayor de la que pedía el pedido, y ninguna herramienta
-ha leído nunca el documento del resolver. Sigue abierta: el build todavía no está implementado, así
-que elegir entre un script propio y una herramienta publicada es parte de implementarlo.
+ha leído nunca el documento del resolver. Al implementarlo, el responsable eligió un script propio
+sin dependencias nuevas.
 
 **Resolver los tokens semánticos a literales por tema**: una salida más pequeña. Se descartó porque
 borra la estructura de referencias que define el ADR 0008, y hace que un rol sea indistinguible de un

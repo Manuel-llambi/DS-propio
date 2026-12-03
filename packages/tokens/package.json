@@ -3,5 +3,14 @@
   "version": "0.0.0",
   "private": true,
   "type": "module",
-  "description": "Design tokens. None exist yet; how tokens are authored is undecided."
+  "description": "Design tokens authored as DTCG 2025.10 JSON, built to one stylesheet of CSS custom properties.",
+  "files": [
+    "build"
+  ],
+  "exports": {
+    "./tokens.css": "./build/tokens.css"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs"
+  }
 }
