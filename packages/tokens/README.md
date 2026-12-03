@@ -1,7 +1,7 @@
 # @ds/tokens
 
-The design token package. It holds the **token source files** and a build that turns them into one
-stylesheet of CSS custom properties, `build/tokens.css`, exported under the subpath `tokens.css` of the package.
+The design token package. It holds the **token source files**. A build that turns them into one
+stylesheet of CSS custom properties is decided but **not implemented yet** (see [The build](#the-build)).
 
 ## What is decided
 
@@ -52,30 +52,27 @@ A reference is written `{color.primary.700}`. The correspondence to Figma variab
 
 ## What is not decided
 
-- **Outputs beyond the stylesheet** — typed constants, other platforms, and whether a published
-  build tool replaces the script
-- **Validation of shape** — the build fails on a broken reference and on mode files that declare
-  different paths; nothing validates the files against the DTCG schema
+- **How the stylesheet is built** — a hand-written script or a published build tool; nothing is
+  implemented yet
+- **Outputs beyond the stylesheet** — typed constants, other platforms
+- **Validation of shape** — nothing validates the files: a broken reference, mode files that declare
+  different paths, or a file that breaks the DTCG schema all pass `pnpm verify`
 - **Easing** — no cubicBezier token exists yet
 - **Whether a numeric token keeps its value as its name**
 
 ## The build
 
-```bash
-pnpm build      # from the repo root: runs this package's build with every other
-```
+**Not implemented yet.** This package has no build script, so `pnpm build` at the repo root runs
+nothing here, no `build/tokens.css` exists, and no component or story can read a token. What the
+build must emit, and why, is decided in
+[ADR 0009](../../docs/ADR/0009-tokens-build-to-one-stylesheet-of-custom-properties-and-the-theme-is-a-root-attribute.md),
+which stays Draft until it is mechanized:
 
-[`scripts/build.mjs`](./scripts/build.mjs) reads `tokens/tokens.resolver.json` and writes
-`build/tokens.css`, which is ignored by git and Prettier. What it emits, and why, is
-[ADR 0009](../../docs/ADR/0009-tokens-build-to-one-stylesheet-of-custom-properties-and-the-theme-is-a-root-attribute.md):
-
-- `color.bg.page` becomes `--ds-color-bg-page`; the prefix comes from `/ds.config.json`.
-- A reference stays a reference: `{color.blue.800}` is emitted as `var(--ds-color-blue-800)`.
+- `color.bg.default` becomes `--ds-color-bg-default`; the prefix comes from `/ds.config.json`.
+- A reference stays a reference: `{color.primary.700}` is emitted as `var(--ds-color-primary-700)`.
 - Primitives are on `:root`. Each theme is on `[data-ds-theme='<theme>']`, and the default theme is
   also on `:root`. Set the attribute on the root element, or portaled popups keep the default.
+- The build fails on a value shape it cannot print; today the files include `shadow` and
+  `fontFamily` values as well as the simple ones.
 
-The build throws on a value shape it has not been taught. Adding a `shadow`, `cubicBezier` or
-`typography` token means teaching the script to print it first.
-
-The stylesheet is imported once, in `apps/storybook/.storybook/preview.ts`. The Storybook `dev` and
-`build` scripts run this build first.
+Implementing it is the owner's call; do not add one by default.

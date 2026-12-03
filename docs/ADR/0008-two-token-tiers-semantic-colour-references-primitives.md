@@ -12,17 +12,26 @@
 en la práctica el 2026-11-14, cuando el conjunto de tokens se exploró en el lienzo de Figma, se
 convirtió en variables y luego se escribió en `packages/tokens/tokens/`:
 
-- Seis escalas de color de 12 pasos, de `100` (el más claro) a `1200` (el más oscuro), más blanco y
-  negro. Dos escalas están ancladas en los colores de marca con su valor exacto: `#0A66A3` es
-  `blue.800` y `#E4405F` es `rose.600`. Los demás pasos, y las escalas verde, amarilla, roja y
-  neutra, se calcularon en OKLCH y los eligió el agente que hizo el trabajo; no se midieron a partir
-  de un diseño existente.
-- 42 roles de color en dos temas, cada uno una referencia a un paso de una escala.
-- Nueve escalas numéricas (spacing, size, border width, radius, opacity, font size, line height,
-  font weight, duration), cuyos valores también se propusieron, no se midieron.
+Lo que contienen los archivos, medido el 2026-12-03:
 
-Contraste medido (WCAG 2) para las decisiones que dependen de él: blanco sobre `rose.600` es 4.04:1,
-por debajo del mínimo de 4.5:1 para texto; `blue.800` contra `neutral.1200` es 2.96:1.
+- Seis escalas de color de 12 pasos (`primary`, `secondary`, `red`, `yellow`, `green`, `neutral`),
+  de `50` (el más claro) a `1100` (el más oscuro), más blanco y negro. Según la descripción de
+  `color-primitives.tokens.json`, dos pasos son los colores de marca con su valor exacto:
+  `primary.700` (`#38618c`) y `secondary.100` (`#dbe9ee`). Los anclajes que citaba la primera
+  versión de este registro, `#0A66A3` (`blue.800`) y `#E4405F` (`rose.600`), ya no existen en los
+  primitivos: ningún paso tiene esos valores, y no hay escalas `blue` ni `rose`. Los demás pasos se
+  calcularon en OKLCH y los eligió el agente que hizo el trabajo; no se midieron a partir de un
+  diseño existente.
+- 51 roles de color en dos temas, cada uno una referencia a un paso de una escala, salvo
+  `color.bg.backdrop`.
+- Trece colecciones no cromáticas (spacing, size, border width, radius, opacity, font family, font
+  size, line height, font weight, duration, z-index, breakpoint, shadow), cuyos valores también se
+  propusieron, no se midieron.
+
+Contraste (WCAG 2, luminancia relativa), recalculado el 2026-12-03 a partir de los hex de los
+archivos: blanco (`#ffffff`) sobre `secondary.100` (`#dbe9ee`) es 1.24:1, muy por debajo del mínimo
+de 4.5:1 para texto; `primary.700` (`#38618c`) contra `neutral.1100` (`#181a1c`), el paso más
+oscuro, es 2.71:1.
 
 La nomenclatura de estos tokens se etiquetó como provisional en cada paso. Este registro indica lo
 que hacen los archivos actualmente, para que cambiarlo sea una edición visible y no una desviación.
@@ -32,7 +41,8 @@ que hacen los archivos actualmente, para que cambiarlo sea una edición visible 
 1. Hay dos niveles. Los **primitivos** contienen valores crudos. Los tokens **semánticos** contienen
    una referencia a un primitivo y nombran un rol.
 2. Solo el color tiene un nivel semántico. Todas las demás escalas son solo primitivas, y el nombre
-   de su token es su valor (`spacing.16`, `duration.200`), con `radius.full` como única excepción.
+   de su token es su valor (`spacing.16`, `duration.200`). Las excepciones son `radius.full` y las
+   colecciones que se nombran por rol: font family (`sans`, `mono`), z-index, breakpoint y shadow.
 3. El valor de un token semántico es una referencia a un primitivo en cada tema. La excepción es un
    color que necesita alfa, que es un valor crudo porque una referencia no puede llevar alfa
    (`color.bg.backdrop`).
@@ -56,7 +66,7 @@ que hacen los archivos actualmente, para que cambiarlo sea una edición visible 
 
 **Positivas**
 
-- Un tema es una reasignación de 42 referencias, sin ningún valor duplicado entre claro y oscuro.
+- Un tema es una reasignación de 51 referencias, sin ningún valor duplicado entre claro y oscuro.
 - Una ruta de token se puede derivar mecánicamente de un nombre de variable de Figma, y a la
   inversa.
 
@@ -68,13 +78,19 @@ que hacen los archivos actualmente, para que cambiarlo sea una edición visible 
 - Los tokens numéricos se nombran por su valor. Cambiar `spacing.16` a 18 haría falso el nombre, así
   que un cambio de valor es un renombrado, y no existe nada semántico (`spacing.control-gap`) que lo
   absorba.
-- Los nombres de rol suponen que el azul es el color de marca principal y el rosa el segundo
-  (`accent`, `accent2`). Eso se supuso; el responsable no lo indicó.
-- En el tema claro, `color.accent2.on` (blanco) sobre `color.accent2.default` (`rose.600`) es 4.04:1
-  y no alcanza el mínimo para texto. En el tema oscuro ninguno de los colores de marca se usa con su
-  valor exacto, porque `blue.800` sobre la página oscura es 2.96:1.
-- El tema oscuro supone texto oscuro sobre superficies rellenas de accent, success y danger, mientras
-  que el tema claro supone blanco. Solo los grupos de accent tienen un token `on`; success, warning y
-  danger no, así que esa suposición está escrita en las descripciones y no en un token.
+- Los nombres de escala y de rol suponen que `primary` es el color de marca principal y `secondary`
+  el segundo (`brand`, `brand-secondary`). Eso se supuso; el responsable no lo indicó.
+- En el tema claro, `color.brand-secondary.default` es `secondary.100` (`#dbe9ee`), un fondo tan
+  claro que el blanco sobre él da 1.24:1; por eso su `on` no es blanco sino `secondary.1000`
+  (`#1c292d`), que da 12.03:1 y sí alcanza el mínimo para texto. Blanco sobre `color.brand.default`
+  (`primary.700`) es 6.45:1.
+- En el tema oscuro `primary.700` no se usa, porque sobre la página oscura (`color.bg.default`,
+  `neutral.1100`) es 2.71:1; `color.brand.default` es `primary.400` (`#87b0dd`), 7.72:1 sobre la
+  página. `secondary.100`, en cambio, sí se usa con su valor exacto, como
+  `color.brand-secondary.on` sobre `secondary.900` (`#2a393f`): 9.63:1.
+- El tema oscuro supone texto oscuro (`neutral.1100`) sobre las superficies rellenas de brand,
+  success, warning y danger, mientras que el tema claro supone blanco salvo en warning y
+  brand-secondary, que llevan texto oscuro. Cada grupo de rol tiene ahora su token `on`, así que la
+  suposición está en un token y no solo en una descripción.
 - **Fallo silencioso:** nada verifica la regla 3 ni la regla 5. Un token semántico con un hex crudo,
   o un primitivo editado para arreglar un tema, es DTCG válido y pasa todos los gates.

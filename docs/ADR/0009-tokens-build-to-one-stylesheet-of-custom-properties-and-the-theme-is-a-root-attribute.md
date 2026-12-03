@@ -20,9 +20,9 @@ y una stylesheet:
 
 Lo que es cierto hoy:
 
-- La fuente son 12 archivos DTCG y un documento de resolver que declara un set (`primitives`) y un
-  modifier (`theme`, contextos `light` y `dark`, por defecto `light`): 141 tokens primitivos y 42
-  colores semánticos por tema.
+- Medido el 2026-12-03: la fuente son 16 archivos DTCG y un documento de resolver que declara un set
+  (`base`) y un modifier (`theme`, contextos `light` y `dark`, por defecto `light`): 178 tokens en el
+  set y 51 colores semánticos por tema.
 - `/ds.config.json` ya fija el prefijo de las custom properties (`tokenPrefix`) y el prefijo de los
   atributos data (`dataPrefix`).
 - Base UI renderiza un popup en un portal dentro de `<body>`. Medido en la app de vista previa: con
@@ -31,8 +31,14 @@ Lo que es cierto hoy:
 
 La restricción: los componentes no se pueden estilizar con tokens hasta que algo convierta el JSON
 en algo que una stylesheet pueda leer, y el pedido no solicitaba diseñar un pipeline de tokens. Este
-registro indica lo que se construyó para satisfacer el pedido, para que cambiarlo sea una edición
-visible.
+registro indica la forma que debe tener ese build, para que cambiarla sea una edición visible.
+
+**Estado de la implementación (2026-12-03): el build no existe.** El script que la primera versión
+de este registro citaba como contrato, `build.mjs` en una carpeta `scripts/` de `@ds/tokens`, no está
+en el repositorio ni en su historial de git, `packages/tokens/package.json` no declara
+`scripts.build` ni `exports`, y ninguna stylesheet de componente ni la app de vista previa cargan
+`tokens.css`. La decisión se mantiene; su contrato todavía no existe. Por eso el registro sigue en
+**Draft**: solo se acepta una decisión ya mecanizada en código.
 
 ## Decisión
 
@@ -40,8 +46,8 @@ visible.
    paquete. Contiene custom properties de CSS y nada más.
 2. Una ruta de token se convierte en `--<tokenPrefix>-<path joined with ->`: `color.bg.page` es
    `--ds-color-bg-page`, `spacing.16` es `--ds-spacing-16`.
-3. Una referencia se emite como referencia. `{color.blue.800}` se convierte en
-   `var(--ds-color-blue-800)`; el build nunca resuelve un token semántico a un literal.
+3. Una referencia se emite como referencia. `{color.primary.700}` se convierte en
+   `var(--ds-color-primary-700)`; el build nunca resuelve un token semántico a un literal.
 4. Los valores se emiten tal como se escribieron: dimensiones en `px`, duraciones en `ms`, números
    sin unidad, colores en hex, y un color con alfa como `rgb(r g b / a)`.
 5. Cada token de los sets del resolver se declara en `:root`. Cada contexto de un modifier se declara
@@ -59,35 +65,37 @@ visible.
 
 ## Contrato
 
-| Aspecto                                | Ubicación                                                   |
-| -------------------------------------- | ----------------------------------------------------------- |
-| El build                               | `packages/tokens/scripts/build.mjs`                         |
-| La salida y su exportación             | `packages/tokens/package.json` → `exports`, `scripts.build` |
-| Dónde se carga la stylesheet           | `apps/storybook/.storybook/preview.ts`                      |
-| Las primeras stylesheets que la siguen | Ninguna hoy; el commit `984fd60` contiene las primeras      |
-| Aplicación de la regla 8               | `pnpm build` (dentro de `pnpm verify`, CI)                  |
-| Aplicación de la regla 7               | Ninguna.                                                    |
+| Aspecto                                | Ubicación                                                                   |
+| -------------------------------------- | --------------------------------------------------------------------------- |
+| El build                               | Ninguno: no está implementado.                                              |
+| La salida y su exportación             | Ninguna: `packages/tokens/package.json` no declara `exports` ni un `build`. |
+| Dónde se carga la stylesheet           | En ningún lado todavía; no hay stylesheet que cargar.                       |
+| Las primeras stylesheets que la siguen | Ninguna.                                                                    |
+| Aplicación de la regla 8               | Ninguna: `pnpm build` no ejecuta nada en `@ds/tokens`.                      |
+| Aplicación de la regla 7               | Ninguna.                                                                    |
 
 ## Consecuencias
 
 **Positivas**
 
 - Los componentes se pueden estilizar con tokens, y un cambio de tema es un solo atributo.
-- La regla 8 cierra dos de los fallos silenciosos que nombra el ADR 0007: una referencia rota y un
-  archivo de modo al que le falta una ruta ahora hacen fallar `pnpm verify`.
+- Cuando exista, la regla 8 cerrará dos de los fallos silenciosos que nombra el ADR 0007: una
+  referencia rota y un archivo de modo al que le falta una ruta harán fallar `pnpm verify`. Hoy
+  ninguno de los dos falla.
 - La stylesheet mantiene visibles los dos niveles, así que el inspector de un navegador muestra a qué
   primitivo apunta un rol.
 
 **Negativas / compromisos**
 
 - Los 74 colores primitivos se publican a cada consumidor de la stylesheet. Nada impide que una
-  stylesheet lea `--ds-color-blue-800` directamente y eluda el tema.
+  stylesheet lea `--ds-color-primary-700` directamente y eluda el tema.
 - La salida en `px` no respeta la preferencia de tamaño de fuente del usuario. Pasar a `rem` es un
   cambio a la regla 4.
 - El tema no sigue `prefers-color-scheme`. Un consumidor establece el atributo.
-- El build es un script escrito a mano, no una herramienta publicada. Solo imprime las formas de
-  valor presentes hoy; un token `shadow`, `cubicBezier` o `typography` lo hace lanzar un error hasta
-  que se le enseñe esa forma.
+- Mientras el build no exista, ningún componente puede consumir un token, y la regla 7 no se puede
+  cumplir.
+- La regla 8 obliga a que el build sepa imprimir cada forma de valor presente: hoy eso incluye
+  `shadow` (`shadow.tokens.json`) y `fontFamily`, además de las formas simples.
 - El scope del paquete y los prefijos están escritos literalmente en las stylesheets de los
   componentes (`--ds-…`). El codemod de branding (`pnpm init-ds`) reescribe los archivos `.css`; un
   formato de stylesheet que no recorra quedaría sin actualizar.
@@ -99,8 +107,8 @@ visible.
 
 **Style Dictionary u otra herramienta de build publicada**: la opción habitual. No se adoptó aquí
 porque elegir una herramienta es una decisión mayor de la que pedía el pedido, y ninguna herramienta
-ha leído nunca el documento del resolver. Este script es lo bastante pequeño como para eliminarlo
-cuando se tome esa decisión.
+ha leído nunca el documento del resolver. Sigue abierta: el build todavía no está implementado, así
+que elegir entre un script propio y una herramienta publicada es parte de implementarlo.
 
 **Resolver los tokens semánticos a literales por tema**: una salida más pequeña. Se descartó porque
 borra la estructura de referencias que define el ADR 0008, y hace que un rol sea indistinguible de un
