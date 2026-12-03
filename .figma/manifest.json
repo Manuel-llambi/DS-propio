@@ -1,7 +1,7 @@
 {
   "_schema": "1.0",
   "_doc": "Project anchor for this design system's Figma integration. Single source of truth for which Figma file we read from. Maps in maps/*.json resolve their `source` keys against this file. Never hard-code a file key in a script or a skill — read it from here, so pointing the system at a different file is one edit.",
-  "lastUpdated": "2026-12-02",
+  "lastUpdated": "2026-12-03",
   "bridges": {
     "_doc": "TWO bridges, recorded separately. Nothing in `pnpm verify` or CI depends on either, so the repo is green on a machine with no Figma tooling installed. Code stays canonical for token values in both directions; a difference is drift in Figma, never a change to adopt back.",
     "read": {
@@ -9,12 +9,7 @@
       "kind": "figma-mcp",
       "direction": "read",
       "requires": [],
-      "tools": [
-        "get_metadata",
-        "get_variable_defs",
-        "get_design_context",
-        "get_screenshot"
-      ],
+      "tools": ["get_metadata", "get_variable_defs", "get_design_context", "get_screenshot"],
       "usedBy": []
     },
     "write": {
@@ -26,17 +21,13 @@
         "Desktop Bridge plugin open in the target file",
         "local figma-console MCP server"
       ],
-      "usedBy": [
-        "ds-figma-component",
-        "ds-figma-document",
-        "ds-figma-explain"
-      ],
+      "usedBy": ["ds-figma-component", "ds-figma-document", "ds-figma-explain"],
       "gated": false
     }
   },
   "sources": {
     "main": {
-      "_doc": "Linked on 2026-12-02. Nothing has been read from this file yet: maps/tokens.json and maps/components.json are empty. The source key `main` is what maps/*.json point at.",
+      "_doc": "Linked on 2026-12-02. Its components and Lucide icons were recorded in maps/components.json on 2026-12-02, and its variables were read in full and mapped in maps/tokens.json on 2026-12-03. The source key `main` is what maps/*.json point at.",
       "key": "XsHRYuRuzQOj7FaXZ8KbIc",
       "name": "Untitled",
       "url": "https://www.figma.com/design/XsHRYuRuzQOj7FaXZ8KbIc/Untitled",
@@ -49,15 +40,77 @@
   "identity": {
     "_doc": "The package scope and the CSS / data-attribute prefixes live in /ds.config.json and are not repeated here.",
     "variableNaming": {
-      "_doc": "How a Figma variable name maps to a token. Not measured: nothing has been read from the current source file, and no token exists in code.",
-      "separatorUnknown": true,
-      "separator": null,
-      "rule": null,
-      "observed": [],
-      "knownProblems": []
+      "_doc": "How a Figma variable name maps to a token. Measured on 2026-12-03 over every local variable in the source file (223 in 14 collections) through the figma-console bridge; the rule held for all 223, and every variable's codeSyntax.WEB matched the pattern below.",
+      "separatorUnknown": false,
+      "separator": "/",
+      "rule": "Token path = the collection's root group, then the variable name with `/` replaced by `.`. The two colour collections (Primitives, Color semantic) carry the root group `color` inside the variable name itself (`color/neutral/50` -> `color.neutral.50`). Every other collection's variable name is the bare step or role, and the root group is the collection name in lower-case kebab-case (`Border width` / `2` -> `border-width.2`; `Z-index` / `popover` -> `z-index.popover`). codeSyntax.WEB is `var(--ds-<token path with . replaced by ->)`, the custom property the tokens build emits.",
+      "observed": [
+        {
+          "collection": "Primitives",
+          "name": "color/primary/700",
+          "codeSyntaxWeb": "var(--ds-color-primary-700)",
+          "token": "color.primary.700"
+        },
+        {
+          "collection": "Color semantic",
+          "name": "color/brand-secondary/subtle",
+          "codeSyntaxWeb": "var(--ds-color-brand-secondary-subtle)",
+          "token": "color.brand-secondary.subtle"
+        },
+        {
+          "collection": "Spacing",
+          "name": "16",
+          "codeSyntaxWeb": "var(--ds-spacing-16)",
+          "token": "spacing.16"
+        },
+        {
+          "collection": "Border width",
+          "name": "2",
+          "codeSyntaxWeb": "var(--ds-border-width-2)",
+          "token": "border-width.2"
+        },
+        {
+          "collection": "Radius",
+          "name": "full",
+          "codeSyntaxWeb": "var(--ds-radius-full)",
+          "token": "radius.full"
+        },
+        {
+          "collection": "Z-index",
+          "name": "popover",
+          "codeSyntaxWeb": "var(--ds-z-index-popover)",
+          "token": "z-index.popover"
+        }
+      ],
+      "knownProblems": [
+        "Variable names repeat across collections (`0`, `2`, `4`, `16`... exist in Spacing, Size, Border width, Radius, Opacity, Font size, Line height, Duration), so a name alone does not identify a variable; maps/tokens.json keys on `<collection>/<variable name>`.",
+        "The colour collections put the root group in the variable name (`color/...`) and the other collections do not, so the rule has two branches.",
+        "The Figma collection is named `Primitives`, while its file is color-primitives.tokens.json; the collection name does not derive the file name.",
+        "Opacity variables hold 0-100 and the tokens hold 0-1: the same value on a different scale, by design (packages/tokens/README.md).",
+        "Font family variables hold the first family only (`Inter`); the tokens add the generic fallback (`sans-serif`, `monospace`).",
+        "Color semantic is one collection with modes Light and Dark, but two token files; codeSource in maps/tokens.json can name only one, so it names the light file and the dark file is recorded here.",
+        "The six shadow tokens have no variable: Figma holds them as the effect styles shadow/xs, sm, md, lg, xl, 2xl, which no map covers."
+      ]
     },
     "variableCollections": {
-      "_doc": "Figma collection -> canonical token source file under packages/tokens/. Empty: no token source file exists yet. A Figma variable whose collection has no entry here resolves to `code: null` in maps/tokens.json and is reported as drift."
+      "_doc": "Figma collection -> canonical token source file under packages/tokens/tokens/, measured on 2026-12-03. A collection with modes maps one file per mode. A Figma variable whose collection has no entry here resolves to `code: null` in maps/tokens.json and is reported as drift. shadow.tokens.json has no collection: shadows are effect styles in Figma.",
+      "Border width": "packages/tokens/tokens/border-width.tokens.json",
+      "Breakpoint": "packages/tokens/tokens/breakpoint.tokens.json",
+      "Color semantic": {
+        "Dark": "packages/tokens/tokens/color-semantic.dark.tokens.json",
+        "Light": "packages/tokens/tokens/color-semantic.light.tokens.json"
+      },
+      "Duration": "packages/tokens/tokens/duration.tokens.json",
+      "Font family": "packages/tokens/tokens/font-family.tokens.json",
+      "Font size": "packages/tokens/tokens/font-size.tokens.json",
+      "Font weight": "packages/tokens/tokens/font-weight.tokens.json",
+      "Line height": "packages/tokens/tokens/line-height.tokens.json",
+      "Opacity": "packages/tokens/tokens/opacity.tokens.json",
+      "Primitives": "packages/tokens/tokens/color-primitives.tokens.json",
+      "Radius": "packages/tokens/tokens/radius.tokens.json",
+      "Size": "packages/tokens/tokens/size.tokens.json",
+      "Spacing": "packages/tokens/tokens/spacing.tokens.json",
+      "Z-index": "packages/tokens/tokens/z-index.tokens.json"
     },
     "codePathConvention": {
       "_doc": "Where a Figma component's code counterpart lives. UNDECIDED until packages/react has a folder layout.",
