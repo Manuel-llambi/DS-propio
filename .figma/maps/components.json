@@ -1,7 +1,944 @@
 {
   "_schema": "1.0",
-  "_doc": "Code component <-> Figma node, and the running record of what has been reconciled. `componentKey` stays null until the source file is published as a library; until then the join is pageId + componentSetId, both of which are file-local and refreshable. A component absent from this map has no Figma representation yet — the absence is the signal, so add an entry when the work is done, never in advance. Empty: nothing has been reconciled with the current source file.",
-  "lastScanned": null,
+  "_doc": "Code component <-> Figma node, and the running record of what has been reconciled. `componentKey` stays null until the source file is published as a library; until then the join is pageId + componentSetId, both of which are file-local and refreshable. A component absent from this map has no Figma representation yet — the absence is the signal, so add an entry when the work is done, never in advance.",
+  "lastScanned": "2026-12-02",
   "source": "main",
-  "components": {}
+  "components": {
+    "Accordion": {
+      "source": "main",
+      "codePath": "packages/react/src/accordion",
+      "pageId": "6:3384",
+      "componentSetId": null,
+      "componentId": "7:7738",
+      "componentKey": null,
+      "assetType": "component",
+      "variantCount": null,
+      "dependsOn": [],
+      "note": "A single component, no variants. Also on the page: Accordion item, Accordion.",
+      "generatedAt": "2026-12-02"
+    },
+    "AlertDialog": {
+      "source": "main",
+      "codePath": "packages/react/src/alert-dialog",
+      "pageId": "6:3371",
+      "componentSetId": null,
+      "componentId": "7:6072",
+      "componentKey": null,
+      "assetType": "component",
+      "variantCount": null,
+      "dependsOn": ["Button"],
+      "note": "A single component, no variants.",
+      "generatedAt": "2026-12-02"
+    },
+    "Autocomplete": {
+      "source": "main",
+      "codePath": "packages/react/src/autocomplete",
+      "pageId": "6:3364",
+      "componentSetId": "6:5517",
+      "componentId": null,
+      "componentKey": null,
+      "assetType": "component_set",
+      "variantCount": 3,
+      "axes": {
+        "State": ["Empty", "Typing", "Disabled"]
+      },
+      "dependsOn": [],
+      "note": "Axes are design states and variants. @ds/react has no styling props yet (ADR 0003), so they have no counterpart in the prop catalogue. Also on the page: Autocomplete input, Autocomplete popup.",
+      "generatedAt": "2026-12-02"
+    },
+    "Avatar": {
+      "source": "main",
+      "codePath": "packages/react/src/avatar",
+      "pageId": "6:3387",
+      "componentSetId": "7:7875",
+      "componentId": null,
+      "componentKey": null,
+      "assetType": "component_set",
+      "variantCount": 10,
+      "axes": {
+        "Type": ["Initials", "Icon"],
+        "Size": ["24", "32", "40", "48", "64"]
+      },
+      "dependsOn": [],
+      "note": "Axes are design states and variants. @ds/react has no styling props yet (ADR 0003), so they have no counterpart in the prop catalogue.",
+      "generatedAt": "2026-12-02"
+    },
+    "Button": {
+      "source": "main",
+      "codePath": "packages/react/src/button",
+      "pageId": "6:3348",
+      "componentSetId": "6:3994",
+      "componentId": null,
+      "componentKey": null,
+      "assetType": "component_set",
+      "variantCount": 35,
+      "axes": {
+        "Variant": ["Primary", "Secondary", "Outline", "Ghost", "Danger"],
+        "Size": ["md", "sm", "lg"],
+        "State": ["Default", "Hover", "Active", "Focus", "Disabled"]
+      },
+      "dependsOn": [],
+      "note": "Axes are design states and variants. @ds/react has no styling props yet (ADR 0003), so they have no counterpart in the prop catalogue. Also on the page: Button, Icon button.",
+      "generatedAt": "2026-12-02"
+    },
+    "CSPProvider": {
+      "source": "main",
+      "codePath": "packages/react/src/csp-provider",
+      "pageId": "6:3393",
+      "componentSetId": null,
+      "componentId": null,
+      "componentKey": null,
+      "assetType": "not-modelled",
+      "note": "No visual output: the page documents the module and draws nothing.",
+      "generatedAt": "2026-12-02"
+    },
+    "Checkbox": {
+      "source": "main",
+      "codePath": "packages/react/src/checkbox",
+      "pageId": "6:3356",
+      "componentSetId": "6:4774",
+      "componentId": null,
+      "componentKey": null,
+      "assetType": "component_set",
+      "variantCount": 12,
+      "axes": {
+        "Checked": ["Unchecked", "Checked", "Indeterminate"],
+        "State": ["Default", "Hover", "Focus", "Disabled"]
+      },
+      "dependsOn": [],
+      "note": "Axes are design states and variants. @ds/react has no styling props yet (ADR 0003), so they have no counterpart in the prop catalogue.",
+      "generatedAt": "2026-12-02"
+    },
+    "CheckboxGroup": {
+      "source": "main",
+      "codePath": "packages/react/src/checkbox-group",
+      "pageId": "6:3357",
+      "componentSetId": "6:4860",
+      "componentId": null,
+      "componentKey": null,
+      "assetType": "component_set",
+      "variantCount": 2,
+      "axes": {
+        "Orientation": ["Vertical", "Horizontal"]
+      },
+      "dependsOn": ["Checkbox"],
+      "note": "Axes are design states and variants. @ds/react has no styling props yet (ADR 0003), so they have no counterpart in the prop catalogue.",
+      "generatedAt": "2026-12-02"
+    },
+    "Collapsible": {
+      "source": "main",
+      "codePath": "packages/react/src/collapsible",
+      "pageId": "6:3385",
+      "componentSetId": "7:7807",
+      "componentId": null,
+      "componentKey": null,
+      "assetType": "component_set",
+      "variantCount": 2,
+      "axes": {
+        "Open": ["False", "True"]
+      },
+      "dependsOn": [],
+      "note": "Axes are design states and variants. @ds/react has no styling props yet (ADR 0003), so they have no counterpart in the prop catalogue.",
+      "generatedAt": "2026-12-02"
+    },
+    "Combobox": {
+      "source": "main",
+      "codePath": "packages/react/src/combobox",
+      "pageId": "6:3363",
+      "componentSetId": "6:5422",
+      "componentId": null,
+      "componentKey": null,
+      "assetType": "component_set",
+      "variantCount": 4,
+      "axes": {
+        "State": ["Empty", "Typing", "Multiple", "Disabled"]
+      },
+      "dependsOn": ["Option"],
+      "note": "Axes are design states and variants. @ds/react has no styling props yet (ADR 0003), so they have no counterpart in the prop catalogue. Also on the page: Combobox chip, Combobox input, Combobox popup, Combobox empty.",
+      "generatedAt": "2026-12-02"
+    },
+    "ContextMenu": {
+      "source": "main",
+      "codePath": "packages/react/src/context-menu",
+      "pageId": "6:3377",
+      "componentSetId": null,
+      "componentId": null,
+      "componentKey": null,
+      "assetType": "not-modelled",
+      "note": "Composed on its page from the Menu popup at the pointer; it has no component of its own.",
+      "generatedAt": "2026-12-02"
+    },
+    "Dialog": {
+      "source": "main",
+      "codePath": "packages/react/src/dialog",
+      "pageId": "6:3370",
+      "componentSetId": "7:5946",
+      "componentId": null,
+      "componentKey": null,
+      "assetType": "component_set",
+      "variantCount": 2,
+      "axes": {
+        "Size": ["sm", "md"]
+      },
+      "dependsOn": ["Button", "Icon button", "Input"],
+      "note": "Axes are design states and variants. @ds/react has no styling props yet (ADR 0003), so they have no counterpart in the prop catalogue.",
+      "generatedAt": "2026-12-02"
+    },
+    "DirectionProvider": {
+      "source": "main",
+      "codePath": "packages/react/src/direction-provider",
+      "pageId": "6:3394",
+      "componentSetId": null,
+      "componentId": null,
+      "componentKey": null,
+      "assetType": "not-modelled",
+      "note": "No visual output: the page shows Tabs in ltr and rtl to illustrate the effect.",
+      "generatedAt": "2026-12-02"
+    },
+    "Drawer": {
+      "source": "main",
+      "codePath": "packages/react/src/drawer",
+      "pageId": "6:3372",
+      "componentSetId": "7:6170",
+      "componentId": null,
+      "componentKey": null,
+      "assetType": "component_set",
+      "variantCount": 2,
+      "axes": {
+        "Side": ["Right", "Bottom"]
+      },
+      "dependsOn": ["Icon button", "Input"],
+      "note": "Axes are design states and variants. @ds/react has no styling props yet (ADR 0003), so they have no counterpart in the prop catalogue.",
+      "generatedAt": "2026-12-02"
+    },
+    "Field": {
+      "source": "main",
+      "codePath": "packages/react/src/field",
+      "pageId": "6:3366",
+      "componentSetId": "7:5615",
+      "componentId": null,
+      "componentKey": null,
+      "assetType": "component_set",
+      "variantCount": 4,
+      "axes": {
+        "State": ["Default", "Focus", "Invalid", "Disabled"]
+      },
+      "dependsOn": ["Input"],
+      "note": "Axes are design states and variants. @ds/react has no styling props yet (ADR 0003), so they have no counterpart in the prop catalogue.",
+      "generatedAt": "2026-12-02"
+    },
+    "Fieldset": {
+      "source": "main",
+      "codePath": "packages/react/src/fieldset",
+      "pageId": "6:3367",
+      "componentSetId": null,
+      "componentId": "7:5675",
+      "componentKey": null,
+      "assetType": "component",
+      "variantCount": null,
+      "dependsOn": ["Field", "Input"],
+      "note": "A single component, no variants.",
+      "generatedAt": "2026-12-02"
+    },
+    "Form": {
+      "source": "main",
+      "codePath": "packages/react/src/form",
+      "pageId": "6:3368",
+      "componentSetId": null,
+      "componentId": "7:5769",
+      "componentKey": null,
+      "assetType": "component",
+      "variantCount": null,
+      "dependsOn": ["Button", "Checkbox", "Field", "Fieldset", "Input"],
+      "note": "A single component, no variants.",
+      "generatedAt": "2026-12-02"
+    },
+    "Input": {
+      "source": "main",
+      "codePath": "packages/react/src/input",
+      "pageId": "6:3353",
+      "componentSetId": "6:4494",
+      "componentId": null,
+      "componentKey": null,
+      "assetType": "component_set",
+      "variantCount": 12,
+      "axes": {
+        "Icon": ["None", "Leading"],
+        "State": ["Default", "Hover", "Focus", "Filled", "Invalid", "Disabled"]
+      },
+      "dependsOn": [],
+      "note": "Axes are design states and variants. @ds/react has no styling props yet (ADR 0003), so they have no counterpart in the prop catalogue.",
+      "generatedAt": "2026-12-02"
+    },
+    "Menu": {
+      "source": "main",
+      "codePath": "packages/react/src/menu",
+      "pageId": "6:3376",
+      "componentSetId": null,
+      "componentId": "7:6599",
+      "componentKey": null,
+      "assetType": "component",
+      "variantCount": null,
+      "dependsOn": [],
+      "note": "A single component, no variants. Also on the page: Menu item, Menu popup.",
+      "generatedAt": "2026-12-02"
+    },
+    "Menubar": {
+      "source": "main",
+      "codePath": "packages/react/src/menubar",
+      "pageId": "6:3382",
+      "componentSetId": null,
+      "componentId": "7:7493",
+      "componentKey": null,
+      "assetType": "component",
+      "variantCount": null,
+      "dependsOn": [],
+      "note": "A single component, no variants.",
+      "generatedAt": "2026-12-02"
+    },
+    "Meter": {
+      "source": "main",
+      "codePath": "packages/react/src/meter",
+      "pageId": "6:3388",
+      "componentSetId": "7:7956",
+      "componentId": null,
+      "componentKey": null,
+      "assetType": "component_set",
+      "variantCount": 3,
+      "axes": {
+        "Level": ["Low", "Medium", "High"]
+      },
+      "dependsOn": [],
+      "note": "Axes are design states and variants. @ds/react has no styling props yet (ADR 0003), so they have no counterpart in the prop catalogue.",
+      "generatedAt": "2026-12-02"
+    },
+    "NavigationMenu": {
+      "source": "main",
+      "codePath": "packages/react/src/navigation-menu",
+      "pageId": "6:3381",
+      "componentSetId": "7:7298",
+      "componentId": null,
+      "componentKey": null,
+      "assetType": "component_set",
+      "variantCount": 3,
+      "axes": {
+        "State": ["Default", "Hover", "Open"]
+      },
+      "dependsOn": [],
+      "note": "Axes are design states and variants. @ds/react has no styling props yet (ADR 0003), so they have no counterpart in the prop catalogue. Also on the page: Navigation trigger, Navigation panel.",
+      "generatedAt": "2026-12-02"
+    },
+    "NumberField": {
+      "source": "main",
+      "codePath": "packages/react/src/number-field",
+      "pageId": "6:3354",
+      "componentSetId": "6:4577",
+      "componentId": null,
+      "componentKey": null,
+      "assetType": "component_set",
+      "variantCount": 3,
+      "axes": {
+        "State": ["Default", "Focus", "Disabled"]
+      },
+      "dependsOn": [],
+      "note": "Axes are design states and variants. @ds/react has no styling props yet (ADR 0003), so they have no counterpart in the prop catalogue.",
+      "generatedAt": "2026-12-02"
+    },
+    "OTPField": {
+      "source": "main",
+      "codePath": "packages/react/src/otp-field",
+      "pageId": "6:3355",
+      "componentSetId": "6:4675",
+      "componentId": null,
+      "componentKey": null,
+      "assetType": "component_set",
+      "variantCount": 4,
+      "axes": {
+        "State": ["Empty", "Partial", "Complete", "Invalid"]
+      },
+      "dependsOn": [],
+      "note": "Axes are design states and variants. @ds/react has no styling props yet (ADR 0003), so they have no counterpart in the prop catalogue.",
+      "generatedAt": "2026-12-02"
+    },
+    "Popover": {
+      "source": "main",
+      "codePath": "packages/react/src/popover",
+      "pageId": "6:3373",
+      "componentSetId": null,
+      "componentId": "7:7025",
+      "componentKey": null,
+      "assetType": "component",
+      "variantCount": null,
+      "dependsOn": ["Icon button", "Input"],
+      "note": "A single component, no variants.",
+      "generatedAt": "2026-12-02"
+    },
+    "PreviewCard": {
+      "source": "main",
+      "codePath": "packages/react/src/preview-card",
+      "pageId": "6:3375",
+      "componentSetId": null,
+      "componentId": "7:6399",
+      "componentKey": null,
+      "assetType": "component",
+      "variantCount": null,
+      "dependsOn": [],
+      "note": "A single component, no variants.",
+      "generatedAt": "2026-12-02"
+    },
+    "Progress": {
+      "source": "main",
+      "codePath": "packages/react/src/progress",
+      "pageId": "6:3389",
+      "componentSetId": "7:8014",
+      "componentId": null,
+      "componentKey": null,
+      "assetType": "component_set",
+      "variantCount": 4,
+      "axes": {
+        "Value": ["0%", "40%", "100%", "Indeterminate"]
+      },
+      "dependsOn": [],
+      "note": "Axes are design states and variants. @ds/react has no styling props yet (ADR 0003), so they have no counterpart in the prop catalogue.",
+      "generatedAt": "2026-12-02"
+    },
+    "Radio": {
+      "source": "main",
+      "codePath": "packages/react/src/radio",
+      "pageId": "6:3358",
+      "componentSetId": "6:4941",
+      "componentId": null,
+      "componentKey": null,
+      "assetType": "component_set",
+      "variantCount": 8,
+      "axes": {
+        "Checked": ["Unchecked", "Checked"],
+        "State": ["Default", "Hover", "Focus", "Disabled"]
+      },
+      "dependsOn": [],
+      "note": "Axes are design states and variants. @ds/react has no styling props yet (ADR 0003), so they have no counterpart in the prop catalogue.",
+      "generatedAt": "2026-12-02"
+    },
+    "RadioGroup": {
+      "source": "main",
+      "codePath": "packages/react/src/radio-group",
+      "pageId": "6:3359",
+      "componentSetId": "6:5008",
+      "componentId": null,
+      "componentKey": null,
+      "assetType": "component_set",
+      "variantCount": 2,
+      "axes": {
+        "Orientation": ["Vertical", "Horizontal"]
+      },
+      "dependsOn": ["Radio"],
+      "note": "Axes are design states and variants. @ds/react has no styling props yet (ADR 0003), so they have no counterpart in the prop catalogue.",
+      "generatedAt": "2026-12-02"
+    },
+    "ScrollArea": {
+      "source": "main",
+      "codePath": "packages/react/src/scroll-area",
+      "pageId": "6:3391",
+      "componentSetId": "7:8145",
+      "componentId": null,
+      "componentKey": null,
+      "assetType": "component_set",
+      "variantCount": 2,
+      "axes": {
+        "Scrollbar": ["Idle", "Hover"]
+      },
+      "dependsOn": [],
+      "note": "Axes are design states and variants. @ds/react has no styling props yet (ADR 0003), so they have no counterpart in the prop catalogue.",
+      "generatedAt": "2026-12-02"
+    },
+    "Select": {
+      "source": "main",
+      "codePath": "packages/react/src/select",
+      "pageId": "6:3362",
+      "componentSetId": "6:5256",
+      "componentId": null,
+      "componentKey": null,
+      "assetType": "component_set",
+      "variantCount": 5,
+      "axes": {
+        "State": ["Placeholder", "Filled", "Open", "Invalid", "Disabled"]
+      },
+      "dependsOn": [],
+      "note": "Axes are design states and variants. @ds/react has no styling props yet (ADR 0003), so they have no counterpart in the prop catalogue. Also on the page: Option, Select trigger, Select popup.",
+      "generatedAt": "2026-12-02"
+    },
+    "Separator": {
+      "source": "main",
+      "codePath": "packages/react/src/separator",
+      "pageId": "6:3390",
+      "componentSetId": "7:8051",
+      "componentId": null,
+      "componentKey": null,
+      "assetType": "component_set",
+      "variantCount": 2,
+      "axes": {
+        "Orientation": ["Horizontal", "Vertical"]
+      },
+      "dependsOn": [],
+      "note": "Axes are design states and variants. @ds/react has no styling props yet (ADR 0003), so they have no counterpart in the prop catalogue.",
+      "generatedAt": "2026-12-02"
+    },
+    "Slider": {
+      "source": "main",
+      "codePath": "packages/react/src/slider",
+      "pageId": "6:3361",
+      "componentSetId": "6:5173",
+      "componentId": null,
+      "componentKey": null,
+      "assetType": "component_set",
+      "variantCount": 6,
+      "axes": {
+        "Type": ["Single", "Range"],
+        "State": ["Default", "Focus", "Disabled"]
+      },
+      "dependsOn": [],
+      "note": "Axes are design states and variants. @ds/react has no styling props yet (ADR 0003), so they have no counterpart in the prop catalogue.",
+      "generatedAt": "2026-12-02"
+    },
+    "Switch": {
+      "source": "main",
+      "codePath": "packages/react/src/switch",
+      "pageId": "6:3360",
+      "componentSetId": "6:5079",
+      "componentId": null,
+      "componentKey": null,
+      "assetType": "component_set",
+      "variantCount": 6,
+      "axes": {
+        "Checked": ["Off", "On"],
+        "State": ["Default", "Focus", "Disabled"]
+      },
+      "dependsOn": [],
+      "note": "Axes are design states and variants. @ds/react has no styling props yet (ADR 0003), so they have no counterpart in the prop catalogue.",
+      "generatedAt": "2026-12-02"
+    },
+    "Tabs": {
+      "source": "main",
+      "codePath": "packages/react/src/tabs",
+      "pageId": "6:3380",
+      "componentSetId": null,
+      "componentId": "7:7223",
+      "componentKey": null,
+      "assetType": "component",
+      "variantCount": null,
+      "dependsOn": [],
+      "note": "A single component, no variants. Also on the page: Tab, Tabs.",
+      "generatedAt": "2026-12-02"
+    },
+    "Toast": {
+      "source": "main",
+      "codePath": "packages/react/src/toast",
+      "pageId": "6:3378",
+      "componentSetId": "7:6934",
+      "componentId": null,
+      "componentKey": null,
+      "assetType": "component_set",
+      "variantCount": 4,
+      "axes": {
+        "Type": ["Neutral", "Success", "Warning", "Danger"]
+      },
+      "dependsOn": ["Button", "Icon button"],
+      "note": "Axes are design states and variants. @ds/react has no styling props yet (ADR 0003), so they have no counterpart in the prop catalogue.",
+      "generatedAt": "2026-12-02"
+    },
+    "Toggle": {
+      "source": "main",
+      "codePath": "packages/react/src/toggle",
+      "pageId": "6:3349",
+      "componentSetId": "6:4159",
+      "componentId": null,
+      "componentKey": null,
+      "assetType": "component_set",
+      "variantCount": 10,
+      "axes": {
+        "Pressed": ["Off", "On"],
+        "State": ["Default", "Hover", "Focus", "Disabled", "With label"]
+      },
+      "dependsOn": [],
+      "note": "Axes are design states and variants. @ds/react has no styling props yet (ADR 0003), so they have no counterpart in the prop catalogue.",
+      "generatedAt": "2026-12-02"
+    },
+    "ToggleGroup": {
+      "source": "main",
+      "codePath": "packages/react/src/toggle-group",
+      "pageId": "6:3350",
+      "componentSetId": "6:4258",
+      "componentId": null,
+      "componentKey": null,
+      "assetType": "component_set",
+      "variantCount": 2,
+      "axes": {
+        "Orientation": ["Horizontal", "Vertical"]
+      },
+      "dependsOn": ["Toggle"],
+      "note": "Axes are design states and variants. @ds/react has no styling props yet (ADR 0003), so they have no counterpart in the prop catalogue.",
+      "generatedAt": "2026-12-02"
+    },
+    "Toolbar": {
+      "source": "main",
+      "codePath": "packages/react/src/toolbar",
+      "pageId": "6:3351",
+      "componentSetId": null,
+      "componentId": "6:4352",
+      "componentKey": null,
+      "assetType": "component",
+      "variantCount": null,
+      "dependsOn": ["Button", "Toggle"],
+      "note": "A single component, no variants.",
+      "generatedAt": "2026-12-02"
+    },
+    "Tooltip": {
+      "source": "main",
+      "codePath": "packages/react/src/tooltip",
+      "pageId": "6:3374",
+      "componentSetId": "7:7135",
+      "componentId": null,
+      "componentKey": null,
+      "assetType": "component_set",
+      "variantCount": 2,
+      "axes": {
+        "Side": ["Top", "Bottom"]
+      },
+      "dependsOn": [],
+      "note": "Axes are design states and variants. @ds/react has no styling props yet (ADR 0003), so they have no counterpart in the prop catalogue.",
+      "generatedAt": "2026-12-02"
+    }
+  },
+  "icons": {
+    "align-center": {
+      "source": "main",
+      "codePath": null,
+      "pageId": "6:3346",
+      "componentSetId": null,
+      "componentId": "6:3479",
+      "componentKey": null,
+      "assetType": "component",
+      "note": "lucide-react AlignCenterIcon (ADR 0010).",
+      "generatedAt": "2026-12-02"
+    },
+    "align-left": {
+      "source": "main",
+      "codePath": null,
+      "pageId": "6:3346",
+      "componentSetId": null,
+      "componentId": "6:3474",
+      "componentKey": null,
+      "assetType": "component",
+      "note": "lucide-react AlignLeftIcon (ADR 0010).",
+      "generatedAt": "2026-12-02"
+    },
+    "align-right": {
+      "source": "main",
+      "codePath": null,
+      "pageId": "6:3346",
+      "componentSetId": null,
+      "componentId": "6:3484",
+      "componentKey": null,
+      "assetType": "component",
+      "note": "lucide-react AlignRightIcon (ADR 0010).",
+      "generatedAt": "2026-12-02"
+    },
+    "arrow-right": {
+      "source": "main",
+      "codePath": null,
+      "pageId": "6:3346",
+      "componentSetId": null,
+      "componentId": "6:3512",
+      "componentKey": null,
+      "assetType": "component",
+      "note": "lucide-react ArrowRightIcon (ADR 0010).",
+      "generatedAt": "2026-12-02"
+    },
+    "bell": {
+      "source": "main",
+      "codePath": null,
+      "pageId": "6:3346",
+      "componentSetId": null,
+      "componentId": "6:3503",
+      "componentKey": null,
+      "assetType": "component",
+      "note": "lucide-react BellIcon (ADR 0010).",
+      "generatedAt": "2026-12-02"
+    },
+    "bold": {
+      "source": "main",
+      "codePath": null,
+      "pageId": "6:3346",
+      "componentSetId": null,
+      "componentId": "6:3460",
+      "componentKey": null,
+      "assetType": "component",
+      "note": "lucide-react BoldIcon (ADR 0010).",
+      "generatedAt": "2026-12-02"
+    },
+    "calendar": {
+      "source": "main",
+      "codePath": null,
+      "pageId": "6:3346",
+      "componentSetId": null,
+      "componentId": "6:3518",
+      "componentKey": null,
+      "assetType": "component",
+      "note": "lucide-react CalendarIcon (ADR 0010).",
+      "generatedAt": "2026-12-02"
+    },
+    "check": {
+      "source": "main",
+      "codePath": null,
+      "pageId": "6:3346",
+      "componentSetId": null,
+      "componentId": "6:3398",
+      "componentKey": null,
+      "assetType": "component",
+      "note": "lucide-react CheckIcon (ADR 0010).",
+      "generatedAt": "2026-12-02"
+    },
+    "chevron-down": {
+      "source": "main",
+      "codePath": null,
+      "pageId": "6:3346",
+      "componentSetId": null,
+      "componentId": "6:3412",
+      "componentKey": null,
+      "assetType": "component",
+      "note": "lucide-react ChevronDownIcon (ADR 0010).",
+      "generatedAt": "2026-12-02"
+    },
+    "chevron-left": {
+      "source": "main",
+      "codePath": null,
+      "pageId": "6:3346",
+      "componentSetId": null,
+      "componentId": "6:3421",
+      "componentKey": null,
+      "assetType": "component",
+      "note": "lucide-react ChevronLeftIcon (ADR 0010).",
+      "generatedAt": "2026-12-02"
+    },
+    "chevron-right": {
+      "source": "main",
+      "codePath": null,
+      "pageId": "6:3346",
+      "componentSetId": null,
+      "componentId": "6:3418",
+      "componentKey": null,
+      "assetType": "component",
+      "note": "lucide-react ChevronRightIcon (ADR 0010).",
+      "generatedAt": "2026-12-02"
+    },
+    "chevron-up": {
+      "source": "main",
+      "codePath": null,
+      "pageId": "6:3346",
+      "componentSetId": null,
+      "componentId": "6:3415",
+      "componentKey": null,
+      "assetType": "component",
+      "note": "lucide-react ChevronUpIcon (ADR 0010).",
+      "generatedAt": "2026-12-02"
+    },
+    "circle-check": {
+      "source": "main",
+      "codePath": null,
+      "pageId": "6:3346",
+      "componentSetId": null,
+      "componentId": "6:3439",
+      "componentKey": null,
+      "assetType": "component",
+      "note": "lucide-react CircleCheckIcon (ADR 0010).",
+      "generatedAt": "2026-12-02"
+    },
+    "circle-x": {
+      "source": "main",
+      "codePath": null,
+      "pageId": "6:3346",
+      "componentSetId": null,
+      "componentId": "6:3444",
+      "componentKey": null,
+      "assetType": "component",
+      "note": "lucide-react CircleXIcon (ADR 0010).",
+      "generatedAt": "2026-12-02"
+    },
+    "copy": {
+      "source": "main",
+      "codePath": null,
+      "pageId": "6:3346",
+      "componentSetId": null,
+      "componentId": "6:3488",
+      "componentKey": null,
+      "assetType": "component",
+      "note": "lucide-react CopyIcon (ADR 0010).",
+      "generatedAt": "2026-12-02"
+    },
+    "ellipsis": {
+      "source": "main",
+      "codePath": null,
+      "pageId": "6:3346",
+      "componentSetId": null,
+      "componentId": "6:3453",
+      "componentKey": null,
+      "assetType": "component",
+      "note": "lucide-react EllipsisIcon (ADR 0010).",
+      "generatedAt": "2026-12-02"
+    },
+    "eye": {
+      "source": "main",
+      "codePath": null,
+      "pageId": "6:3346",
+      "componentSetId": null,
+      "componentId": "6:3522",
+      "componentKey": null,
+      "assetType": "component",
+      "note": "lucide-react EyeIcon (ADR 0010).",
+      "generatedAt": "2026-12-02"
+    },
+    "info": {
+      "source": "main",
+      "codePath": null,
+      "pageId": "6:3346",
+      "componentSetId": null,
+      "componentId": "6:3430",
+      "componentKey": null,
+      "assetType": "component",
+      "note": "lucide-react InfoIcon (ADR 0010).",
+      "generatedAt": "2026-12-02"
+    },
+    "italic": {
+      "source": "main",
+      "codePath": null,
+      "pageId": "6:3346",
+      "componentSetId": null,
+      "componentId": "6:3465",
+      "componentKey": null,
+      "assetType": "component",
+      "note": "lucide-react ItalicIcon (ADR 0010).",
+      "generatedAt": "2026-12-02"
+    },
+    "mail": {
+      "source": "main",
+      "codePath": null,
+      "pageId": "6:3346",
+      "componentSetId": null,
+      "componentId": "6:3499",
+      "componentKey": null,
+      "assetType": "component",
+      "note": "lucide-react MailIcon (ADR 0010).",
+      "generatedAt": "2026-12-02"
+    },
+    "menu": {
+      "source": "main",
+      "codePath": null,
+      "pageId": "6:3346",
+      "componentSetId": null,
+      "componentId": "6:3508",
+      "componentKey": null,
+      "assetType": "component",
+      "note": "lucide-react MenuIcon (ADR 0010).",
+      "generatedAt": "2026-12-02"
+    },
+    "minus": {
+      "source": "main",
+      "codePath": null,
+      "pageId": "6:3346",
+      "componentSetId": null,
+      "componentId": "6:3409",
+      "componentKey": null,
+      "assetType": "component",
+      "note": "lucide-react MinusIcon (ADR 0010).",
+      "generatedAt": "2026-12-02"
+    },
+    "plus": {
+      "source": "main",
+      "codePath": null,
+      "pageId": "6:3346",
+      "componentSetId": null,
+      "componentId": "6:3406",
+      "componentKey": null,
+      "assetType": "component",
+      "note": "lucide-react PlusIcon (ADR 0010).",
+      "generatedAt": "2026-12-02"
+    },
+    "search": {
+      "source": "main",
+      "codePath": null,
+      "pageId": "6:3346",
+      "componentSetId": null,
+      "componentId": "6:3425",
+      "componentKey": null,
+      "assetType": "component",
+      "note": "lucide-react SearchIcon (ADR 0010).",
+      "generatedAt": "2026-12-02"
+    },
+    "settings": {
+      "source": "main",
+      "codePath": null,
+      "pageId": "6:3346",
+      "componentSetId": null,
+      "componentId": "6:3457",
+      "componentKey": null,
+      "assetType": "component",
+      "note": "lucide-react SettingsIcon (ADR 0010).",
+      "generatedAt": "2026-12-02"
+    },
+    "trash-2": {
+      "source": "main",
+      "codePath": null,
+      "pageId": "6:3346",
+      "componentSetId": null,
+      "componentId": "6:3495",
+      "componentKey": null,
+      "assetType": "component",
+      "note": "lucide-react Trash2Icon (ADR 0010).",
+      "generatedAt": "2026-12-02"
+    },
+    "triangle-alert": {
+      "source": "main",
+      "codePath": null,
+      "pageId": "6:3346",
+      "componentSetId": null,
+      "componentId": "6:3435",
+      "componentKey": null,
+      "assetType": "component",
+      "note": "lucide-react TriangleAlertIcon (ADR 0010).",
+      "generatedAt": "2026-12-02"
+    },
+    "underline": {
+      "source": "main",
+      "codePath": null,
+      "pageId": "6:3346",
+      "componentSetId": null,
+      "componentId": "6:3469",
+      "componentKey": null,
+      "assetType": "component",
+      "note": "lucide-react UnderlineIcon (ADR 0010).",
+      "generatedAt": "2026-12-02"
+    },
+    "user": {
+      "source": "main",
+      "codePath": null,
+      "pageId": "6:3346",
+      "componentSetId": null,
+      "componentId": "6:3448",
+      "componentKey": null,
+      "assetType": "component",
+      "note": "lucide-react UserIcon (ADR 0010).",
+      "generatedAt": "2026-12-02"
+    },
+    "x": {
+      "source": "main",
+      "codePath": null,
+      "pageId": "6:3346",
+      "componentSetId": null,
+      "componentId": "6:3402",
+      "componentKey": null,
+      "assetType": "component",
+      "note": "lucide-react XIcon (ADR 0010).",
+      "generatedAt": "2026-12-02"
+    }
+  }
 }

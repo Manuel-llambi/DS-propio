@@ -2,12 +2,12 @@
 
 How this repo reads its design source, and what it has recorded so far.
 
-**The design file is linked, and its variables have been read.**
+**The design file is linked, and its components have been recorded.**
 [`manifest.json`](./manifest.json) → `sources.main` holds its key, name and URL; everything else
-reads them from there. [`maps/tokens.json`](./maps/tokens.json) records all 183 variables against
-their tokens, and [`maps/components.json`](./maps/components.json) records the four components that
-have a Figma representation (Button, Switch, Input, Combobox) and no icons: the design file has none yet, and the icon set is Lucide
-([ADR 0010](../docs/ADR/0010-icons-come-from-lucide.md)).
+reads them from there. [`maps/components.json`](./maps/components.json) records, as of 2026-12-02, one
+entry per `@ds/react` module (40, three of them `not-modelled`) and the 30 Lucide icons on the
+`Icons` page ([ADR 0010](../docs/ADR/0010-icons-come-from-lucide.md)).
+[`maps/tokens.json`](./maps/tokens.json) is still empty: the variables have not been mapped to tokens.
 
 **Build isolation.** `.figma/` is development-time tooling only: it sits at the repo root outside
 every workspace package, no package source imports from it, and no build target reads it. Nothing
