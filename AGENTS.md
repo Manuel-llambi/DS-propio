@@ -120,6 +120,7 @@ Working against an accepted ADR without updating it is a defect, not a shortcut.
 | Authoring or changing a component                      | `packages/react/README.md`                                                                         |
 | Working on tokens                                      | `packages/tokens/README.md`                                                                        |
 | Adding or changing a story, or the preview app         | `apps/storybook/README.md`                                                                         |
+| Translating a style JSON into a component's CSS        | the `ds-style-to-css` skill                                                                        |
 | Reading the design source                              | `.figma/README.md`                                                                                 |
 | Designing or reviewing a screen, or a component's look | `docs/design/README.md` — start at `design-priorities`                                             |
 | Writing up what you found                              | `docs/research/README.md`                                                                          |
