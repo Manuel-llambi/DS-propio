@@ -55,6 +55,7 @@ system start at **0007**.
 | [0008](./0008-two-token-tiers-semantic-colour-references-primitives.md)                                 | Dos niveles de tokens: el color semántico referencia primitivos, y las rutas reflejan los nombres de Figma                | Draft    |
 | [0009](./0009-tokens-build-to-one-stylesheet-of-custom-properties-and-the-theme-is-a-root-attribute.md) | Los tokens se compilan en una sola stylesheet de custom properties, y el tema es un atributo en el elemento raíz          | Accepted |
 | [0010](./0010-icons-come-from-lucide.md)                                                                | Los iconos provienen de Lucide, a través de `lucide-react`                                                                | Draft    |
+| [0011](./0011-button-variant-and-size-are-props-rendered-as-data-attributes.md)                         | `Button` recibe sus primeras props propias, `variant` y `size`, y las expresa como atributos `data-<dataPrefix>-*`        | Draft    |
 
 <!-- adr-index:end -->
 

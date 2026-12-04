@@ -27,6 +27,12 @@ Medido el 2026-11-14 contra el registro de npm y el paquete instalado:
   `Dialog.Trigger`, …), los tipos de props y de estado de esas partes, y namespaces de los atributos
   de datos y las variables CSS que establecen las partes.
 
+**Estado al 2026-12-03: `Button` ya no es un _pass-through_.** Además de su estilo, añade dos props
+propias, `variant` y `size`, que el responsable pidió explícitamente; la decisión está en el
+[ADR 0011](./0011-button-variant-and-size-are-props-rendered-as-data-attributes.md). Las demás props,
+la ref, el estado y los atributos de datos siguen siendo los de Base UI. Los otros 41 módulos siguen
+siendo reexportaciones sin cambios.
+
 La tensión: la petición era incorporar todos los componentes a la vez, antes de que exista un
 sistema de tokens o cualquier decisión visual. Envolver cada parte en un componente propio
 implicaría escribir unas 38 superficies de props sin nada que poner en ellas, y cada una parecería
@@ -44,17 +50,18 @@ deliberada.
    directamente desde `@base-ui/react`. El módulo es el _seam_ donde un componente deja de ser un
    _pass-through_.
 5. Un módulo deja de ser un _pass-through_ componente por componente, cuando ese componente recibe
-   estilos o una API acotada. Ese cambio se hace en el módulo y no requiere un registro nuevo salvo
+   estilos, una API acotada o props propias. Ese cambio se hace en el módulo y no requiere un registro nuevo salvo
    que cambie las reglas 1 a 4.
 
 ## Contrato
 
-| Aspecto                               | Dónde                                           |
-| ------------------------------------- | ----------------------------------------------- |
-| La dependencia y su rango             | `packages/react/package.json`                   |
-| Un módulo _seam_ por punto de entrada | `packages/react/src/`                           |
-| La superficie pública                 | `packages/react/src/index.ts`                   |
-| Cumplimiento                          | `pnpm typecheck` (dentro de `pnpm verify`, CI). |
+| Aspecto                                      | Dónde                                                                                                                       |
+| -------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| La dependencia y su rango                    | `packages/react/package.json`                                                                                               |
+| Un módulo _seam_ por punto de entrada        | `packages/react/src/`                                                                                                       |
+| La superficie pública                        | `packages/react/src/index.ts`                                                                                               |
+| El primer módulo con props propias (regla 5) | `packages/react/src/button/Button.ts` ([ADR 0011](./0011-button-variant-and-size-are-props-rendered-as-data-attributes.md)) |
+| Cumplimiento                                 | `pnpm typecheck` (dentro de `pnpm verify`, CI).                                                                             |
 
 Nada hace cumplir la regla 4, y nada comprueba que el conjunto de módulos coincida con el conjunto
 de puntos de entrada de Base UI.

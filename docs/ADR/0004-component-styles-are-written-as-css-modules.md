@@ -25,7 +25,16 @@ Lo que es cierto hoy:
 - Todavía no existe ninguna hoja de estilos en `packages/react/`, y `packages/tokens` no produce
   nada, así que no hay ningún token que consumir.
 
-Este registro es Draft porque nada lo implementa. Solo registra la elección del enfoque.
+**Estado de la implementación (2026-12-03): un módulo lo implementa.** `Button` es el primer
+componente estilizado: su CSS Module está junto al módulo, `withClassName` le aplica la clase a la
+parte de Base UI sin cambiar sus props, y `css-modules.d.ts` declara el tipo de la importación.
+Desde el 2026-12-03 `Button` tiene además dos props propias, `variant` y `size`, que llegan a la hoja
+de estilos como atributos `data-ds-*` y no como clases
+([ADR 0011](./0011-button-variant-and-size-are-props-rendered-as-data-attributes.md)). El
+registro sigue en **Draft**: un solo componente piloto no prueba la convención para las partes de un
+namespace, ningún control hace cumplir la regla 2, y las consecuencias que deja abiertas (el build de
+publicación, la forma soportada de reestilizar una parte) no están resueltas. Como en el ADR 0003 y
+el ADR 0006, que también están mecanizados, promoverlo es decisión del responsable.
 
 ## Decisión
 
@@ -36,8 +45,14 @@ Este registro es Draft porque nada lo implementa. Solo registra la elección del
 
 ## Contrato
 
-Ningún artefacto materializa todavía esta decisión. La primera hoja de estilos de componente en
-`packages/react/src/` será su primer contrato, y esta tabla se completará entonces.
+| Aspecto                                         | Ubicación                                                                                                                        |
+| ----------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| La primera hoja de estilos (regla 1)            | [`packages/react/src/button/Button.module.css`](../../packages/react/src/button/Button.module.css)                               |
+| Cómo recibe la clase una parte de Base UI       | [`packages/react/src/internal/withClassName.tsx`](../../packages/react/src/internal/withClassName.tsx)                           |
+| El tipo de una importación `*.module.css`       | [`packages/react/src/css-modules.d.ts`](../../packages/react/src/css-modules.d.ts)                                               |
+| Que el estilo no cambie la superficie de props  | `pnpm prop-catalogue:check` ([ADR 0006](./0006-the-prop-surface-is-a-generated-catalogue-checked-in-ci.md))                      |
+| Cómo llega una prop propia a la hoja de estilos | Atributos `data-<dataPrefix>-*`, no clases ([ADR 0011](./0011-button-variant-and-size-are-props-rendered-as-data-attributes.md)) |
+| Aplicación de la regla 2                        | Ninguna. Nada impide añadir un runtime de estilos a `packages/react/package.json`.                                               |
 
 ## Consecuencias
 

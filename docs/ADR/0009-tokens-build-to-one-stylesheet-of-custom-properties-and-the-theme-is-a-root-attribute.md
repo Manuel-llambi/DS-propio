@@ -36,9 +36,10 @@ registro indica la forma que debe tener ese build, para que cambiarla sea una ed
 **Estado de la implementación (2026-12-03): el build existe y está en CI.** Es un script propio en
 Node, sin dependencias, en la carpeta `scripts/` de `@ds/tokens`; `pnpm build` lo ejecuta, y el job
 `verify` de CI ejecuta `pnpm build` y `pnpm test`, así que las reglas 1 a 5 y la 8 están mecanizadas
-y aplicadas. Las reglas 6 y 7 no lo están: ninguna stylesheet de componente ni la app de vista
-previa cargan `tokens.css` todavía, y nada verifica la regla 7. Por eso el registro pasa a
-**Accepted** por su parte mecanizada, y el contrato indica lo que falta.
+y aplicadas. La regla 6 se sigue en la app de vista previa, que importa `tokens.css` y pone el
+atributo de tema en el elemento raíz, y la regla 7 en la primera stylesheet de componente
+(`Button`); nada verifica ninguna de las dos. Por eso el registro pasa a **Accepted** por su parte
+mecanizada, y el contrato indica lo que falta.
 
 ## Decisión
 
@@ -65,15 +66,15 @@ previa cargan `tokens.css` todavía, y nada verifica la regla 7. Por eso el regi
 
 ## Contrato
 
-| Aspecto                                   | Ubicación                                                                                                                                                              |
-| ----------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| El build                                  | [`packages/tokens/scripts/build.mjs`](../../packages/tokens/scripts/build.mjs), ejecutado por `pnpm build`                                                             |
-| La salida y su exportación                | `packages/tokens/build/tokens.css` (generada, ignorada por git), exportada bajo el subpath `tokens.css` en `packages/tokens/package.json`                              |
-| Formas de valor que este registro no fija | [`packages/tokens/README.md`](../../packages/tokens/README.md#the-build): `fontFamily`, `fontWeight`, `number` y `shadow`                                              |
-| Aplicación de la regla 8                  | El build termina con código distinto de cero; `pnpm build` corre en el job `verify` de CI. Pruebas: [`tests/tokens-build.test.mjs`](../../tests/tokens-build.test.mjs) |
-| Dónde se carga la stylesheet              | En ningún lado todavía: la app de vista previa (`apps/storybook/.storybook/preview.ts`) no la importa.                                                                 |
-| Las primeras stylesheets que la siguen    | Ninguna.                                                                                                                                                               |
-| Aplicación de la regla 7                  | Ninguna.                                                                                                                                                               |
+| Aspecto                                   | Ubicación                                                                                                                                                                        |
+| ----------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| El build                                  | [`packages/tokens/scripts/build.mjs`](../../packages/tokens/scripts/build.mjs), ejecutado por `pnpm build`                                                                       |
+| La salida y su exportación                | `packages/tokens/build/tokens.css` (generada, ignorada por git), exportada bajo el subpath `tokens.css` en `packages/tokens/package.json`                                        |
+| Formas de valor que este registro no fija | [`packages/tokens/README.md`](../../packages/tokens/README.md#the-build): `fontFamily`, `fontWeight`, `number` y `shadow`                                                        |
+| Aplicación de la regla 8                  | El build termina con código distinto de cero; `pnpm build` corre en el job `verify` de CI. Pruebas: [`tests/tokens-build.test.mjs`](../../tests/tokens-build.test.mjs)           |
+| Dónde se carga la stylesheet              | La app de vista previa: [`apps/storybook/.storybook/preview.ts`](../../apps/storybook/.storybook/preview.ts) la importa y pone el atributo de tema en el elemento raíz (regla 6) |
+| Las primeras stylesheets que la siguen    | [`packages/react/src/button/Button.module.css`](../../packages/react/src/button/Button.module.css)                                                                               |
+| Aplicación de la regla 7                  | Ninguna.                                                                                                                                                                         |
 
 ## Consecuencias
 
@@ -92,8 +93,8 @@ previa cargan `tokens.css` todavía, y nada verifica la regla 7. Por eso el regi
 - La salida en `px` no respeta la preferencia de tamaño de fuente del usuario. Pasar a `rem` es un
   cambio a la regla 4.
 - El tema no sigue `prefers-color-scheme`. Un consumidor establece el atributo.
-- Mientras ninguna stylesheet ni la vista previa carguen `tokens.css`, ningún componente consume un
-  token.
+- Fuera de la vista previa, nada carga `tokens.css` por un consumidor: quien use `@ds/react` tiene
+  que importarla, y nada se lo indica todavía.
 - La regla 8 obliga a que el build sepa imprimir cada forma de valor presente: hoy eso incluye
   `shadow` (`shadow.tokens.json`) y `fontFamily`, además de las formas simples. Una forma nueva
   exige cambiar el script.

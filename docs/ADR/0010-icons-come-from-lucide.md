@@ -40,12 +40,12 @@ Lo que es cierto hoy:
 
 ## Contrato
 
-| Aspecto                              | Ubicación                                                                                   |
-| ------------------------------------ | ------------------------------------------------------------------------------------------- |
-| La dependencia                       | `packages/react/package.json`                                                               |
-| Tamaño del icono dentro de una parte | El CSS Module de la parte (hoy ninguna parte está estilizada)                               |
-| Los mismos iconos en Figma           | Página `Icons` del archivo de diseño, registrada en `.figma/maps/components.json` → `icons` |
-| Aplicación                           | Ninguna.                                                                                    |
+| Aspecto                              | Ubicación                                                                                                    |
+| ------------------------------------ | ------------------------------------------------------------------------------------------------------------ |
+| La dependencia                       | `packages/react/package.json`                                                                                |
+| Tamaño del icono dentro de una parte | El CSS Module de la parte: hoy solo [`Button.module.css`](../../packages/react/src/button/Button.module.css) |
+| Los mismos iconos en Figma           | Página `Icons` del archivo de diseño, registrada en `.figma/maps/components.json` → `icons`                  |
+| Aplicación                           | Ninguna.                                                                                                     |
 
 ## Consecuencias
 

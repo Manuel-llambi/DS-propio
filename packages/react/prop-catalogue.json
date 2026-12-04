@@ -6,7 +6,7 @@
     "@base-ui/react": "1.9.0",
     "typescript": "5.9.3"
   },
-  "counts": { "modules": 42, "components": 275, "distinctProps": 151, "propRows": 1596 },
+  "counts": { "modules": 42, "components": 275, "distinctProps": 153, "propRows": 1598 },
   "modules": {
     "accordion": {
       "file": "packages/react/src/accordion/Accordion.props.json",
@@ -1738,6 +1738,7 @@
       "Toast.Positioner",
       "Tooltip.Positioner"
     ],
+    "size": ["Button"],
     "smallStep": ["NumberField.Root"],
     "snapOnStep": ["NumberField.Root"],
     "snapPoint": ["Drawer.Root"],
@@ -2066,6 +2067,7 @@
       "Toggle",
       "ToggleGroup"
     ],
+    "variant": ["Button"],
     "virtualized": ["Autocomplete.Root", "Combobox.Root"]
   }
 }

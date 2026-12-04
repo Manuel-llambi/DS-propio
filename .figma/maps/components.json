@@ -78,7 +78,7 @@
         "State": ["Default", "Hover", "Active", "Focus", "Disabled"]
       },
       "dependsOn": [],
-      "note": "Axes are design states and variants. @ds/react has no styling props yet (ADR 0003), so they have no counterpart in the prop catalogue. Also on the page: Button, Icon button.",
+      "note": "Variant and Size are the props `variant` and `size` of @ds/react's Button, lower-cased (ADR 0011); State is pseudo-classes and data-disabled, not a prop. Also on the page: Button, Icon button.",
       "generatedAt": "2026-12-02"
     },
     "CSPProvider": {

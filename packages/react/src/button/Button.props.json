@@ -17,9 +17,15 @@
           "default": null,
           "required": false
         },
+        "size": { "type": "\"sm\" | \"md\" | \"lg\"", "default": "'md'", "required": false },
         "style": {
           "type": "CSSProperties | ((state: ButtonState) => CSSProperties | undefined)",
           "default": null,
+          "required": false
+        },
+        "variant": {
+          "type": "\"primary\" | \"secondary\" | \"outline\" | \"ghost\" | \"danger\"",
+          "default": "'primary'",
           "required": false
         }
       }

@@ -19,12 +19,12 @@ descend into a module only when you are in its territory.
 ## What this is
 
 A **design-system monorepo at an early state**: governance, documentation layers, Figma wiring, CI
-and tooling are in place. The component library **re-exports every Base UI component**, none of
-them styled yet. The tokens are **DTCG source files built to one stylesheet of CSS custom
+and tooling are in place. The component library **re-exports every Base UI component**; only
+`Button` is styled so far, and it alone has props of our own (`variant`, `size`; ADR 0011). The tokens are **DTCG source files built to one stylesheet of CSS custom
 properties**.
 
 ```
-packages/react/    @ds/react  — React component library. Base UI re-exported, one folder each; unstyled
+packages/react/    @ds/react  — React component library. Base UI re-exported, one folder each; Button styled
 packages/tokens/   @ds/tokens — design tokens as DTCG JSON, one file per collection, built to tokens.css
 apps/storybook/    storybook-web — preview app, globs the stories beside each component in packages/react
 docs/research/     pre-decision: what is measurably true
