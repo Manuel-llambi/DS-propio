@@ -30,8 +30,13 @@ Medido el 2026-11-14 contra el registro de npm y el paquete instalado:
 **Estado al 2026-12-03: `Button` ya no es un _pass-through_.** Además de su estilo, añade dos props
 propias, `variant` y `size`, que el responsable pidió explícitamente; la decisión está en el
 [ADR 0011](./0011-button-variant-and-size-are-props-rendered-as-data-attributes.md). Las demás props,
-la ref, el estado y los atributos de datos siguen siendo los de Base UI. Los otros 41 módulos siguen
-siendo reexportaciones sin cambios.
+la ref, el estado y los atributos de datos siguen siendo los de Base UI.
+
+**Estado al 2026-12-04: `Input` tampoco es un _pass-through_.** Recibió estilos y una prop propia,
+`leadingIcon`, que el responsable aprobó explícitamente. Sigue el patrón del ADR 0011, así que no
+requiere un registro nuevo (regla 5); está descrita en
+[`packages/react/README.md`](../../packages/react/README.md). Los otros 40 módulos siguen siendo
+reexportaciones sin cambios.
 
 La tensión: la petición era incorporar todos los componentes a la vez, antes de que exista un
 sistema de tokens o cualquier decisión visual. Envolver cada parte en un componente propio

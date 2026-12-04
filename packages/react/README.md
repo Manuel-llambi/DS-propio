@@ -1,8 +1,8 @@
 # @ds/react
 
 The React component library. Every Base UI component is re-exported here **with no API of our own**,
-except `Button`: it is the one styled module, and the one with props of our own, `variant` and
-`size`. Every other module under `src/` is still a pass-through with no styles.
+except two styled modules, each with props of our own: `Button` (`variant` and `size`) and `Input`
+(`leadingIcon`). Every other module under `src/` is still a pass-through with no styles.
 
 ## What is decided
 
@@ -12,6 +12,7 @@ except `Button`: it is the one styled module, and the one with props of our own,
 | Styles are CSS Modules beside the component                         | [ADR 0004](../../docs/ADR/0004-component-styles-are-written-as-css-modules.md)                                           |
 | A stylesheet reads tokens as `var(--ds-…)` and holds no other value | [ADR 0009](../../docs/ADR/0009-tokens-build-to-one-stylesheet-of-custom-properties-and-the-theme-is-a-root-attribute.md) |
 | `Button`'s `variant` and `size`, rendered as `data-ds-*` attributes | [ADR 0011](../../docs/ADR/0011-button-variant-and-size-are-props-rendered-as-data-attributes.md)                         |
+| `Input`'s `leadingIcon`, rendered as `data-ds-icon`                 | [Props of our own](#props-of-our-own), under ADR 0003 rule 5                                                             |
 | Icons are Lucide, imported from `lucide-react`                      | [ADR 0010](../../docs/ADR/0010-icons-come-from-lucide.md)                                                                |
 | One folder per component, named after its Base UI entry point       | [ADR 0005](../../docs/ADR/0005-one-folder-per-component-named-after-its-base-ui-entry-point.md)                          |
 | React 18 and 19 are supported as peers                              | `package.json` → `peerDependencies`                                                                                      |
@@ -26,7 +27,7 @@ src/<entry>/<Name>.ts            re-exports @base-ui/react/<entry>
 src/<entry>/<Name>.parts.ts      STYLED MODULES ONLY, when the export is a namespace of parts
 src/<entry>/<Name>.module.css    STYLED MODULES ONLY: the stylesheet
 src/<entry>/<Name>.stories.tsx   the component assembled with placeholder content
-src/<entry>/<Name>.test.tsx      ONLY Button so far: what the component writes onto the element
+src/<entry>/<Name>.test.tsx      ONLY Button and Input so far: what the component writes onto the element
 src/internal/withClassName.tsx   gives a Base UI part a class and changes nothing else about it
 src/css-modules.d.ts             the type of a `*.module.css` import
 src/<entry>/<Name>.props.json    GENERATED: every component and part of the module, with its props
@@ -58,7 +59,7 @@ utilities have no story.
 | `field/`              | `Field`             | yes   | no     |
 | `fieldset/`           | `Fieldset`          | yes   | no     |
 | `form/`               | `Form`              | yes   | no     |
-| `input/`              | `Input`             | yes   | no     |
+| `input/`              | `Input`             | yes   | yes    |
 | `menu/`               | `Menu`              | yes   | no     |
 | `menubar/`            | `Menubar`           | yes   | no     |
 | `merge-props/`        | `mergeProps`        | no    | no     |
@@ -110,16 +111,22 @@ indicators, separator, scroll-area scrollbar). That is the expected state, not a
 
 ### How a module is styled
 
-`button/` is the shape to copy for a single component. No namespace of parts is styled yet, so the
-second shape below has not been exercised.
+`button/` is the shape to copy for a single component. No namespace of parts is styled yet, and no
+single component is styled without a prop of our own, so the first and last shapes below have not
+been exercised.
 
-- **A single component** (`Input`): the module redeclares the export as
-  `withClassName(Base, styles.root)`, restates the type namespace Base UI merges onto it, and
-  re-exports the entry point's other names (its prop and state types, its `…DataAttributes`).
+- **A single component**: the module redeclares the export as `withClassName(Base, styles.root)`,
+  restates the type namespace Base UI merges onto it, and re-exports the entry point's other names
+  (its prop and state types, its `…DataAttributes`).
 - **A single component with props of our own** (`Button`): the same, but the export is a
   `forwardRef` component over `withClassName(Base, styles.root)`. It takes the props off, writes each
   as a `data-ds-<prop>` attribute, always (defaults included), and passes everything else through.
   Its props type extends Base UI's, and the namespace restates that type.
+- **A void element with content of our own** (`Input`): an `<input>` takes no children, so the
+  `forwardRef` component renders a wrapper `<span class={styles.root}>` holding the content and
+  `withClassName(Base, styles.input)`. The `data-ds-<prop>` attribute goes on the wrapper; the ref
+  and every Base UI prop — `className`, `style` and `render` included — go to the Base UI element.
+  The wrapper reads the element's state with `:has()`.
 - **A namespace of parts** (`Switch`, `Combobox`): a `<Name>.parts.ts` file exports every part. A
   styled part is `withClassName(Base.Part, styles.part)` plus its type namespace; a part with no
   styles is passed through with `export import Part = Base.Part`. The module then does
@@ -173,6 +180,47 @@ a decision that was not made, recorded so it is not mistaken for one.
 - **Icon stroke width.** Unbound in Figma (1.5 at 16px, 2 at 20px), so not set; see
   [ADR 0010](../../docs/ADR/0010-icons-come-from-lucide.md).
 
+### Props of our own
+
+A prop that follows the ADR 0011 pattern (rendered as a `data-ds-<name>` attribute that is always
+set, typed in the module, listed in the catalogue) needs no new record: ADR 0003 rule 5 covers it,
+and it is listed here. `Button`'s `variant` and `size` have their own record, ADR 0011, because they
+set the pattern.
+
+| Component | Prop          | Type        | Default     | Attribute                                                        | Figma axis                 | Approved                 |
+| --------- | ------------- | ----------- | ----------- | ---------------------------------------------------------------- | -------------------------- | ------------------------ |
+| `Input`   | `leadingIcon` | `ReactNode` | `undefined` | `data-ds-icon`: `'leading'` when an icon is given, else `'none'` | `Icon` (`None`, `Leading`) | By the owner, 2026-12-04 |
+
+`leadingIcon` is decorative: the component wraps it in `aria-hidden`, so it carries no meaning a
+screen reader would miss. Icons come from `lucide-react`
+([ADR 0010](../../docs/ADR/0010-icons-come-from-lucide.md)).
+
+### Gaps the Input met
+
+`Input` was measured on the Figma component set `Input` (all 12 variants: Icon None and Leading,
+every state) through the figma-console bridge, the same way as `Button`. Every bound value has its
+token; the gaps are values Figma does not bind and states it does not draw.
+
+- **Width.** Figma draws every cell 240 wide, unbound, so no width is set: the box takes the
+  input's intrinsic width. `className` and `style` reach the `<input>`, not the box, so a consumer
+  cannot size the box from outside yet.
+- **The focus ring.** Figma draws it as a `border.focus` stroke of `border-width.2` inside the edge.
+  The stylesheet keeps the `border-width.1` border, recoloured, and adds an inset shadow of
+  `border-width.1`, so the content does not move by a pixel on focus.
+- **Focus is `:focus-visible`, not `data-focused`.** Base UI sets `data-focused`, `data-filled` and
+  `data-invalid` only inside `Field.Root`. Focus uses the pseudo-class, as `Button` does, so it works
+  outside a Field.
+- **Filled needs no selector.** Figma's Filled state is the value in `text.default` against the
+  placeholder in `text.subtle`; `::placeholder` expresses it, so `data-filled` is not used.
+- **Invalid works only inside a Field.** It reads `data-invalid`; a standalone input with
+  `aria-invalid` is not styled.
+- **Combined states are not drawn.** Figma has no Invalid + Hover or Invalid + Focus cell. The
+  stylesheet lets Invalid override Hover and Focus override Invalid; that order is an inference.
+- **Disabled is opacity and `bg.muted`.** The text keeps its colour; `text.disabled` is not used.
+- **Icon stroke width.** Unbound in Figma (1.5 at 16px), so not set, as on `Button`.
+- **No transition**, **the typeface is not loaded**, and **`size.36` is below the 44-point touch
+  target**: the same gaps as `Button`.
+
 ## What is not decided
 
 Each of these is open. Decide it when a component forces the question, and write the decision down.
@@ -181,9 +229,10 @@ Each of these is open. Decide it when a component forces the question, and write
 - How a consumer restyles a part
 - Build tooling and the published entry points — `package.json` → `exports` points at source for
   now, which is enough for the workspace and Storybook but not for publishing
-- Component testing beyond static markup. `Button.test.tsx` renders with `react-dom/server`, so it
-  checks attributes and classes but not refs, events or computed styles; there is no DOM
-  environment in the test setup
+- Component testing beyond static markup. `Button.test.tsx` and `Input.test.tsx` render with
+  `react-dom/server`, so they check attributes and classes but not events or computed styles; there
+  is no DOM environment in the test setup. `Input.test.tsx` checks its ref on the element tree the
+  component returns, not on a mounted element
 - Nothing checks that the modules here match the entry points of the installed Base UI version
 
 ## Commands

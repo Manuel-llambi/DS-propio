@@ -15,6 +15,7 @@
           "default": null,
           "required": false
         },
+        "leadingIcon": { "type": "ReactNode", "default": null, "required": false },
         "onValueChange": {
           "type": "((value: string, eventDetails: { reason: \"none\"; event: Event; cancel: () => void; allowPropagation: () => void; isCanceled: boolean; isPropagationAllowed: boolean; trigger: Element | undefined; }) => void)",
           "default": null,

@@ -20,7 +20,8 @@ descend into a module only when you are in its territory.
 
 A **design-system monorepo at an early state**: governance, documentation layers, Figma wiring, CI
 and tooling are in place. The component library **re-exports every Base UI component**; only
-`Button` is styled so far, and it alone has props of our own (`variant`, `size`; ADR 0011). The tokens are **DTCG source files built to one stylesheet of CSS custom
+`Button` and `Input` are styled so far, and they alone have props of our own (`Button`'s `variant` and
+`size`, ADR 0011; `Input`'s `leadingIcon`, recorded in `packages/react/README.md`). The tokens are **DTCG source files built to one stylesheet of CSS custom
 properties**.
 
 ```

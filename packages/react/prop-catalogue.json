@@ -6,7 +6,7 @@
     "@base-ui/react": "1.9.0",
     "typescript": "5.9.3"
   },
-  "counts": { "modules": 42, "components": 275, "distinctProps": 153, "propRows": 1598 },
+  "counts": { "modules": 42, "components": 275, "distinctProps": 154, "propRows": 1599 },
   "modules": {
     "accordion": {
       "file": "packages/react/src/accordion/Accordion.props.json",
@@ -1179,6 +1179,7 @@
       "Select.Item"
     ],
     "largeStep": ["NumberField.Root", "Slider.Root"],
+    "leadingIcon": ["Input"],
     "length": ["OTPField.Root"],
     "limit": ["Autocomplete.Root", "Combobox.Root", "Toast.Provider"],
     "locale": [
