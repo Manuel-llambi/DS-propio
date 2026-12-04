@@ -26,26 +26,32 @@ export default meta;
 
 type Story = StoryObj<typeof meta>;
 
-// Hover, pressed and focus are interaction states: hover it, press it, or tab to it.
-export const Default: Story = {};
-
-export const Primary: Story = { args: { variant: 'primary' } };
-export const Secondary: Story = { args: { variant: 'secondary' } };
-export const Outline: Story = { args: { variant: 'outline' } };
-export const Ghost: Story = { args: { variant: 'ghost' } };
-export const Danger: Story = { args: { variant: 'danger' } };
-
-export const Small: Story = { args: { size: 'sm' } };
-export const Medium: Story = { args: { size: 'md' } };
-export const Large: Story = { args: { size: 'lg' } };
-
-export const WithIcon: Story = {
-  render: (args) => (
-    <Button {...args}>
-      <PlusIcon aria-hidden />
-      Button
-    </Button>
+// Every size side by side, without and with a leading icon, so each page shows the whole matrix.
+const allSizes: Story = {
+  argTypes: { size: { control: false } },
+  render: ({ children, ...args }) => (
+    <div style={{ display: 'grid', gap: '1rem', justifyItems: 'start' }}>
+      {[false, true].map((withIcon) => (
+        <div key={String(withIcon)} style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
+          {sizes.map((size) => (
+            <Button key={size} {...args} size={size as ButtonSize}>
+              {withIcon && <PlusIcon aria-hidden />}
+              {children}
+            </Button>
+          ))}
+        </div>
+      ))}
+    </div>
   ),
 };
 
-export const Disabled: Story = { args: { disabled: true } };
+// Hover, pressed and focus are interaction states: hover it, press it, or tab to it.
+export const Default: Story = {};
+
+export const Primary: Story = { ...allSizes, args: { variant: 'primary' } };
+export const Secondary: Story = { ...allSizes, args: { variant: 'secondary' } };
+export const Outline: Story = { ...allSizes, args: { variant: 'outline' } };
+export const Ghost: Story = { ...allSizes, args: { variant: 'ghost' } };
+export const Danger: Story = { ...allSizes, args: { variant: 'danger' } };
+
+export const Disabled: Story = { ...allSizes, args: { disabled: true } };
