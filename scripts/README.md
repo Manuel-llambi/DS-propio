@@ -17,6 +17,9 @@ earns a place in `pnpm verify`.
 | [`prop-catalogue.mjs`](./prop-catalogue.mjs) | `pnpm prop-catalogue` / `pnpm prop-catalogue:check` | generator | The prop surface of the React library, read from its types; the check is a **gate** on any change to it     |
 | [`verify-figma.mjs`](./verify-figma.mjs)     | `pnpm verify:figma`                                 | **gate**  | `.figma/maps/*.json` validate against their schemas, and claim no code path they lack                       |
 
+A script that belongs to one package lives in that package. The token build, for one, is
+[`packages/tokens/scripts/build.mjs`](../packages/tokens/scripts/build.mjs), run by `pnpm build`.
+
 ## The rule these follow
 
 A gate belongs here when its breach **produces no error anywhere else**. A malformed `.figma` map

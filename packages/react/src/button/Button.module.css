@@ -1,0 +1,149 @@
+/*
+ * Button — the Figma component set `Button` (6:3994): five variants, three sizes, every state.
+ * Every value is the token bound to that property in Figma, mapped through .figma/maps/tokens.json.
+ * Token references and structure only (ADR 0009, rule 7).
+ *
+ * The variant and the size arrive as `data-ds-variant` and `data-ds-size`, which the component
+ * always sets (ADR 0011). Interactive states are pseudo-classes and Base UI's `data-disabled`.
+ */
+
+.root {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  border: 0;
+  border-radius: var(--ds-radius-6);
+  font-family: var(--ds-font-family-sans);
+  font-weight: var(--ds-font-weight-500);
+  white-space: nowrap;
+  user-select: none;
+}
+
+/* ADR 0010, rule 3: the part sets the icon's size from a size token; its colour is inherited. */
+.root > svg {
+  flex-shrink: 0;
+}
+
+/* ── Sizes ─────────────────────────────────────────────────────────────────── */
+
+.root[data-ds-size='sm'] {
+  gap: var(--ds-spacing-6);
+  height: var(--ds-size-32);
+  padding: 0 var(--ds-spacing-12);
+  font-size: var(--ds-font-size-14);
+  line-height: var(--ds-line-height-20);
+}
+
+.root[data-ds-size='md'] {
+  gap: var(--ds-spacing-8);
+  height: var(--ds-size-36);
+  padding: 0 var(--ds-spacing-16);
+  font-size: var(--ds-font-size-14);
+  line-height: var(--ds-line-height-20);
+}
+
+.root[data-ds-size='lg'] {
+  gap: var(--ds-spacing-8);
+  height: var(--ds-size-44);
+  padding: 0 var(--ds-spacing-20);
+  font-size: var(--ds-font-size-16);
+  line-height: var(--ds-line-height-24);
+}
+
+.root[data-ds-size='sm'] > svg,
+.root[data-ds-size='md'] > svg {
+  width: var(--ds-size-16);
+  height: var(--ds-size-16);
+}
+
+.root[data-ds-size='lg'] > svg {
+  width: var(--ds-size-20);
+  height: var(--ds-size-20);
+}
+
+/* ── Variants: rest ────────────────────────────────────────────────────────── */
+
+.root[data-ds-variant='primary'] {
+  background-color: var(--ds-color-brand-default);
+  color: var(--ds-color-brand-on);
+}
+
+.root[data-ds-variant='secondary'] {
+  background-color: var(--ds-color-brand-secondary-default);
+  color: var(--ds-color-brand-secondary-on);
+}
+
+/*
+ * Figma draws Outline's stroke inside the edge and counts it in the layout: the height stays at the
+ * size token and the width grows by the stroke. A border under `box-sizing: border-box` does both.
+ */
+.root[data-ds-variant='outline'] {
+  border: var(--ds-border-width-1) solid var(--ds-color-border-default);
+  background-color: var(--ds-color-bg-default);
+  color: var(--ds-color-text-default);
+}
+
+.root[data-ds-variant='ghost'] {
+  background-color: transparent;
+  color: var(--ds-color-text-default);
+}
+
+.root[data-ds-variant='danger'] {
+  background-color: var(--ds-color-danger-default);
+  color: var(--ds-color-danger-on);
+}
+
+/* ── Variants: hover ───────────────────────────────────────────────────────── */
+
+@media (hover: hover) {
+  .root[data-ds-variant='primary']:hover:not([data-disabled]) {
+    background-color: var(--ds-color-brand-hover);
+  }
+
+  .root[data-ds-variant='secondary']:hover:not([data-disabled]) {
+    background-color: var(--ds-color-brand-secondary-hover);
+  }
+
+  .root[data-ds-variant='outline']:hover:not([data-disabled]),
+  .root[data-ds-variant='ghost']:hover:not([data-disabled]) {
+    background-color: var(--ds-color-bg-subtle);
+  }
+
+  .root[data-ds-variant='danger']:hover:not([data-disabled]) {
+    background-color: var(--ds-color-danger-hover);
+  }
+}
+
+/* ── Variants: active ──────────────────────────────────────────────────────── */
+
+.root[data-ds-variant='primary']:active:not([data-disabled]) {
+  background-color: var(--ds-color-brand-active);
+}
+
+.root[data-ds-variant='secondary']:active:not([data-disabled]) {
+  background-color: var(--ds-color-brand-secondary-active);
+}
+
+.root[data-ds-variant='outline']:active:not([data-disabled]),
+.root[data-ds-variant='ghost']:active:not([data-disabled]) {
+  background-color: var(--ds-color-bg-muted);
+}
+
+/* There is no `color.danger.active`: Figma's Danger/Active cell is bound to `danger.hover`. */
+.root[data-ds-variant='danger']:active:not([data-disabled]) {
+  background-color: var(--ds-color-danger-hover);
+}
+
+/* ── Every variant ─────────────────────────────────────────────────────────── */
+
+/* Figma draws focus as a stroke outside the edge, with no gap. */
+.root:focus-visible {
+  outline: var(--ds-border-width-2) solid var(--ds-color-border-focus);
+  outline-offset: 0;
+}
+
+.root[data-disabled] {
+  opacity: var(--ds-opacity-40);
+}

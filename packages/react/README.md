@@ -1,9 +1,8 @@
 # @ds/react
 
-The React component library. Every Base UI component is re-exported here **with no API of our own**.
-Every module under `src/` is still a pass-through with no styles. Button, Switch, Input and Combobox
-were styled once (commit `984fd60`) and returned to pass-throughs when the token set was renamed and
-their stylesheets no longer resolved.
+The React component library. Every Base UI component is re-exported here **with no API of our own**,
+except two styled modules, each with props of our own: `Button` (`variant` and `size`) and `Input`
+(`leadingIcon`). Every other module under `src/` is still a pass-through with no styles.
 
 ## What is decided
 
@@ -12,6 +11,8 @@ their stylesheets no longer resolved.
 | Behaviour comes from `@base-ui/react`, re-exported unchanged        | [ADR 0003](../../docs/ADR/0003-the-library-re-exports-base-ui-entry-points-unchanged.md)                                 |
 | Styles are CSS Modules beside the component                         | [ADR 0004](../../docs/ADR/0004-component-styles-are-written-as-css-modules.md)                                           |
 | A stylesheet reads tokens as `var(--ds-…)` and holds no other value | [ADR 0009](../../docs/ADR/0009-tokens-build-to-one-stylesheet-of-custom-properties-and-the-theme-is-a-root-attribute.md) |
+| `Button`'s `variant` and `size`, rendered as `data-ds-*` attributes | [ADR 0011](../../docs/ADR/0011-button-variant-and-size-are-props-rendered-as-data-attributes.md)                         |
+| `Input`'s `leadingIcon`, rendered as `data-ds-icon`                 | [Props of our own](#props-of-our-own), under ADR 0003 rule 5                                                             |
 | Icons are Lucide, imported from `lucide-react`                      | [ADR 0010](../../docs/ADR/0010-icons-come-from-lucide.md)                                                                |
 | One folder per component, named after its Base UI entry point       | [ADR 0005](../../docs/ADR/0005-one-folder-per-component-named-after-its-base-ui-entry-point.md)                          |
 | React 18 and 19 are supported as peers                              | `package.json` → `peerDependencies`                                                                                      |
@@ -26,6 +27,7 @@ src/<entry>/<Name>.ts            re-exports @base-ui/react/<entry>
 src/<entry>/<Name>.parts.ts      STYLED MODULES ONLY, when the export is a namespace of parts
 src/<entry>/<Name>.module.css    STYLED MODULES ONLY: the stylesheet
 src/<entry>/<Name>.stories.tsx   the component assembled with placeholder content
+src/<entry>/<Name>.test.tsx      ONLY Button and Input so far: what the component writes onto the element
 src/internal/withClassName.tsx   gives a Base UI part a class and changes nothing else about it
 src/css-modules.d.ts             the type of a `*.module.css` import
 src/<entry>/<Name>.props.json    GENERATED: every component and part of the module, with its props
@@ -38,50 +40,50 @@ utilities have no story.
 
 ### Modules
 
-| Folder                | Main export         | Story |
-| --------------------- | ------------------- | ----- |
-| `accordion/`          | `Accordion`         | yes   |
-| `alert-dialog/`       | `AlertDialog`       | yes   |
-| `autocomplete/`       | `Autocomplete`      | yes   |
-| `avatar/`             | `Avatar`            | yes   |
-| `button/`             | `Button`            | yes   |
-| `checkbox/`           | `Checkbox`          | yes   |
-| `checkbox-group/`     | `CheckboxGroup`     | yes   |
-| `collapsible/`        | `Collapsible`       | yes   |
-| `combobox/`           | `Combobox`          | yes   |
-| `context-menu/`       | `ContextMenu`       | yes   |
-| `csp-provider/`       | `CSPProvider`       | no    |
-| `dialog/`             | `Dialog`            | yes   |
-| `direction-provider/` | `DirectionProvider` | no    |
-| `drawer/`             | `Drawer`            | yes   |
-| `field/`              | `Field`             | yes   |
-| `fieldset/`           | `Fieldset`          | yes   |
-| `form/`               | `Form`              | yes   |
-| `input/`              | `Input`             | yes   |
-| `menu/`               | `Menu`              | yes   |
-| `menubar/`            | `Menubar`           | yes   |
-| `merge-props/`        | `mergeProps`        | no    |
-| `meter/`              | `Meter`             | yes   |
-| `navigation-menu/`    | `NavigationMenu`    | yes   |
-| `number-field/`       | `NumberField`       | yes   |
-| `otp-field/`          | `OTPField`          | yes   |
-| `popover/`            | `Popover`           | yes   |
-| `preview-card/`       | `PreviewCard`       | yes   |
-| `progress/`           | `Progress`          | yes   |
-| `radio/`              | `Radio`             | yes   |
-| `radio-group/`        | `RadioGroup`        | yes   |
-| `scroll-area/`        | `ScrollArea`        | yes   |
-| `select/`             | `Select`            | yes   |
-| `separator/`          | `Separator`         | yes   |
-| `slider/`             | `Slider`            | yes   |
-| `switch/`             | `Switch`            | yes   |
-| `tabs/`               | `Tabs`              | yes   |
-| `toast/`              | `Toast`             | yes   |
-| `toggle/`             | `Toggle`            | yes   |
-| `toggle-group/`       | `ToggleGroup`       | yes   |
-| `toolbar/`            | `Toolbar`           | yes   |
-| `tooltip/`            | `Tooltip`           | yes   |
-| `use-render/`         | `useRender`         | no    |
+| Folder                | Main export         | Story | Styled |
+| --------------------- | ------------------- | ----- | ------ |
+| `accordion/`          | `Accordion`         | yes   | no     |
+| `alert-dialog/`       | `AlertDialog`       | yes   | no     |
+| `autocomplete/`       | `Autocomplete`      | yes   | no     |
+| `avatar/`             | `Avatar`            | yes   | no     |
+| `button/`             | `Button`            | yes   | yes    |
+| `checkbox/`           | `Checkbox`          | yes   | no     |
+| `checkbox-group/`     | `CheckboxGroup`     | yes   | no     |
+| `collapsible/`        | `Collapsible`       | yes   | no     |
+| `combobox/`           | `Combobox`          | yes   | no     |
+| `context-menu/`       | `ContextMenu`       | yes   | no     |
+| `csp-provider/`       | `CSPProvider`       | no    | no     |
+| `dialog/`             | `Dialog`            | yes   | no     |
+| `direction-provider/` | `DirectionProvider` | no    | no     |
+| `drawer/`             | `Drawer`            | yes   | no     |
+| `field/`              | `Field`             | yes   | no     |
+| `fieldset/`           | `Fieldset`          | yes   | no     |
+| `form/`               | `Form`              | yes   | no     |
+| `input/`              | `Input`             | yes   | yes    |
+| `menu/`               | `Menu`              | yes   | no     |
+| `menubar/`            | `Menubar`           | yes   | no     |
+| `merge-props/`        | `mergeProps`        | no    | no     |
+| `meter/`              | `Meter`             | yes   | no     |
+| `navigation-menu/`    | `NavigationMenu`    | yes   | no     |
+| `number-field/`       | `NumberField`       | yes   | no     |
+| `otp-field/`          | `OTPField`          | yes   | no     |
+| `popover/`            | `Popover`           | yes   | no     |
+| `preview-card/`       | `PreviewCard`       | yes   | no     |
+| `progress/`           | `Progress`          | yes   | no     |
+| `radio/`              | `Radio`             | yes   | no     |
+| `radio-group/`        | `RadioGroup`        | yes   | no     |
+| `scroll-area/`        | `ScrollArea`        | yes   | no     |
+| `select/`             | `Select`            | yes   | no     |
+| `separator/`          | `Separator`         | yes   | no     |
+| `slider/`             | `Slider`            | yes   | no     |
+| `switch/`             | `Switch`            | yes   | no     |
+| `tabs/`               | `Tabs`              | yes   | no     |
+| `toast/`              | `Toast`             | yes   | no     |
+| `toggle/`             | `Toggle`            | yes   | no     |
+| `toggle-group/`       | `ToggleGroup`       | yes   | no     |
+| `toolbar/`            | `Toolbar`           | yes   | no     |
+| `tooltip/`            | `Tooltip`           | yes   | no     |
+| `use-render/`         | `useRender`         | no    | no     |
 
 Usage, parts and props are Base UI's. The reference for a module is the page of the same name in
 the documentation bundled with the dependency, under `docs/react/components/` in the installed
@@ -109,19 +111,38 @@ indicators, separator, scroll-area scrollbar). That is the expected state, not a
 
 ### How a module is styled
 
-No module is styled today; commit `984fd60` holds the last styled `button/` and `switch/`, the two
-shapes to copy.
+`button/` is the shape to copy for a single component. No namespace of parts is styled yet, and no
+single component is styled without a prop of our own, so the first and last shapes below have not
+been exercised.
 
-- **A single component** (`Button`, `Input`): the module redeclares the export as
-  `withClassName(Base, styles.root)` and restates the type namespace Base UI merges onto it.
+- **A single component**: the module redeclares the export as `withClassName(Base, styles.root)`,
+  restates the type namespace Base UI merges onto it, and re-exports the entry point's other names
+  (its prop and state types, its `…DataAttributes`).
+- **A single component with props of our own** (`Button`): the same, but the export is a
+  `forwardRef` component over `withClassName(Base, styles.root)`. It takes the props off, writes each
+  as a `data-ds-<prop>` attribute, always (defaults included), and passes everything else through.
+  Its props type extends Base UI's, and the namespace restates that type.
+- **A void element with content of our own** (`Input`): an `<input>` takes no children, so the
+  `forwardRef` component renders a wrapper `<span class={styles.root}>` holding the content and
+  `withClassName(Base, styles.input)`. The `data-ds-<prop>` attribute goes on the wrapper; the ref
+  and every Base UI prop — `className`, `style` and `render` included — go to the Base UI element.
+  The wrapper reads the element's state with `:has()`.
 - **A namespace of parts** (`Switch`, `Combobox`): a `<Name>.parts.ts` file exports every part. A
   styled part is `withClassName(Base.Part, styles.part)` plus its type namespace; a part with no
   styles is passed through with `export import Part = Base.Part`. The module then does
   `export * as <Name> from './<Name>.parts'`.
 
-Either way the props are Base UI's: `pnpm prop-catalogue:check` is the check that a styled module
-did not alter the prop surface. A
-consumer's `className` is kept and placed after ours.
+Apart from props of our own, the props are Base UI's: `pnpm prop-catalogue:check` is the check that
+a styled module did not alter the prop surface unintentionally. A consumer's `className` — a string or a function of the part's
+state — is kept and placed after ours.
+
+Interactive states are styled with pseudo-classes and Base UI's data attributes, never with a prop:
+`:hover`, `:active`, `:focus-visible`, `[data-disabled]`. The attributes a part sets are listed in
+its `…DataAttributes` export. A prop of our own is styled through its attribute
+(`.root[data-ds-variant='danger']`), never through a class per value.
+
+The stylesheet reads tokens, so a page using a styled component must load `@ds/tokens`'s
+`tokens.css`. Storybook does; nothing tells a consumer to yet.
 
 ### What a stylesheet may contain
 
@@ -133,23 +154,72 @@ check in this repository, and so does `var()` of a custom property that does not
 Do not add a token to fill a gap in a component. Where the first styled modules met a gap, they did
 without, and the gap is listed below.
 
-### Gaps the first styled modules met
+### Gaps the Button met
 
-Each is a decision that was not made, recorded so it is not mistaken for one.
+`Button` was measured on the Figma component set `Button` (all 35 variants: every variant and size,
+every state) through the figma-console bridge; each value in the stylesheet is the variable bound in
+Figma, mapped through [`.figma/maps/tokens.json`](../../.figma/maps/tokens.json). Each gap below is
+a decision that was not made, recorded so it is not mistaken for one.
 
-- **One look per component.** A variant (`secondary`, `destructive`, a size) would be a prop of our
-  own. `Button` is the accent fill only.
-- **No font family.** There is no font-family token; every styled part inherits it.
-- **No shadow.** The Combobox popup is separated from the page by `border.default` alone, which is
-  1.48:1 against the page in the light theme.
-- **No easing.** Transitions name a duration token and use the browser's default curve.
-- **No z-index.** `Combobox.Positioner` is passed through and stacks in document order.
-- **The switch thumb has no role.** It uses `bg.inverse` when off, the only fill that reaches 3:1
-  against `bg.muted` in both themes, and `accent.on` when on.
-- **The focus ring.** `border.focus` at `border-width.2`, offset by `spacing.2` on Button and
-  Switch, and drawn over the border on Input and the Combobox field. The offset was chosen here,
-  not decided.
-- **Icon stroke width.** See [ADR 0010](../../docs/ADR/0010-icons-come-from-lucide.md).
+- **The typeface is not loaded.** `font-family.sans` names Inter, and nothing ships or loads the
+  font file; where Inter is not installed the button renders in the generic `sans-serif`.
+- **Disabled is opacity alone.** Figma dims the whole button with `opacity.40` and keeps the label
+  on the variant's text colour; `text.disabled` is not used.
+- **The focus ring.** Figma draws it as a `border.focus` stroke of `border-width.2` outside the edge,
+  with no gap, so `outline-offset` is `0`. It is the same for every variant.
+- **Danger has no Active colour.** There is no `color.danger.active`; Figma's Danger/Active cell is
+  bound to `danger.hover`, and so is the stylesheet. No token was added.
+- **sm and lg states are not drawn.** Figma draws the five states at md only, and Default at sm and
+  lg; the stylesheet gives sm and lg the md state colours.
+- **Outline keeps its border on focus.** Figma's Outline/Focus cell replaces the 1px stroke with the
+  focus stroke and is 2px narrower; the stylesheet keeps the border so focus does not change the
+  width.
+- **No transition.** Figma defines none, so the state changes are instant.
+- **Height is below the touch target.** `size.36` (md) and `size.32` (sm) are under the 44-point
+  target in [`form-and-layering`](../../docs/design/form-and-layering.md) (DR5); only lg reaches it.
+- **Icon stroke width.** Unbound in Figma (1.5 at 16px, 2 at 20px), so not set; see
+  [ADR 0010](../../docs/ADR/0010-icons-come-from-lucide.md).
+
+### Props of our own
+
+A prop that follows the ADR 0011 pattern (rendered as a `data-ds-<name>` attribute that is always
+set, typed in the module, listed in the catalogue) needs no new record: ADR 0003 rule 5 covers it,
+and it is listed here. `Button`'s `variant` and `size` have their own record, ADR 0011, because they
+set the pattern.
+
+| Component | Prop          | Type        | Default     | Attribute                                                        | Figma axis                 | Approved                 |
+| --------- | ------------- | ----------- | ----------- | ---------------------------------------------------------------- | -------------------------- | ------------------------ |
+| `Input`   | `leadingIcon` | `ReactNode` | `undefined` | `data-ds-icon`: `'leading'` when an icon is given, else `'none'` | `Icon` (`None`, `Leading`) | By the owner, 2026-12-04 |
+
+`leadingIcon` is decorative: the component wraps it in `aria-hidden`, so it carries no meaning a
+screen reader would miss. Icons come from `lucide-react`
+([ADR 0010](../../docs/ADR/0010-icons-come-from-lucide.md)).
+
+### Gaps the Input met
+
+`Input` was measured on the Figma component set `Input` (all 12 variants: Icon None and Leading,
+every state) through the figma-console bridge, the same way as `Button`. Every bound value has its
+token; the gaps are values Figma does not bind and states it does not draw.
+
+- **Width.** Figma draws every cell 240 wide, unbound, so no width is set: the box takes the
+  input's intrinsic width. `className` and `style` reach the `<input>`, not the box, so a consumer
+  cannot size the box from outside yet.
+- **The focus ring.** Figma draws it as a `border.focus` stroke of `border-width.2` inside the edge.
+  The stylesheet keeps the `border-width.1` border, recoloured, and adds an inset shadow of
+  `border-width.1`, so the content does not move by a pixel on focus.
+- **Focus is `:focus-visible`, not `data-focused`.** Base UI sets `data-focused`, `data-filled` and
+  `data-invalid` only inside `Field.Root`. Focus uses the pseudo-class, as `Button` does, so it works
+  outside a Field.
+- **Filled needs no selector.** Figma's Filled state is the value in `text.default` against the
+  placeholder in `text.subtle`; `::placeholder` expresses it, so `data-filled` is not used.
+- **Invalid works only inside a Field.** It reads `data-invalid`; a standalone input with
+  `aria-invalid` is not styled.
+- **Combined states are not drawn.** Figma has no Invalid + Hover or Invalid + Focus cell. The
+  stylesheet lets Invalid override Hover and Focus override Invalid; that order is an inference.
+- **Disabled is opacity and `bg.muted`.** The text keeps its colour; `text.disabled` is not used.
+- **Icon stroke width.** Unbound in Figma (1.5 at 16px), so not set, as on `Button`.
+- **No transition**, **the typeface is not loaded**, and **`size.36` is below the 44-point touch
+  target**: the same gaps as `Button`.
 
 ## What is not decided
 
@@ -159,7 +229,10 @@ Each of these is open. Decide it when a component forces the question, and write
 - How a consumer restyles a part
 - Build tooling and the published entry points — `package.json` → `exports` points at source for
   now, which is enough for the workspace and Storybook but not for publishing
-- Component testing
+- Component testing beyond static markup. `Button.test.tsx` and `Input.test.tsx` render with
+  `react-dom/server`, so they check attributes and classes but not events or computed styles; there
+  is no DOM environment in the test setup. `Input.test.tsx` checks its ref on the element tree the
+  component returns, not on a mounted element
 - Nothing checks that the modules here match the entry points of the installed Base UI version
 
 ## Commands

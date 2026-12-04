@@ -13,11 +13,15 @@ sistema de tokens, y "modos y temas" como la cuarta.
 
 Lo que existía cuando se tomó esta decisión, el 2026-11-14:
 
-- El archivo de Figma vinculado contenía 183 variables locales en 11 colecciones, leídas mediante la
-  API de plugins: Color primitives (74), Color semantic (42, modos Light y Dark), Spacing (15), Size
-  (9), Border width (3), Radius (9), Opacity (8), Font size (8), Line height (7), Font weight (3),
-  Duration (5). Se crearon en ese archivo el mismo día, como exploración, antes de que existiera
-  ningún token en el código.
+- El archivo de Figma vinculado contenía variables locales creadas ese mismo día, como exploración,
+  antes de que existiera ningún token en el código.
+- Medido el 2026-12-03 sobre el archivo de Figma vinculado hoy (`.figma/manifest.json`), leyendo
+  cada variable local mediante la API de plugins: 223 variables en 14 colecciones. Primitives (74),
+  Color semantic (51, modos Light y Dark), Spacing (18), Size (15), Border width (4), Radius (9),
+  Opacity (8), Font family (2), Font size (10), Line height (9), Font weight (4), Duration (6),
+  Z-index (8), Breakpoint (5). Las 223 corresponden a un token en `.figma/maps/tokens.json`, sin
+  diferencias de valor por modo. Las seis sombras (`shadow.xs` a `shadow.2xl`) son estilos de efecto
+  en Figma, no variables.
 - `.figma/schema/tokens.schema.json` ya describe el lado de código del mapa como "the DTCG tokens
   under packages/tokens/tokens/", así que la ubicación y la familia de formato estaban anticipadas
   por el andamiaje, pero no registradas en ningún lado como decisión.
@@ -46,8 +50,8 @@ modos).
 5. Estos archivos son la fuente canónica de los valores de token. Un valor que difiere en Figma es
    una desviación en Figma.
 6. Un tipo de token que el formato define pero que las variables de Figma no pueden contener
-   (`shadow`, `cubicBezier`) igualmente pertenece a estos archivos cuando se agregue; no tener una
-   variable de Figma no es motivo para dejar un token fuera de la fuente.
+   (`shadow`, `cubicBezier`) igualmente pertenece a estos archivos; no tener una variable de Figma
+   no es motivo para dejar un token fuera de la fuente. `shadow.tokens.json` ya sigue esta regla.
 
 ## Contrato
 
@@ -60,9 +64,9 @@ modos).
 | Aplicación                         | `pnpm verify:figma`: solo el mapa             |
 
 Nada valida los archivos de tokens en sí. El 2026-11-14 se verificaron una vez con un script
-descartable (cada referencia se resuelve en ambos temas; existen las 183 rutas del mapa) y **no** se
-validaron contra el JSON Schema publicado, que no compilaba en el validador que usa este
-repositorio.
+descartable y **no** se validaron contra el JSON Schema publicado, que no compilaba en el validador
+que usa este repositorio. El 2026-12-03 se repitió la comprobación descartable: cada referencia se
+resuelve en ambos temas y existen las 223 rutas del mapa.
 
 ## Consecuencias
 
@@ -79,7 +83,7 @@ repositorio.
 - "Un archivo por colección" no se cumple para una colección con modos: Color semantic son dos
   archivos. Agregar un modo agrega un archivo, y agregar un token implica editar cada archivo de
   modo.
-- Doce archivos pequeños y un resolver, donde un único archivo sería más fácil de leer completo.
+- Dieciséis archivos pequeños y un resolver, donde un único archivo sería más fácil de leer completo.
 - No hay build. Nada convierte estos archivos en custom properties de CSS ni en constantes tipadas,
   así que ningún componente puede consumir un token todavía, y ninguna herramienta ha leído nunca el
   documento del resolver.

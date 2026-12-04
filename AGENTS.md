@@ -19,12 +19,13 @@ descend into a module only when you are in its territory.
 ## What this is
 
 A **design-system monorepo at an early state**: governance, documentation layers, Figma wiring, CI
-and tooling are in place. The component library **re-exports every Base UI component**, none of
-them styled yet. The tokens are **DTCG source files built to one stylesheet of CSS custom
+and tooling are in place. The component library **re-exports every Base UI component**; only
+`Button` and `Input` are styled so far, and they alone have props of our own (`Button`'s `variant` and
+`size`, ADR 0011; `Input`'s `leadingIcon`, recorded in `packages/react/README.md`). The tokens are **DTCG source files built to one stylesheet of CSS custom
 properties**.
 
 ```
-packages/react/    @ds/react  — React component library. Base UI re-exported, one folder each; unstyled
+packages/react/    @ds/react  — React component library. Base UI re-exported, one folder each; Button styled
 packages/tokens/   @ds/tokens — design tokens as DTCG JSON, one file per collection, built to tokens.css
 apps/storybook/    storybook-web — preview app, globs the stories beside each component in packages/react
 docs/research/     pre-decision: what is measurably true
@@ -119,6 +120,7 @@ Working against an accepted ADR without updating it is a defect, not a shortcut.
 | Authoring or changing a component                      | `packages/react/README.md`                                                                         |
 | Working on tokens                                      | `packages/tokens/README.md`                                                                        |
 | Adding or changing a story, or the preview app         | `apps/storybook/README.md`                                                                         |
+| Translating a style JSON into a component's CSS        | the `ds-style-to-css` skill                                                                        |
 | Reading the design source                              | `.figma/README.md`                                                                                 |
 | Designing or reviewing a screen, or a component's look | `docs/design/README.md` — start at `design-priorities`                                             |
 | Writing up what you found                              | `docs/research/README.md`                                                                          |
