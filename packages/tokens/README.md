@@ -97,5 +97,5 @@ deterministic: names in code-point order, LF endings, no timestamps or paths.
 
 The tests are in [`tests/tokens-build.test.mjs`](../../tests/tokens-build.test.mjs).
 
-Nothing loads `tokens.css` yet: no component stylesheet reads a token, and the Storybook preview
-does not import it.
+The Storybook preview imports `tokens.css`, and `Button`'s stylesheet in `@ds/react` reads it. A
+consumer of `@ds/react` has to import it too; nothing tells them so yet.

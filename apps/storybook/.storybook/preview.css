@@ -1,0 +1,6 @@
+/* Preview scaffolding, not part of the library: paints the page behind every story in the theme. */
+body {
+  background-color: var(--ds-color-bg-default);
+  color: var(--ds-color-text-default);
+  font-family: var(--ds-font-family-sans);
+}

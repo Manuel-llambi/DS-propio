@@ -4,7 +4,7 @@ The preview app for `@ds/react`. Workspace package name: `storybook-web`.
 
 `.storybook/` holds the whole configuration; this app contains no stories of its own. The library
 has at least one story per component, each showing the component assembled with placeholder content.
-No component is styled yet; every story renders with no styles.
+Only `Button` is styled; every other story renders with no styles of its own.
 
 ## Running it
 
@@ -29,12 +29,18 @@ packages/react/src/**/<Name>.stories.tsx
 workspace link, so a story hot-reloads against the component being edited, with no build step in
 between.
 
-`.storybook/preview.ts` imports the token stylesheet from the `tokens.css` subpath of the tokens package. That file is build
-output, so the `dev` and `build` scripts of this app run the token build first.
+`.storybook/preview.ts` imports the token stylesheet from the `tokens.css` subpath of the tokens
+package (a workspace dependency of this app). That file is build output, so the `dev` and `build`
+scripts of this app run the token build first.
 
-The same file adds a **Theme** switch to the toolbar (light, dark) and a decorator that sets the
-theme attribute on the root element and paints a page behind the story. The decorator is preview
-scaffolding: its font family is a stand-in, because the system has no font-family token.
+The same file adds a **Theme** switch to the toolbar and a decorator that sets the theme attribute
+on the root element (`document.documentElement`), not on a container around the story, because Base
+UI renders popups in a portal outside it
+([ADR 0009](../../docs/ADR/0009-tokens-build-to-one-stylesheet-of-custom-properties-and-the-theme-is-a-root-attribute.md),
+rule 6). The attribute's prefix is read from `/ds.config.json` and the themes from the tokens
+resolver, so neither is restated here. `.storybook/preview.css` paints the page behind the story
+with the theme's background, text colour and `font-family.sans`; it is preview scaffolding, not
+part of the library.
 
 ## What a story is for
 
