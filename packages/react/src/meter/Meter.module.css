@@ -1,0 +1,63 @@
+/*
+ * Meter — the Figma component set `Meter` (7:7956): axis Level (Low, Medium, High).
+ * Every value is the token bound to that property in Figma, mapped through .figma/maps/tokens.json.
+ * Token references and structure only (ADR 0009, rule 7).
+ *
+ * Level is a prop of our own on Root, `level`, which arrives as `data-ds-level` and is always set
+ * (ADR 0011 pattern; approved by the owner 2026-12-04, Figma report 24:2080): Base UI's Meter writes
+ * no data attribute and takes only a number. The track's height is `size.8`, added for it.
+ *
+ * Figma lays the label and the value in a row above the track; that row is not a Base UI part, so the
+ * root is a grid: label at the start, value at the end, track across both.
+ */
+
+.root {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  row-gap: var(--ds-spacing-8);
+  font-family: var(--ds-font-family-sans);
+}
+
+.label {
+  color: var(--ds-color-text-default);
+  font-size: var(--ds-font-size-14);
+  font-weight: var(--ds-font-weight-500);
+  line-height: var(--ds-line-height-20);
+}
+
+.value {
+  grid-column: 2;
+  color: var(--ds-color-text-muted);
+  font-size: var(--ds-font-size-14);
+  font-weight: var(--ds-font-weight-400);
+  line-height: var(--ds-line-height-20);
+}
+
+.track {
+  grid-column: 1 / -1;
+  height: var(--ds-size-8);
+  overflow: hidden;
+  border-radius: var(--ds-radius-full);
+  background-color: var(--ds-color-bg-muted);
+}
+
+.indicator {
+  height: 100%;
+  border-radius: var(--ds-radius-full);
+}
+
+/* ── Levels ────────────────────────────────────────────────────────────────── */
+
+.root[data-ds-level='low'] .indicator {
+  background-color: var(--ds-color-success-default);
+}
+
+.root[data-ds-level='medium'] .indicator {
+  background-color: var(--ds-color-warning-default);
+}
+
+.root[data-ds-level='high'] .indicator {
+  background-color: var(--ds-color-danger-default);
+}

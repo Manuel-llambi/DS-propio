@@ -1,0 +1,137 @@
+/*
+ * Menu — the Figma component `Menu popup` (7:6599) and the component set `Menu item` (7:6547):
+ * axes Type (Action, Checkbox, Radio, Submenu, Danger) and State (Default, Highlighted, Disabled).
+ * Every value is the token bound to that property in Figma, mapped through .figma/maps/tokens.json.
+ * Token references and structure only (ADR 0009, rule 7).
+ *
+ * Action, Checkbox, Radio and Submenu are distinct Base UI parts, one class each. Highlighted and
+ * Disabled are Base UI's `data-highlighted` and `data-disabled`. Danger is a prop of our own on Item,
+ * `variant`, which arrives as `data-ds-variant` and is always set (ADR 0011 pattern; approved by the
+ * owner 2026-12-04, Figma report 16:2310).
+ * ContextMenu reuses these parts (../context-menu/ContextMenu.parts.ts).
+ *
+ * Figma does not draw the stacking order; the positioner reads `z-index.popover`, unmeasured.
+ */
+
+.positioner {
+  z-index: var(--ds-z-index-popover);
+}
+
+.popup {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  padding: var(--ds-spacing-4);
+  border: var(--ds-border-width-1) solid var(--ds-color-border-default);
+  border-radius: var(--ds-radius-8);
+  outline: none;
+  background-color: var(--ds-color-surface-overlay);
+  box-shadow: var(--ds-shadow-md);
+  font-family: var(--ds-font-family-sans);
+}
+
+/* ── Items ─────────────────────────────────────────────────────────────────── */
+
+.item,
+.linkItem,
+.checkboxItem,
+.radioItem,
+.submenuTrigger {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: var(--ds-spacing-8);
+  height: var(--ds-size-32);
+  padding: 0 var(--ds-spacing-8);
+  border-radius: var(--ds-radius-4);
+  outline: none;
+  color: var(--ds-color-text-default);
+  font-size: var(--ds-font-size-14);
+  font-weight: var(--ds-font-weight-400);
+  line-height: var(--ds-line-height-20);
+  text-decoration: none;
+  cursor: default;
+  user-select: none;
+}
+
+.item[data-highlighted],
+.linkItem[data-highlighted],
+.checkboxItem[data-highlighted],
+.radioItem[data-highlighted],
+.submenuTrigger[data-highlighted],
+.submenuTrigger[data-popup-open] {
+  background-color: var(--ds-color-bg-muted);
+}
+
+.item[data-disabled],
+.checkboxItem[data-disabled],
+.radioItem[data-disabled],
+.submenuTrigger[data-disabled] {
+  opacity: var(--ds-opacity-40);
+}
+
+/* ADR 0010, rule 3: the part sets the icon's size from a size token. Leading icons and the
+ * submenu chevron are `text.muted`. */
+.item > svg,
+.linkItem > svg,
+.submenuTrigger > svg {
+  flex-shrink: 0;
+  width: var(--ds-size-16);
+  height: var(--ds-size-16);
+  color: var(--ds-color-text-muted);
+}
+
+/* Figma ends a submenu item with its chevron, at the far edge. */
+.submenuTrigger > svg:last-child {
+  margin-left: auto;
+}
+
+.checkboxItemIndicator,
+.radioItemIndicator {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: var(--ds-size-16);
+  height: var(--ds-size-16);
+  color: var(--ds-color-text-default);
+}
+
+.checkboxItemIndicator > svg,
+.radioItemIndicator > svg {
+  width: var(--ds-size-16);
+  height: var(--ds-size-16);
+}
+
+/* Danger: text and icon in `danger.text`, highlighted in `danger.subtle`. */
+.item[data-ds-variant='danger'],
+.item[data-ds-variant='danger'] > svg {
+  color: var(--ds-color-danger-text);
+}
+
+.item[data-ds-variant='danger'][data-highlighted] {
+  background-color: var(--ds-color-danger-subtle);
+}
+
+/* ── Structure ─────────────────────────────────────────────────────────────── */
+
+.groupLabel {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  height: var(--ds-size-28);
+  padding: 0 var(--ds-spacing-8);
+  color: var(--ds-color-text-subtle);
+  font-size: var(--ds-font-size-12);
+  font-weight: var(--ds-font-weight-500);
+  line-height: var(--ds-line-height-16);
+}
+
+/* Figma draws a `border.subtle` line with `spacing.4` above and below. */
+.separator {
+  flex-shrink: 0;
+  height: var(--ds-border-width-1);
+  margin: var(--ds-spacing-4) 0;
+  border: 0;
+  background-color: var(--ds-color-border-subtle);
+}

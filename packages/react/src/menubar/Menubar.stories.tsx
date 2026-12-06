@@ -1,35 +1,28 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Menu } from '../menu/Menu';
+import { MenuItems } from '../menu/Menu.stories';
 import { Menubar } from './Menubar';
 
 const meta: Meta = { title: 'Components/Menubar' };
 export default meta;
 
+const menus = ['File', 'Edit', 'View', 'Help'];
+
 export const Default: StoryObj = {
   render: () => (
     <Menubar>
-      <Menu.Root>
-        <Menu.Trigger>First</Menu.Trigger>
-        <Menu.Portal>
-          <Menu.Positioner sideOffset={4}>
-            <Menu.Popup>
-              <Menu.Item>Item one</Menu.Item>
-              <Menu.Item>Item two</Menu.Item>
-            </Menu.Popup>
-          </Menu.Positioner>
-        </Menu.Portal>
-      </Menu.Root>
-      <Menu.Root>
-        <Menu.Trigger>Second</Menu.Trigger>
-        <Menu.Portal>
-          <Menu.Positioner sideOffset={4}>
-            <Menu.Popup>
-              <Menu.Item>Item three</Menu.Item>
-              <Menu.Item>Item four</Menu.Item>
-            </Menu.Popup>
-          </Menu.Positioner>
-        </Menu.Portal>
-      </Menu.Root>
+      {menus.map((label) => (
+        <Menu.Root key={label}>
+          <Menu.Trigger>{label}</Menu.Trigger>
+          <Menu.Portal>
+            <Menu.Positioner sideOffset={8} align="start">
+              <Menu.Popup style={{ width: 228 }}>
+                <MenuItems />
+              </Menu.Popup>
+            </Menu.Positioner>
+          </Menu.Portal>
+        </Menu.Root>
+      ))}
     </Menubar>
   ),
 };

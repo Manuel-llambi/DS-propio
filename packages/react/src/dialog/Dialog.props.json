@@ -84,6 +84,7 @@
           "default": null,
           "required": false
         },
+        "size": { "type": "\"sm\" | \"md\"", "default": "'md'", "required": false },
         "style": {
           "type": "CSSProperties | ((state: DialogPopupState) => CSSProperties | undefined)",
           "default": null,

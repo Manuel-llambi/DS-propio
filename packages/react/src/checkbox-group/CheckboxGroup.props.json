@@ -18,6 +18,11 @@
           "default": null,
           "required": false
         },
+        "orientation": {
+          "type": "\"horizontal\" | \"vertical\"",
+          "default": "'vertical'",
+          "required": false
+        },
         "render": {
           "type": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, CheckboxGroupState>",
           "default": null,

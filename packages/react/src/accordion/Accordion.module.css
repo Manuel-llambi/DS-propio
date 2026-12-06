@@ -1,0 +1,81 @@
+/*
+ * Accordion — the Figma component `Accordion` (7:7738) and the component set `Accordion item`
+ * (7:7714): axes Open (True, False) and State (Default, Hover, Focus).
+ * Every value is the token bound to that property in Figma, mapped through .figma/maps/tokens.json.
+ * Token references and structure only (ADR 0009, rule 7).
+ *
+ * Open is Base UI's `data-open` on the item and `data-panel-open` on the trigger; Hover and Focus
+ * are pseudo-classes. No prop of our own.
+ */
+
+.root {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--ds-font-family-sans);
+}
+
+/* Figma draws the divider as an inside stroke on the bottom edge only. */
+.item {
+  box-sizing: border-box;
+  border-bottom: var(--ds-border-width-1) solid var(--ds-color-border-default);
+}
+
+/* The header is an <h3>: structure only, the trigger carries the type. */
+.header {
+  margin: 0;
+}
+
+.trigger {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  height: var(--ds-size-48);
+  margin: 0;
+  padding: 0 var(--ds-spacing-12);
+  border: 0;
+  border-radius: var(--ds-radius-4);
+  background-color: transparent;
+  color: var(--ds-color-text-default);
+  font-family: inherit;
+  font-size: var(--ds-font-size-14);
+  font-weight: var(--ds-font-weight-500);
+  line-height: var(--ds-line-height-20);
+  text-align: start;
+}
+
+/* ADR 0010, rule 3: the part sets the icon's size from a size token. Figma draws chevron-down closed
+ * and chevron-up open; one chevron-down turned half a turn draws both. */
+.trigger > svg {
+  flex-shrink: 0;
+  width: var(--ds-size-16);
+  height: var(--ds-size-16);
+  color: var(--ds-color-text-muted);
+}
+
+.trigger[data-panel-open] > svg {
+  transform: rotate(180deg);
+}
+
+@media (hover: hover) {
+  .trigger:hover:not([data-disabled]) {
+    background-color: var(--ds-color-bg-subtle);
+  }
+}
+
+/* Figma draws focus as a stroke outside the edge, with no gap. */
+.trigger:focus-visible {
+  outline: var(--ds-border-width-2) solid var(--ds-color-border-focus);
+  outline-offset: 0;
+}
+
+.panel {
+  box-sizing: border-box;
+  padding: 0 var(--ds-spacing-12) var(--ds-spacing-16);
+  color: var(--ds-color-text-muted);
+  font-size: var(--ds-font-size-14);
+  font-weight: var(--ds-font-weight-400);
+  line-height: var(--ds-line-height-20);
+}

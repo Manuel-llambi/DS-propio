@@ -240,7 +240,8 @@
           "type": "CSSProperties | ((state: MenuItemState) => CSSProperties | undefined)",
           "default": null,
           "required": false
-        }
+        },
+        "variant": { "type": "\"danger\" | \"default\"", "default": "'default'", "required": false }
       }
     },
     "Menu.LinkItem": {

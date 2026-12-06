@@ -1,35 +1,27 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { SearchIcon } from 'lucide-react';
 import { Autocomplete } from './Autocomplete';
 
-interface Option {
-  id: string;
-  value: string;
-}
-
-const options: Option[] = [
-  { id: '1', value: 'Option one' },
-  { id: '2', value: 'Option two' },
-  { id: '3', value: 'Option three' },
-];
+const cities = ['New York', 'New York Mills', 'New Year Island', 'Newark', 'Newcastle'];
 
 const meta: Meta = { title: 'Components/Autocomplete' };
 export default meta;
 
-export const Default: StoryObj = {
-  render: () => (
-    <Autocomplete.Root items={options}>
-      <label>
-        Label
-        <Autocomplete.Input placeholder="Type to filter" />
-      </label>
+function CityAutocomplete({ disabled = false }: { disabled?: boolean }) {
+  return (
+    <Autocomplete.Root items={cities} disabled={disabled}>
+      <Autocomplete.InputGroup style={{ width: 280 }}>
+        <SearchIcon aria-hidden />
+        <Autocomplete.Input placeholder="Search cities" aria-label="City" />
+      </Autocomplete.InputGroup>
       <Autocomplete.Portal>
         <Autocomplete.Positioner sideOffset={4}>
           <Autocomplete.Popup>
             <Autocomplete.Empty>No matches</Autocomplete.Empty>
             <Autocomplete.List>
-              {(option: Option) => (
-                <Autocomplete.Item key={option.id} value={option}>
-                  {option.value}
+              {(city: string) => (
+                <Autocomplete.Item key={city} value={city}>
+                  {city}
                 </Autocomplete.Item>
               )}
             </Autocomplete.List>
@@ -37,5 +29,9 @@ export const Default: StoryObj = {
         </Autocomplete.Positioner>
       </Autocomplete.Portal>
     </Autocomplete.Root>
-  ),
-};
+  );
+}
+
+export const Default: StoryObj = { render: () => <CityAutocomplete /> };
+
+export const Disabled: StoryObj = { render: () => <CityAutocomplete disabled /> };

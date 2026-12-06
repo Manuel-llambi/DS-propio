@@ -1,0 +1,36 @@
+/*
+ * Fieldset — the Figma component `Fieldset` (7:5675): one component, no axes.
+ * Every value is the token bound to that property in Figma, mapped through .figma/maps/tokens.json.
+ * Token references and structure only (ADR 0009, rule 7).
+ *
+ * The legend carries the group's name in 16/24 semibold over a `border.subtle` rule. Figma also
+ * draws a line of help text inside the legend; it is not a Base UI part, so it is not styled here.
+ * The rows Figma lays fields in are not parts either. No disabled state is drawn.
+ */
+
+.root {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-spacing-20);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-family: var(--ds-font-family-sans);
+}
+
+.legend {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-spacing-4);
+  width: 100%;
+  margin: 0;
+  padding: 0 0 var(--ds-spacing-12);
+  border-bottom: var(--ds-border-width-1) solid var(--ds-color-border-subtle);
+  color: var(--ds-color-text-default);
+  font-size: var(--ds-font-size-16);
+  font-weight: var(--ds-font-weight-600);
+  line-height: var(--ds-line-height-24);
+}
