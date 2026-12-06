@@ -20,25 +20,26 @@ have not been reviewed as a set.
 The sources are in `tokens/`; the build script is in `scripts/`; the generated stylesheet lands in
 `build/`, which is git-ignored.
 
-| File                               | Tokens | Type         | Notes                                                         |
-| ---------------------------------- | ------ | ------------ | ------------------------------------------------------------- |
-| `color-primitives.tokens.json`     | 74     | `color`      | Six 12-step ramps (50–1100), plus white and black             |
-| `color-semantic.light.tokens.json` | 51     | `color`      | Roles, as references to primitives                            |
-| `color-semantic.dark.tokens.json`  | 51     | `color`      | The same 51 paths, pointed at other steps                     |
-| `spacing.tokens.json`              | 18     | `dimension`  |                                                               |
-| `size.tokens.json`                 | 15     | `dimension`  |                                                               |
-| `border-width.tokens.json`         | 4      | `dimension`  |                                                               |
-| `radius.tokens.json`               | 9      | `dimension`  | `full` is 9999px                                              |
-| `opacity.tokens.json`              | 8      | `number`     | 0–1. The Figma variable holds the same value as 0–100         |
-| `font-family.tokens.json`          | 2      | `fontFamily` | Inter and Roboto Mono, each with a generic fallback           |
-| `font-size.tokens.json`            | 10     | `dimension`  |                                                               |
-| `line-height.tokens.json`          | 9      | `dimension`  | Absolute, in px                                               |
-| `font-weight.tokens.json`          | 4      | `fontWeight` |                                                               |
-| `duration.tokens.json`             | 6      | `duration`   |                                                               |
-| `z-index.tokens.json`              | 8      | `number`     | Named by role, not by value                                   |
-| `breakpoint.tokens.json`           | 5      | `dimension`  | Named by role, not by value                                   |
-| `shadow.tokens.json`               | 6      | `shadow`     | Effect styles in Figma; no variable can hold a shadow         |
-| `tokens.resolver.json`             | —      | resolver     | Combines the files; `theme` (light, dark) is the one modifier |
+| File                               | Tokens | Type         | Notes                                                                        |
+| ---------------------------------- | ------ | ------------ | ---------------------------------------------------------------------------- |
+| `color-primitives.tokens.json`     | 74     | `color`      | Six 12-step ramps (50–1100), plus white and black                            |
+| `color-semantic.light.tokens.json` | 51     | `color`      | Roles, as references to primitives                                           |
+| `color-semantic.dark.tokens.json`  | 51     | `color`      | The same 51 paths, pointed at other steps                                    |
+| `spacing.tokens.json`              | 18     | `dimension`  |                                                                              |
+| `size.tokens.json`                 | 16     | `dimension`  |                                                                              |
+| `border-width.tokens.json`         | 4      | `dimension`  |                                                                              |
+| `radius.tokens.json`               | 9      | `dimension`  | `full` is 9999px                                                             |
+| `opacity.tokens.json`              | 8      | `number`     | 0–1. The Figma variable holds the same value as 0–100                        |
+| `font-family.tokens.json`          | 2      | `fontFamily` | Inter and Roboto Mono, each with a generic fallback                          |
+| `font-size.tokens.json`            | 10     | `dimension`  |                                                                              |
+| `line-height.tokens.json`          | 9      | `dimension`  | Absolute, in px                                                              |
+| `font-weight.tokens.json`          | 4      | `fontWeight` |                                                                              |
+| `duration.tokens.json`             | 6      | `duration`   |                                                                              |
+| `z-index.tokens.json`              | 8      | `number`     | Named by role, not by value                                                  |
+| `breakpoint.tokens.json`           | 5      | `dimension`  | Named by role, not by value                                                  |
+| `panel-width.tokens.json`          | 3      | `dimension`  | Named by role, not by value. Drawer's and Dialog's widths, measured in Figma |
+| `shadow.tokens.json`               | 6      | `shadow`     | Effect styles in Figma; no variable can hold a shadow                        |
+| `tokens.resolver.json`             | —      | resolver     | Combines the files; `theme` (light, dark) is the one modifier                |
 
 A reference is written `{color.primary.700}`. The correspondence to Figma variables is in
 [`.figma/maps/tokens.json`](../../.figma/maps/tokens.json).

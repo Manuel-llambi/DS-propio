@@ -9,7 +9,9 @@ entry per `@ds/react` module (40, three of them `not-modelled`) and the 30 Lucid
 `Icons` page ([ADR 0010](../docs/ADR/0010-icons-come-from-lucide.md)).
 [`maps/tokens.json`](./maps/tokens.json) records, as of 2026-12-03, every local variable in the
 file (223 in 14 collections), each mapped to its token in `packages/tokens/tokens/` with no value
-drift; the six shadow tokens have no variable because Figma holds them as effect styles.
+drift; the six shadow tokens have no variable because Figma holds them as effect styles. On
+2026-12-04 the Panel width collection (3 variables) was added in code and in Figma together, and `size.8` the same day: 227 in
+15 collections.
 
 **Build isolation.** `.figma/` is development-time tooling only: it sits at the repo root outside
 every workspace package, no package source imports from it, and no build target reads it. Nothing
