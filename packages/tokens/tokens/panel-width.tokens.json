@@ -1,0 +1,24 @@
+{
+  "panel-width": {
+    "$type": "dimension",
+    "$description": "Widths of a floating panel, named by role (ADR 0008, rule 2). xs is Drawer's side panel; sm and md are Dialog's sizes.",
+    "xs": {
+      "$value": {
+        "value": 360,
+        "unit": "px"
+      }
+    },
+    "sm": {
+      "$value": {
+        "value": 400,
+        "unit": "px"
+      }
+    },
+    "md": {
+      "$value": {
+        "value": 560,
+        "unit": "px"
+      }
+    }
+  }
+}

@@ -1,0 +1,65 @@
+/*
+ * Checkbox — the Figma component set `Checkbox` (6:4774): axes Checked (Unchecked, Checked,
+ * Indeterminate) and State (Default, Hover, Focus, Disabled).
+ * Every value is the token bound to that property in Figma, mapped through .figma/maps/tokens.json.
+ * Token references and structure only (ADR 0009, rule 7).
+ *
+ * Checked is Base UI's `data-checked`, `data-unchecked` and `data-indeterminate`; Disabled is
+ * `data-disabled`; Hover and Focus are pseudo-classes. No prop of our own. The label is the
+ * consumer's element, not a part, so it is not styled here.
+ */
+
+.root {
+  box-sizing: border-box;
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: var(--ds-size-16);
+  height: var(--ds-size-16);
+  margin: 0;
+  padding: 0;
+  border: var(--ds-border-width-1) solid var(--ds-color-border-strong);
+  border-radius: var(--ds-radius-4);
+  background-color: var(--ds-color-bg-default);
+  color: var(--ds-color-brand-on);
+}
+
+/* Checked and Indeterminate: Figma draws a brand fill and no stroke. */
+.root[data-checked],
+.root[data-indeterminate] {
+  border-color: transparent;
+  background-color: var(--ds-color-brand-default);
+}
+
+@media (hover: hover) {
+  .root[data-unchecked]:not([data-indeterminate]):hover:not([data-disabled]) {
+    border-color: var(--ds-color-text-subtle);
+  }
+
+  .root[data-checked]:hover:not([data-disabled]),
+  .root[data-indeterminate]:hover:not([data-disabled]) {
+    background-color: var(--ds-color-brand-hover);
+  }
+}
+
+/* Figma draws focus as a stroke outside the edge, with no gap. */
+.root:focus-visible {
+  outline: var(--ds-border-width-2) solid var(--ds-color-border-focus);
+  outline-offset: 0;
+}
+
+/* Figma lowers the whole row (box and label) to `opacity.40`; only the box is ours. */
+.root[data-disabled] {
+  opacity: var(--ds-opacity-40);
+}
+
+/* ADR 0010, rule 3: the part sets the icon's size from a size token; its colour is `brand.on`. */
+.indicator {
+  display: inline-flex;
+}
+
+.indicator > svg {
+  width: var(--ds-size-12);
+  height: var(--ds-size-12);
+}

@@ -1,0 +1,104 @@
+/*
+ * Avatar — the Figma component set `Avatar` (7:7875): axes Type (Initials, Icon) and Size (24, 32,
+ * 40, 48, 64).
+ * Every value is the token bound to that property in Figma, mapped through .figma/maps/tokens.json.
+ * Token references and structure only (ADR 0009, rule 7).
+ *
+ * Type follows the fallback's content: initials are text, Icon is an <svg>, read with `:has()`.
+ * Size is a prop of our own, `size`, which arrives as `data-ds-size` and is always set (ADR 0011
+ * pattern; approved by the owner 2026-12-04, Figma report 15:417).
+ */
+
+.root {
+  box-sizing: border-box;
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: var(--ds-radius-full);
+  background-color: var(--ds-color-brand-subtle);
+  vertical-align: middle;
+  user-select: none;
+}
+
+/* Type=Icon: the fallback holds an icon instead of initials. */
+.root:has(> .fallback > svg) {
+  background-color: var(--ds-color-bg-muted);
+}
+
+/* Not drawn in Figma: the image fills the circle and nothing else. */
+.image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.fallback {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ds-color-brand-text);
+  font-family: var(--ds-font-family-sans);
+  font-weight: var(--ds-font-weight-600);
+}
+
+.fallback > svg {
+  flex-shrink: 0;
+  color: var(--ds-color-text-muted);
+}
+
+/* ── Sizes ─────────────────────────────────────────────────────────────────── */
+
+.root[data-ds-size='24'] {
+  width: var(--ds-size-24);
+  height: var(--ds-size-24);
+  font-size: var(--ds-font-size-12);
+  line-height: var(--ds-line-height-16);
+}
+
+.root[data-ds-size='32'] {
+  width: var(--ds-size-32);
+  height: var(--ds-size-32);
+  font-size: var(--ds-font-size-12);
+  line-height: var(--ds-line-height-16);
+}
+
+.root[data-ds-size='40'] {
+  width: var(--ds-size-40);
+  height: var(--ds-size-40);
+  font-size: var(--ds-font-size-14);
+  line-height: var(--ds-line-height-20);
+}
+
+.root[data-ds-size='48'] {
+  width: var(--ds-size-48);
+  height: var(--ds-size-48);
+  font-size: var(--ds-font-size-16);
+  line-height: var(--ds-line-height-24);
+}
+
+.root[data-ds-size='64'] {
+  width: var(--ds-size-64);
+  height: var(--ds-size-64);
+  font-size: var(--ds-font-size-24);
+  line-height: var(--ds-line-height-32);
+}
+
+/* ADR 0010, rule 3: the part sets the icon's size from a size token. */
+.root[data-ds-size='24'] .fallback > svg,
+.root[data-ds-size='32'] .fallback > svg {
+  width: var(--ds-size-16);
+  height: var(--ds-size-16);
+}
+
+.root[data-ds-size='40'] .fallback > svg,
+.root[data-ds-size='48'] .fallback > svg {
+  width: var(--ds-size-20);
+  height: var(--ds-size-20);
+}
+
+.root[data-ds-size='64'] .fallback > svg {
+  width: var(--ds-size-24);
+  height: var(--ds-size-24);
+}

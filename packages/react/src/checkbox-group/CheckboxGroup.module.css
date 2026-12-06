@@ -1,0 +1,27 @@
+/*
+ * CheckboxGroup — the Figma component set `Checkbox Group` (6:4860): axis Orientation (Vertical,
+ * Horizontal).
+ * Every value is the token bound to that property in Figma, mapped through .figma/maps/tokens.json.
+ * Token references and structure only (ADR 0009, rule 7).
+ *
+ * The element is the row of checkboxes Figma calls "Items". Orientation is a prop of our own,
+ * `orientation`, which arrives as `data-ds-orientation` and is always set (ADR 0011 pattern; approved
+ * by the owner 2026-12-04, Figma report 15:594). The group label is not a part of CheckboxGroup.
+ */
+
+.root {
+  box-sizing: border-box;
+  display: flex;
+}
+
+.root[data-ds-orientation='vertical'] {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--ds-spacing-8);
+}
+
+.root[data-ds-orientation='horizontal'] {
+  flex-direction: row;
+  align-items: center;
+  gap: var(--ds-spacing-24);
+}

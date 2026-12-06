@@ -1,0 +1,228 @@
+/*
+ * Combobox — the Figma component set `Combobox input` (6:5422), axis State (Empty, Typing, Multiple,
+ * Disabled); the components `Combobox chip`, `Combobox popup` and `Combobox empty`; and the
+ * component set `Option` (6:5228), axis State (Default, Highlighted, Selected, Disabled).
+ * Every value is the token bound to that property in Figma, mapped through .figma/maps/tokens.json.
+ * Token references and structure only (ADR 0009, rule 7).
+ *
+ * The box is Base UI's InputGroup. Empty is the placeholder; Typing is focus (`:focus-visible` on
+ * the input); Multiple is the box holding chips, read with `:has()`; Disabled is `data-disabled`.
+ * The options read Base UI's `data-highlighted`, `data-selected` and `data-disabled`; an empty popup
+ * is `data-empty`. No prop of our own.
+ *
+ * Figma does not draw the stacking order; the positioner reads `z-index.popover`, unmeasured.
+ */
+
+/* ── Input ─────────────────────────────────────────────────────────────────── */
+
+.inputGroup {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ds-spacing-6);
+  height: var(--ds-size-36);
+  padding: 0 var(--ds-spacing-6) 0 var(--ds-spacing-12);
+  border: var(--ds-border-width-1) solid var(--ds-color-border-default);
+  border-radius: var(--ds-radius-6);
+  background-color: var(--ds-color-bg-default);
+  font-family: var(--ds-font-family-sans);
+}
+
+/* Multiple: with chips in the box, Figma draws the start padding as `spacing.6`. */
+.inputGroup:has(.chip) {
+  padding-left: var(--ds-spacing-6);
+}
+
+/*
+ * Typing: Figma draws a `border.focus` stroke of `border-width.2` inside the edge. A 2px border would
+ * move the content by 1px, so the second pixel is an inset shadow of `border-width.1`, as in Input.
+ */
+.inputGroup:has(.input:focus-visible) {
+  border-color: var(--ds-color-border-focus);
+  box-shadow: inset 0 0 0 var(--ds-border-width-1) var(--ds-color-border-focus);
+}
+
+.inputGroup[data-disabled] {
+  background-color: var(--ds-color-bg-muted);
+  opacity: var(--ds-opacity-40);
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--ds-color-text-default);
+  font-family: inherit;
+  font-size: var(--ds-font-size-14);
+  font-weight: var(--ds-font-weight-400);
+  line-height: var(--ds-line-height-20);
+}
+
+/* Empty: the placeholder is `text.subtle`. Typing: the value is `text.default`. */
+.input::placeholder {
+  color: var(--ds-color-text-subtle);
+}
+
+/* Figma's "Value" row: the chips and the input, `spacing.4` apart. */
+.chips {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--ds-spacing-4);
+  min-width: 0;
+}
+
+.chip {
+  box-sizing: border-box;
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: var(--ds-spacing-4);
+  height: var(--ds-size-24);
+  padding: 0 var(--ds-spacing-4) 0 var(--ds-spacing-8);
+  border-radius: var(--ds-radius-4);
+  background-color: var(--ds-color-bg-muted);
+  color: var(--ds-color-text-default);
+  font-size: var(--ds-font-size-12);
+  font-weight: var(--ds-font-weight-500);
+  line-height: var(--ds-line-height-16);
+}
+
+/* The chip's remove button, and the box's clear and trigger buttons: icon buttons, no label. */
+.chipRemove,
+.clear,
+.trigger {
+  box-sizing: border-box;
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--ds-radius-4);
+  background: transparent;
+  color: var(--ds-color-text-muted);
+}
+
+.chipRemove {
+  width: var(--ds-size-16);
+  height: var(--ds-size-16);
+}
+
+.clear,
+.trigger {
+  width: var(--ds-size-24);
+  height: var(--ds-size-24);
+}
+
+/* ADR 0010, rule 3: the part sets the icon's size from a size token; its colour is `text.muted`. */
+.chipRemove > svg {
+  width: var(--ds-size-12);
+  height: var(--ds-size-12);
+}
+
+.clear > svg,
+.trigger > svg {
+  width: var(--ds-size-16);
+  height: var(--ds-size-16);
+}
+
+/* ── Popup ─────────────────────────────────────────────────────────────────── */
+
+.positioner {
+  z-index: var(--ds-z-index-popover);
+}
+
+/* Figma draws the popup as wide as the input: Base UI's `--anchor-width`. */
+.popup {
+  box-sizing: border-box;
+  width: var(--anchor-width);
+  padding: var(--ds-spacing-4);
+  border: var(--ds-border-width-1) solid var(--ds-color-border-default);
+  border-radius: var(--ds-radius-8);
+  background-color: var(--ds-color-surface-overlay);
+  box-shadow: var(--ds-shadow-md);
+  font-family: var(--ds-font-family-sans);
+}
+
+/* `Combobox empty`: the popup with no options pads `spacing.16` around the message. */
+.popup[data-empty] {
+  padding: var(--ds-spacing-16);
+}
+
+.empty {
+  color: var(--ds-color-text-muted);
+  font-size: var(--ds-font-size-14);
+  font-weight: var(--ds-font-weight-400);
+  line-height: var(--ds-line-height-20);
+}
+
+/* The empty message renders nothing while there are matches. */
+.empty:empty {
+  display: none;
+}
+
+.item {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: var(--ds-spacing-8);
+  height: var(--ds-size-32);
+  padding: 0 var(--ds-spacing-8);
+  border-radius: var(--ds-radius-4);
+  color: var(--ds-color-text-default);
+  font-size: var(--ds-font-size-14);
+  font-weight: var(--ds-font-weight-400);
+  line-height: var(--ds-line-height-20);
+  cursor: default;
+  user-select: none;
+}
+
+.item[data-highlighted] {
+  background-color: var(--ds-color-bg-muted);
+}
+
+.item[data-selected] {
+  font-weight: var(--ds-font-weight-500);
+}
+
+.item[data-disabled] {
+  opacity: var(--ds-opacity-40);
+}
+
+/* Figma keeps a 16 slot before every option's text; the check only shows on the selected one. */
+.itemIndicator {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: var(--ds-size-16);
+  height: var(--ds-size-16);
+  color: var(--ds-color-brand-text);
+}
+
+.itemIndicator > svg {
+  width: var(--ds-size-16);
+  height: var(--ds-size-16);
+}
+
+.status {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  height: var(--ds-size-28);
+  padding: 0 var(--ds-spacing-8);
+  color: var(--ds-color-text-subtle);
+  font-size: var(--ds-font-size-12);
+  font-weight: var(--ds-font-weight-400);
+  line-height: var(--ds-line-height-16);
+}
+
+.status:empty {
+  display: none;
+}

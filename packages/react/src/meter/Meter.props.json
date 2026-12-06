@@ -55,6 +55,11 @@
           "default": null,
           "required": false
         },
+        "level": {
+          "type": "\"low\" | \"medium\" | \"high\"",
+          "default": "'low'",
+          "required": false
+        },
         "locale": { "type": "LocalesArgument", "default": null, "required": false },
         "max": { "type": "number", "default": "100", "required": false },
         "min": { "type": "number", "default": "0", "required": false },

@@ -60,6 +60,11 @@
           "default": null,
           "required": false
         },
+        "size": {
+          "type": "\"24\" | \"32\" | \"40\" | \"48\" | \"64\"",
+          "default": "'40'",
+          "required": false
+        },
         "style": {
           "type": "CSSProperties | ((state: AvatarRootState) => CSSProperties | undefined)",
           "default": null,

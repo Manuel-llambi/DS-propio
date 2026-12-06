@@ -45,6 +45,9 @@
           "$ref": "breakpoint.tokens.json"
         },
         {
+          "$ref": "panel-width.tokens.json"
+        },
+        {
           "$ref": "shadow.tokens.json"
         }
       ]

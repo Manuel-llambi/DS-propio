@@ -1,0 +1,63 @@
+/*
+ * Field — the Figma component set `Field` (7:5615): axis State (Default, Focus, Invalid, Disabled).
+ * Every value is the token bound to that property in Figma, mapped through .figma/maps/tokens.json.
+ * Token references and structure only (ADR 0009, rule 7).
+ *
+ * Every state is Base UI's: Focus and Invalid are drawn on the control, which is our Input and styles
+ * itself from `:focus-visible` and `data-invalid`; Invalid swaps the description for the error, read
+ * from `data-invalid`; Disabled is `data-disabled`. No prop of our own.
+ *
+ * Figma lowers the whole field to `opacity.40`. The Input already lowers itself when disabled, so the
+ * root does not, or the two would multiply; the label and the description are lowered instead.
+ */
+
+.root {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-spacing-6);
+  font-family: var(--ds-font-family-sans);
+}
+
+.label {
+  color: var(--ds-color-text-default);
+  font-size: var(--ds-font-size-14);
+  font-weight: var(--ds-font-weight-500);
+  line-height: var(--ds-line-height-20);
+}
+
+.description {
+  margin: 0;
+  color: var(--ds-color-text-muted);
+  font-size: var(--ds-font-size-12);
+  font-weight: var(--ds-font-weight-400);
+  line-height: var(--ds-line-height-16);
+}
+
+/* Invalid: the error takes the description's place instead of stacking under it. */
+.description[data-invalid] {
+  display: none;
+}
+
+.label[data-disabled],
+.description[data-disabled] {
+  opacity: var(--ds-opacity-40);
+}
+
+.error {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-spacing-6);
+  margin: 0;
+  color: var(--ds-color-danger-text);
+  font-size: var(--ds-font-size-12);
+  font-weight: var(--ds-font-weight-400);
+  line-height: var(--ds-line-height-16);
+}
+
+/* ADR 0010, rule 3: the part sets the icon's size from a size token; its colour is `danger.text`. */
+.error > svg {
+  flex-shrink: 0;
+  width: var(--ds-size-16);
+  height: var(--ds-size-16);
+}

@@ -12,6 +12,7 @@
         },
         "defaultPressed": { "type": "boolean", "default": "false", "required": false },
         "disabled": { "type": "boolean", "default": "false", "required": false },
+        "layout": { "type": "\"label\" | \"icon\"", "default": "'icon'", "required": false },
         "nativeButton": { "type": "boolean", "default": "true", "required": false },
         "onPressedChange": {
           "type": "((pressed: boolean, eventDetails: { reason: \"none\"; event: Event; cancel: () => void; allowPropagation: () => void; isCanceled: boolean; isPropagationAllowed: boolean; trigger: Element | undefined; }) => void)",
@@ -29,7 +30,7 @@
           "default": null,
           "required": false
         },
-        "value": { "type": "Value", "default": null, "required": false }
+        "value": { "type": "TValue | string", "default": null, "required": false }
       }
     }
   }

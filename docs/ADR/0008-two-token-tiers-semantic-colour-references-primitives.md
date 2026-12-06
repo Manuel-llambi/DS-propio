@@ -26,7 +26,9 @@ Lo que contienen los archivos, medido el 2026-12-03:
   `color.bg.backdrop`.
 - Trece colecciones no cromáticas (spacing, size, border width, radius, opacity, font family, font
   size, line height, font weight, duration, z-index, breakpoint, shadow), cuyos valores también se
-  propusieron, no se midieron.
+  propusieron, no se midieron. El 2026-12-04 se sumó una decimocuarta, panel width (`xs` 360,
+  `sm` 400, `md` 560), aprobada por el responsable al estilar Dialog y Drawer: es la primera colección cuyos valores se
+  midieron en un diseño.
 
 Contraste (WCAG 2, luminancia relativa), recalculado el 2026-12-03 a partir de los hex de los
 archivos: blanco (`#ffffff`) sobre `secondary.100` (`#dbe9ee`) es 1.24:1, muy por debajo del mínimo
@@ -42,7 +44,10 @@ que hacen los archivos actualmente, para que cambiarlo sea una edición visible 
    una referencia a un primitivo y nombran un rol.
 2. Solo el color tiene un nivel semántico. Todas las demás escalas son solo primitivas, y el nombre
    de su token es su valor (`spacing.16`, `duration.200`). Las excepciones son `radius.full` y las
-   colecciones que se nombran por rol: font family (`sans`, `mono`), z-index, breakpoint y shadow.
+   colecciones que se nombran por rol: font family (`sans`, `mono`), z-index, breakpoint, shadow y
+   panel width (`panel-width.xs`, `panel-width.sm`, `panel-width.md`). Una colección por rol nombra un uso que pueden
+   compartir varios componentes (el ancho de un panel flotante), nunca un componente: eso sería el
+   nivel de componente que excluye la regla 6.
 3. El valor de un token semántico es una referencia a un primitivo en cada tema. La excepción es un
    color que necesita alfa, que es un valor crudo porque una referencia no puede llevar alfa
    (`color.bg.backdrop`).

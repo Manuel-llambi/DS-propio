@@ -21,7 +21,8 @@ Lo que existía cuando se tomó esta decisión, el 2026-11-14:
   Opacity (8), Font family (2), Font size (10), Line height (9), Font weight (4), Duration (6),
   Z-index (8), Breakpoint (5). Las 223 corresponden a un token en `.figma/maps/tokens.json`, sin
   diferencias de valor por modo. Las seis sombras (`shadow.xs` a `shadow.2xl`) son estilos de efecto
-  en Figma, no variables.
+  en Figma, no variables. El 2026-12-04 se agregó la colección Panel width (3 variables) en el
+  código y en Figma a la vez, y el mismo día `size.8`: 227 variables en 15 colecciones.
 - `.figma/schema/tokens.schema.json` ya describe el lado de código del mapa como "the DTCG tokens
   under packages/tokens/tokens/", así que la ubicación y la familia de formato estaban anticipadas
   por el andamiaje, pero no registradas en ningún lado como decisión.

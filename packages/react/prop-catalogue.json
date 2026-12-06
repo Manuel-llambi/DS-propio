@@ -6,7 +6,7 @@
     "@base-ui/react": "1.9.0",
     "typescript": "5.9.3"
   },
-  "counts": { "modules": 42, "components": 275, "distinctProps": 154, "propRows": 1599 },
+  "counts": { "modules": 42, "components": 275, "distinctProps": 156, "propRows": 1606 },
   "modules": {
     "accordion": {
       "file": "packages/react/src/accordion/Accordion.props.json",
@@ -1179,8 +1179,10 @@
       "Select.Item"
     ],
     "largeStep": ["NumberField.Root", "Slider.Root"],
+    "layout": ["Toggle"],
     "leadingIcon": ["Input"],
     "length": ["OTPField.Root"],
+    "level": ["Meter.Root"],
     "limit": ["Autocomplete.Root", "Combobox.Root", "Toast.Provider"],
     "locale": [
       "Autocomplete.Root",
@@ -1394,6 +1396,7 @@
     "orientation": [
       "Accordion.Root",
       "Autocomplete.Separator",
+      "CheckboxGroup",
       "Combobox.Separator",
       "ContextMenu.Root",
       "ContextMenu.Separator",
@@ -1739,7 +1742,7 @@
       "Toast.Positioner",
       "Tooltip.Positioner"
     ],
-    "size": ["Button"],
+    "size": ["Avatar.Root", "Button", "Dialog.Popup"],
     "smallStep": ["NumberField.Root"],
     "snapOnStep": ["NumberField.Root"],
     "snapPoint": ["Drawer.Root"],
@@ -2068,7 +2071,7 @@
       "Toggle",
       "ToggleGroup"
     ],
-    "variant": ["Button"],
+    "variant": ["Button", "ContextMenu.Item", "Menu.Item"],
     "virtualized": ["Autocomplete.Root", "Combobox.Root"]
   }
 }

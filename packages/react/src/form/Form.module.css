@@ -1,0 +1,16 @@
+/*
+ * Form — the Figma component `Form` (7:5769): one component, no axes.
+ * Every value is the token bound to that property in Figma, mapped through .figma/maps/tokens.json.
+ * Token references and structure only (ADR 0009, rule 7).
+ *
+ * Figma's page says Form draws nothing of its own: the surface, border, radius and padding of the
+ * frame show the layout a form is expected to sit in, so they are not styled. Only that layout is:
+ * fieldsets, then the actions, `spacing.24` apart.
+ */
+
+.root {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-spacing-24);
+}

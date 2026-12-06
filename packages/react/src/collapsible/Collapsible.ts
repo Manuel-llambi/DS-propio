@@ -1,2 +1,11 @@
-// Seam over the Base UI component: behaviour only, no styles of ours yet. See ../../README.md.
-export * from '@base-ui/react/collapsible';
+// The Base UI Collapsible with our classes applied to every part. See ./Collapsible.parts.ts and
+// ../../README.md.
+export * as Collapsible from './Collapsible.parts';
+
+export type * from '@base-ui/react/collapsible';
+export {
+  CollapsibleRootDataAttributes,
+  CollapsibleTriggerDataAttributes,
+  CollapsiblePanelCssVariables,
+  CollapsiblePanelDataAttributes,
+} from '@base-ui/react/collapsible';

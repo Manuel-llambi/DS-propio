@@ -1,0 +1,13 @@
+/*
+ * ContextMenu — no component of its own in Figma: its page composes the `Menu popup` (7:6599) at the
+ * pointer. The popup and every item are Menu's parts, styled in ../menu/Menu.module.css.
+ * Token references and structure only (ADR 0009, rule 7).
+ *
+ * Only the positioner is ContextMenu's own part. Figma does not draw the stacking order; it reads
+ * `z-index.popover`, unmeasured, as Menu's does. The dashed trigger area on the Figma page reads as a
+ * documentation sample, so the trigger is not styled.
+ */
+
+.positioner {
+  z-index: var(--ds-z-index-popover);
+}

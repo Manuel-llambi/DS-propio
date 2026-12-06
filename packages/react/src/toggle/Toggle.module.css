@@ -1,0 +1,72 @@
+/*
+ * Toggle — the Figma component set `Toggle` (6:4159): axes Pressed (Off, On) and State (Default,
+ * Hover, Focus, Disabled, With label).
+ * Every value is the token bound to that property in Figma, mapped through .figma/maps/tokens.json.
+ * Token references and structure only (ADR 0009, rule 7).
+ *
+ * Pressed is Base UI's `data-pressed`; Disabled is `data-disabled`; Hover and Focus are
+ * pseudo-classes. State=With label is content, not a state: it arrives as `data-ds-layout`, which
+ * the component always sets (`layout` prop, the ADR 0011 pattern).
+ */
+
+.root {
+  box-sizing: border-box;
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  height: var(--ds-size-36);
+  margin: 0;
+  border: 0;
+  border-radius: var(--ds-radius-6);
+  background-color: transparent;
+  color: var(--ds-color-text-muted);
+  white-space: nowrap;
+  user-select: none;
+}
+
+/* Layout: icon — Figma's default cells, a fixed square with no padding. */
+.root[data-ds-layout='icon'] {
+  width: var(--ds-size-36);
+  padding: 0;
+}
+
+/* Layout: label — Figma's `With label` cells, hugging an icon and a 14/20 medium label. */
+.root[data-ds-layout='label'] {
+  gap: var(--ds-spacing-8);
+  padding: 0 var(--ds-spacing-12);
+  font-family: var(--ds-font-family-sans);
+  font-size: var(--ds-font-size-14);
+  font-weight: var(--ds-font-weight-500);
+  line-height: var(--ds-line-height-20);
+}
+
+/* ADR 0010, rule 3: the part sets the icon's size from a size token; its colour is inherited. */
+.root > svg {
+  flex-shrink: 0;
+  width: var(--ds-size-16);
+  height: var(--ds-size-16);
+}
+
+/* Pressed: Figma fills `bg.muted` and draws the icon in `text.default`. */
+.root[data-pressed] {
+  background-color: var(--ds-color-bg-muted);
+  color: var(--ds-color-text-default);
+}
+
+/* Figma draws Hover only for Off; Pressed=On, State=Hover keeps `bg.muted`. */
+@media (hover: hover) {
+  .root:not([data-pressed]):hover:not([data-disabled]) {
+    background-color: var(--ds-color-bg-subtle);
+  }
+}
+
+/* Figma draws focus as a stroke outside the edge, with no gap. */
+.root:focus-visible {
+  outline: var(--ds-border-width-2) solid var(--ds-color-border-focus);
+  outline-offset: 0;
+}
+
+.root[data-disabled] {
+  opacity: var(--ds-opacity-40);
+}

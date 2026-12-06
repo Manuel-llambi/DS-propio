@@ -1,0 +1,51 @@
+/*
+ * AlertDialog — the Figma component `Alert Dialog` (7:6072): one component, no axes.
+ * Every value is the token bound to that property in Figma, mapped through .figma/maps/tokens.json.
+ * Token references and structure only (ADR 0009, rule 7).
+ *
+ * Figma draws only the popup. The backdrop and the stacking order are not drawn; they read the
+ * tokens named for them (`color.bg.backdrop`, `z-index.backdrop`, `z-index.dialog`), unmeasured.
+ * The popup's width (420 in Figma) has no token and is not set. See ../../README.md.
+ */
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: var(--ds-z-index-backdrop);
+  background-color: var(--ds-color-bg-backdrop);
+}
+
+.popup {
+  box-sizing: border-box;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  z-index: var(--ds-z-index-dialog);
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-spacing-24);
+  max-width: 100vw;
+  padding: var(--ds-spacing-24);
+  border: var(--ds-border-width-1) solid var(--ds-color-border-subtle);
+  border-radius: var(--ds-radius-12);
+  background-color: var(--ds-color-surface-overlay);
+  box-shadow: var(--ds-shadow-xl);
+  font-family: var(--ds-font-family-sans);
+  transform: translate(-50%, -50%);
+}
+
+.title {
+  margin: 0;
+  color: var(--ds-color-text-default);
+  font-size: var(--ds-font-size-18);
+  font-weight: var(--ds-font-weight-600);
+  line-height: var(--ds-line-height-28);
+}
+
+.description {
+  margin: 0;
+  color: var(--ds-color-text-muted);
+  font-size: var(--ds-font-size-14);
+  font-weight: var(--ds-font-weight-400);
+  line-height: var(--ds-line-height-20);
+}
