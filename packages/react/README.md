@@ -195,6 +195,7 @@ set the pattern.
 | `Menu.Item` (and `ContextMenu.Item`, the same part) | `variant`     | `'default' \| 'danger'` (`MenuItemVariant`)               | `'default'`  | `data-ds-variant`, always set                                    | `Type` (`Danger`; every other action type is `'default'`) | By the owner, 2026-12-04 |
 | `Dialog.Popup`                                      | `size`        | `'sm' \| 'md'` (`DialogPopupSize`)                        | `'md'`       | `data-ds-size`, always set                                       | `Size` (`sm`, `md`); widths are the `panel-width` tokens  | By the owner, 2026-12-04 |
 | `Meter.Root`                                        | `level`       | `'low' \| 'medium' \| 'high'` (`MeterLevel`)              | `'low'`      | `data-ds-level`, always set                                      | `Level` (`Low`, `Medium`, `High`)                         | By the owner, 2026-12-04 |
+| `Toggle`                                            | `layout`      | `'icon' \| 'label'` (`ToggleLayout`)                      | `'icon'`     | `data-ds-layout`, always set                                     | `State` (`With label`; every other state is `'icon'`)     | By the owner, 2026-12-06 |
 
 `leadingIcon` is decorative: the component wraps it in `aria-hidden`, so it carries no meaning a
 screen reader would miss. Icons come from `lucide-react`
