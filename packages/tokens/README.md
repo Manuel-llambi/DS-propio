@@ -26,7 +26,7 @@ The sources are in `tokens/`; the build script is in `scripts/`; the generated s
 | `color-semantic.light.tokens.json` | 51     | `color`      | Roles, as references to primitives                                           |
 | `color-semantic.dark.tokens.json`  | 51     | `color`      | The same 51 paths, pointed at other steps                                    |
 | `spacing.tokens.json`              | 18     | `dimension`  |                                                                              |
-| `size.tokens.json`                 | 16     | `dimension`  |                                                                              |
+| `size.tokens.json`                 | 18     | `dimension`  |                                                                              |
 | `border-width.tokens.json`         | 4      | `dimension`  |                                                                              |
 | `radius.tokens.json`               | 9      | `dimension`  | `full` is 9999px                                                             |
 | `opacity.tokens.json`              | 8      | `number`     | 0–1. The Figma variable holds the same value as 0–100                        |
