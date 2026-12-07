@@ -50,11 +50,33 @@
 }
 
 /*
- * Figma draws Indeterminate as a still segment, 96 of the track's 320 starting at 144: 30% wide,
- * 45% in. Its note says the segment moves along the track, but no duration is drawn and the duration
- * tokens stop at 500 ms, so the movement is not implemented: the segment stays where Figma draws it.
+ * Figma draws Indeterminate as a still segment, 96 of the track's 320: 30% wide. Its note says the
+ * segment moves along the track. The motion was chosen by the owner's delegate on 2026-12-07 and is
+ * pending the owner's review: the segment sweeps from just outside the start to just past the end,
+ * linear (docs/design/motion.md keeps linear for progress bars and loops), looping every two
+ * `duration.500`. The translate is relative to the segment: the track is 100/30 of it, so the
+ * segment leaves the track at 100% / 30% ≈ 333.33%.
  */
 .indicator[data-indeterminate] {
   width: 30%;
-  margin-inline-start: 45%;
+  animation: indeterminate calc(var(--ds-duration-500) * 2) linear infinite;
+}
+
+@keyframes indeterminate {
+  from {
+    transform: translateX(-100%);
+  }
+
+  to {
+    transform: translateX(333.33%);
+  }
+}
+
+/* DR2: with reduced motion the segment holds still where Figma draws it, 45% in. The indeterminate
+ * state is still announced: Base UI leaves `aria-valuenow` off the root. */
+@media (prefers-reduced-motion: reduce) {
+  .indicator[data-indeterminate] {
+    margin-inline-start: 45%;
+    animation: none;
+  }
 }
