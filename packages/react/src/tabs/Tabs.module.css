@@ -1,0 +1,103 @@
+/*
+ * Tabs — the Figma component set `Tab` (7:7196), axis State (Default, Hover, Selected, Focus,
+ * Disabled), and the component `Tabs` (7:7223), drawn on page 6:3380.
+ * Every value is the token bound to that property in Figma, mapped through .figma/maps/tokens.json.
+ * Token references and structure only (ADR 0009, rule 7).
+ *
+ * No prop of our own. Hover is `:hover`; Focus is `:focus-visible`; Selected is Base UI's
+ * `data-active`; Disabled is `data-disabled`.
+ *
+ * Figma draws each tab 36 high over a 2-high slot for the indicator, and the list's `border.default`
+ * baseline under it. Here the list reserves the slot with its bottom padding, and Base UI's Indicator
+ * moves along it from --active-tab-left and --active-tab-width. Figma draws only the horizontal list;
+ * the vertical orientation is not styled beyond the tabs themselves.
+ * The panel's contents (a heading and a paragraph in Figma) are the consumer's markup.
+ */
+
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-spacing-16);
+  font-family: var(--ds-font-family-sans);
+}
+
+/* The baseline is a stroke inside the list's edge, counted in the layout: a border under border-box. */
+.list {
+  box-sizing: border-box;
+  position: relative;
+  display: flex;
+  gap: var(--ds-spacing-4);
+}
+
+.list[data-orientation='horizontal'] {
+  align-items: center;
+  padding-bottom: var(--ds-border-width-2);
+  border-bottom: var(--ds-border-width-1) solid var(--ds-color-border-default);
+}
+
+.list[data-orientation='vertical'] {
+  flex-direction: column;
+}
+
+.tab {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--ds-size-36);
+  padding: 0 var(--ds-spacing-12);
+  border: 0;
+  border-radius: var(--ds-radius-4);
+  outline: none;
+  background-color: transparent;
+  color: var(--ds-color-text-muted);
+  font-family: inherit;
+  font-size: var(--ds-font-size-14);
+  font-weight: var(--ds-font-weight-500);
+  line-height: var(--ds-line-height-20);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.tab:hover:not([data-disabled]) {
+  background-color: var(--ds-color-bg-subtle);
+  color: var(--ds-color-text-default);
+}
+
+.tab[data-active] {
+  color: var(--ds-color-text-default);
+}
+
+/* Figma draws a 2-wide `border.focus` stroke outside the tab. */
+.tab:focus-visible {
+  outline: var(--ds-border-width-2) solid var(--ds-color-border-focus);
+  outline-offset: 0;
+}
+
+.tab[data-disabled] {
+  opacity: var(--ds-opacity-40);
+  cursor: default;
+}
+
+/* Figma draws the indicator 2 high in `brand.default`; the height is not bound and is `border-width.2`. */
+.indicator {
+  position: absolute;
+  bottom: 0;
+  left: var(--active-tab-left);
+  width: var(--active-tab-width);
+  height: var(--ds-border-width-2);
+  background-color: var(--ds-color-brand-default);
+}
+
+.indicator[data-orientation='vertical'] {
+  display: none;
+}
+
+.panel {
+  outline: none;
+}
+
+.panel:focus-visible {
+  outline: var(--ds-border-width-2) solid var(--ds-color-border-focus);
+  outline-offset: 0;
+}

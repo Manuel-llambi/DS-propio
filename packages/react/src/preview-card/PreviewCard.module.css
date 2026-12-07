@@ -1,0 +1,35 @@
+/*
+ * PreviewCard — the Figma component `Preview Card` (7:6399), a single component with no variants,
+ * drawn on page 6:3375. Every value is the token bound to that property in Figma, mapped through
+ * .figma/maps/tokens.json. Token references and structure only (ADR 0009, rule 7).
+ *
+ * No prop of our own. Figma draws the popup only: the identity row (an avatar and two names), the
+ * bio and the stats are the consumer's markup, which Base UI has no part for; the avatar is our
+ * `Avatar` at size 48. Figma draws no arrow and no trigger, so neither is styled.
+ *
+ * Figma fixes the card at 320 wide, a width with no token; it is not set here, so the card takes the
+ * width of its content. Figma does not draw the stacking order; the positioner reads
+ * `z-index.popover`, unmeasured.
+ */
+
+.positioner {
+  z-index: var(--ds-z-index-popover);
+}
+
+.popup {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-spacing-12);
+  padding: var(--ds-spacing-16);
+  border: var(--ds-border-width-1) solid var(--ds-color-border-default);
+  border-radius: var(--ds-radius-12);
+  outline: none;
+  background-color: var(--ds-color-surface-overlay);
+  box-shadow: var(--ds-shadow-lg);
+  color: var(--ds-color-text-default);
+  font-family: var(--ds-font-family-sans);
+  font-size: var(--ds-font-size-14);
+  font-weight: var(--ds-font-weight-400);
+  line-height: var(--ds-line-height-20);
+}

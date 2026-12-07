@@ -1,0 +1,30 @@
+/*
+ * Separator — the Figma component set `Separator` (7:8051): axis Orientation (Horizontal, Vertical),
+ * drawn on page 6:3390. Every value is the token bound to that property in Figma, mapped through
+ * .figma/maps/tokens.json. Token references and structure only (ADR 0009, rule 7).
+ *
+ * No prop of our own. Orientation is Base UI's `orientation` prop, which arrives as
+ * `data-orientation`.
+ *
+ * Figma draws a 1-thick line filled `border.default`; the thickness is not bound to a variable and is
+ * `border-width.1`, as on Menu's and Toolbar's separators. The vertical line is `size.24` long; the
+ * horizontal one spans its container (Figma's 320 is the example's width, not the line's). The space
+ * around it, `spacing.12` in Figma's "In use", is the container's gap, not the separator's.
+ */
+
+.root {
+  flex-shrink: 0;
+  margin: 0;
+  border: 0;
+  background-color: var(--ds-color-border-default);
+}
+
+.root[data-orientation='horizontal'] {
+  width: 100%;
+  height: var(--ds-border-width-1);
+}
+
+.root[data-orientation='vertical'] {
+  width: var(--ds-border-width-1);
+  height: var(--ds-size-24);
+}

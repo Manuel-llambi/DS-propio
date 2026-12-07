@@ -1,0 +1,60 @@
+/*
+ * Progress — the Figma component set `Progress` (7:8014): axis Value (0%, 40%, 100%, Indeterminate),
+ * drawn on page 6:3389. Every value is the token bound to that property in Figma, mapped through
+ * .figma/maps/tokens.json. Token references and structure only (ADR 0009, rule 7).
+ *
+ * No prop of our own. 0%, 40% and 100% are Base UI's `value`: the indicator's width is set inline by
+ * Base UI. Indeterminate is Base UI's `data-indeterminate`, present when `value` is null.
+ *
+ * Figma lays the label and the value in a row above the track; that row is not a Base UI part, so the
+ * root is a grid, as on Meter: label at the start, value at the end, track across both.
+ */
+
+.root {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  row-gap: var(--ds-spacing-8);
+  font-family: var(--ds-font-family-sans);
+}
+
+.label {
+  color: var(--ds-color-text-default);
+  font-size: var(--ds-font-size-14);
+  font-weight: var(--ds-font-weight-500);
+  line-height: var(--ds-line-height-20);
+}
+
+.value {
+  grid-column: 2;
+  color: var(--ds-color-text-muted);
+  font-size: var(--ds-font-size-14);
+  font-weight: var(--ds-font-weight-400);
+  line-height: var(--ds-line-height-20);
+}
+
+/* Figma draws the track 4 high without binding a variable; 4 is `size.4`. */
+.track {
+  grid-column: 1 / -1;
+  height: var(--ds-size-4);
+  overflow: hidden;
+  border-radius: var(--ds-radius-full);
+  background-color: var(--ds-color-bg-muted);
+}
+
+.indicator {
+  height: 100%;
+  border-radius: var(--ds-radius-full);
+  background-color: var(--ds-color-brand-default);
+}
+
+/*
+ * Figma draws Indeterminate as a still segment, 96 of the track's 320 starting at 144: 30% wide,
+ * 45% in. Its note says the segment moves along the track, but no duration is drawn and the duration
+ * tokens stop at 500 ms, so the movement is not implemented: the segment stays where Figma draws it.
+ */
+.indicator[data-indeterminate] {
+  width: 30%;
+  margin-inline-start: 45%;
+}

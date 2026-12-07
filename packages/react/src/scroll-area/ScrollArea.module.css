@@ -1,0 +1,55 @@
+/*
+ * ScrollArea — the Figma component set `Scroll Area` (7:8145): axis Scrollbar (Idle, Hover), drawn on
+ * page 6:3391. Every value is the token bound to that property in Figma, mapped through
+ * .figma/maps/tokens.json. Token references and structure only (ADR 0009, rule 7).
+ *
+ * No prop of our own. Idle is the thumb at rest; Hover is `:hover` on the scrollbar. Figma's note
+ * also darkens the thumb while it is dragged, which is `:active` on the thumb.
+ *
+ * Figma draws the box 288 × 200, sizes with no token; neither is set here, so the consumer sizes the
+ * root. The rows inside are the consumer's markup. Figma draws only the vertical scrollbar; the
+ * horizontal rules mirror it and are an inference. Base UI places the scrollbar absolutely over the
+ * viewport's edge, where Figma lays it beside the viewport.
+ */
+
+/* Figma draws the stroke inside the edge, counted in the layout: a border under border-box. */
+.root {
+  box-sizing: border-box;
+  overflow: hidden;
+  border: var(--ds-border-width-1) solid var(--ds-color-border-default);
+  border-radius: var(--ds-radius-8);
+  background-color: var(--ds-color-bg-default);
+  font-family: var(--ds-font-family-sans);
+}
+
+.viewport {
+  width: 100%;
+  height: 100%;
+  outline: none;
+}
+
+/* Figma draws the scrollbar 8 across without binding a variable; 8 is `size.8`. */
+.scrollbar {
+  box-sizing: border-box;
+  display: flex;
+  padding: var(--ds-spacing-2);
+}
+
+.scrollbar[data-orientation='vertical'] {
+  width: var(--ds-size-8);
+}
+
+.scrollbar[data-orientation='horizontal'] {
+  height: var(--ds-size-8);
+}
+
+.thumb {
+  flex: 1;
+  border-radius: var(--ds-radius-full);
+  background-color: var(--ds-color-border-strong);
+}
+
+.scrollbar:hover .thumb,
+.thumb:active {
+  background-color: var(--ds-color-text-subtle);
+}
