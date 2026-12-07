@@ -1,0 +1,57 @@
+/*
+ * Radio — the Figma component set `Radio` (6:4941): axes Checked (Unchecked, Checked) and State
+ * (Default, Hover, Focus, Disabled).
+ * Every value is the token bound to that property in Figma, mapped through .figma/maps/tokens.json.
+ * Token references and structure only (ADR 0009, rule 7).
+ *
+ * Checked is Base UI's `data-checked` and `data-unchecked`; Disabled is `data-disabled`; Hover and
+ * Focus are pseudo-classes. No prop of our own. The label is the consumer's element, not a part, so
+ * it is not styled here.
+ */
+
+.root {
+  box-sizing: border-box;
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: var(--ds-size-16);
+  height: var(--ds-size-16);
+  margin: 0;
+  padding: 0;
+  border: var(--ds-border-width-1) solid var(--ds-color-border-strong);
+  border-radius: var(--ds-radius-full);
+  background-color: var(--ds-color-bg-default);
+}
+
+/* Checked: Figma draws a brand fill and no stroke. */
+.root[data-checked] {
+  border-color: transparent;
+  background-color: var(--ds-color-brand-default);
+}
+
+/* Figma draws Hover only for Unchecked; Checked/Hover keeps `brand.default`. */
+@media (hover: hover) {
+  .root[data-unchecked]:hover:not([data-disabled]) {
+    border-color: var(--ds-color-text-subtle);
+  }
+}
+
+/* Figma draws focus as a stroke outside the edge, with no gap. */
+.root:focus-visible {
+  outline: var(--ds-border-width-2) solid var(--ds-color-border-focus);
+  outline-offset: 0;
+}
+
+/* Figma lowers the whole row (radio and label) to `opacity.40`; only the radio is ours. */
+.root[data-disabled] {
+  opacity: var(--ds-opacity-40);
+}
+
+/* Figma draws the indicator as a `size.6` dot in `brand.on`. */
+.indicator {
+  width: var(--ds-size-6);
+  height: var(--ds-size-6);
+  border-radius: var(--ds-radius-full);
+  background-color: var(--ds-color-brand-on);
+}

@@ -10,14 +10,19 @@
           "default": null,
           "required": false
         },
-        "defaultValue": { "type": "Value", "default": null, "required": false },
+        "defaultValue": { "type": "TValue | any", "default": null, "required": false },
         "disabled": { "type": "boolean", "default": "false", "required": false },
         "form": { "type": "string", "default": null, "required": false },
         "inputRef": { "type": "Ref<HTMLInputElement>", "default": null, "required": false },
         "name": { "type": "string", "default": null, "required": false },
         "onValueChange": {
-          "type": "((value: Value, eventDetails: { reason: \"none\"; event: Event; cancel: () => void; allowPropagation: () => void; isCanceled: boolean; isPropagationAllowed: boolean; trigger: Element | undefined; }) => void)",
+          "type": "((value: TValue, eventDetails: { reason: \"none\"; event: Event; cancel: () => void; allowPropagation: () => void; isCanceled: boolean; isPropagationAllowed: boolean; trigger: Element | undefined; }) => void) | ((value: any, eventDetails: { reason: \"none\"; event: Event; cancel: () => void; allowPropagation: () => void; isCanceled: boolean; isPropagationAllowed: boolean; trigger: Element | undefined; }) => void)",
           "default": null,
+          "required": false
+        },
+        "orientation": {
+          "type": "\"horizontal\" | \"vertical\"",
+          "default": "'vertical'",
           "required": false
         },
         "readOnly": { "type": "boolean", "default": "false", "required": false },
@@ -32,7 +37,7 @@
           "default": null,
           "required": false
         },
-        "value": { "type": "Value", "default": null, "required": false }
+        "value": { "type": "TValue | any", "default": null, "required": false }
       }
     }
   }

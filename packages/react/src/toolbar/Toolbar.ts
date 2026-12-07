@@ -1,2 +1,13 @@
-// Seam over the Base UI component: behaviour only, no styles of ours yet. See ../../README.md.
-export * from '@base-ui/react/toolbar';
+// The Base UI Toolbar with our classes applied to the parts Figma draws. See ./Toolbar.parts.ts and
+// ../../README.md.
+export * as Toolbar from './Toolbar.parts';
+
+export type * from '@base-ui/react/toolbar';
+export {
+  ToolbarRootDataAttributes,
+  ToolbarGroupDataAttributes,
+  ToolbarButtonDataAttributes,
+  ToolbarLinkDataAttributes,
+  ToolbarInputDataAttributes,
+  ToolbarSeparatorDataAttributes,
+} from '@base-ui/react/toolbar';
