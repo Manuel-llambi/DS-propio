@@ -7,8 +7,8 @@ const meta: Meta = { title: 'Components/PreviewCard' };
 export default meta;
 
 // The identity row, the bio and the stats are drawn in Figma but are not Base UI parts, so this
-// story lays them out with tokens. Figma fixes the card at 320 wide, a width with no token, so the
-// card here takes the width of its content.
+// story lays them out with tokens. Figma fixes the card at 320 wide; the owner decided the card takes
+// the width of its content instead.
 const identity: CSSProperties = {
   display: 'flex',
   alignItems: 'center',

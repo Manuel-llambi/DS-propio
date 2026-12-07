@@ -7,8 +7,9 @@
  * bio and the stats are the consumer's markup, which Base UI has no part for; the avatar is our
  * `Avatar` at size 48. Figma draws no arrow and no trigger, so neither is styled.
  *
- * Figma fixes the card at 320 wide, a width with no token; it is not set here, so the card takes the
- * width of its content. Figma does not draw the stacking order; the positioner reads
+ * Figma fixes the card at 320 wide, a width with no token. The owner decided on 2026-12-07 that the
+ * card takes the width of its content instead, so no width is set. Figma does not draw the stacking
+ * order; the positioner reads
  * `z-index.popover`, unmeasured.
  */
 
