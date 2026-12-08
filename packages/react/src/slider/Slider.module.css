@@ -1,0 +1,91 @@
+/*
+ * Slider — the Figma component set `Slider` (6:5173): axes Type (Single, Range) and State (Default,
+ * Focus, Disabled).
+ * Every value is the token bound to that property in Figma, mapped through .figma/maps/tokens.json.
+ * Token references and structure only (ADR 0009, rule 7).
+ *
+ * Type is not a style: Single and Range differ only in the value (a number or an array), which
+ * Base UI handles. Focus is `:focus-visible` on the thumb's input, read with `:has()`; Disabled is
+ * Base UI's `data-disabled`. No prop of our own.
+ *
+ * Gaps: the slider's width (240) is unbound, so no width is set. Figma binds no font weight on the
+ * label (drawn Inter Medium). The thumb is bound to the primitive `color.white`, so it stays white
+ * in every theme (ADR 0008, rule 5). Figma draws no Hover and no vertical slider.
+ */
+
+/*
+ * Figma lays the label and the value out in a "Header" row (space between), 12 above the control.
+ * A grid does it without a wrapper: the label and the value share the first row, the control spans
+ * the second.
+ */
+.root {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  row-gap: var(--ds-spacing-12);
+}
+
+/* Figma lowers the whole slider to `opacity.40`. */
+.root[data-disabled] {
+  opacity: var(--ds-opacity-40);
+}
+
+.label {
+  color: var(--ds-color-text-default);
+  font-family: var(--ds-font-family-sans);
+  font-size: var(--ds-font-size-14);
+  line-height: var(--ds-line-height-20);
+}
+
+.value {
+  grid-column: 2;
+  justify-self: end;
+  color: var(--ds-color-text-muted);
+  font-family: var(--ds-font-family-sans);
+  font-size: var(--ds-font-size-14);
+  line-height: var(--ds-line-height-20);
+}
+
+.control {
+  display: flex;
+  grid-column: 1 / -1;
+  align-items: center;
+  height: var(--ds-size-16);
+}
+
+/* Figma binds the track's and the indicator's height to `size.4`. */
+.track {
+  position: relative;
+  flex: 1;
+  height: var(--ds-size-4);
+  border-radius: var(--ds-radius-full);
+  background-color: var(--ds-color-bg-muted);
+}
+
+.indicator {
+  height: 100%;
+  border-radius: var(--ds-radius-full);
+  background-color: var(--ds-color-brand-default);
+}
+
+/* Figma draws the thumb's `brand.default` stroke inside the edge: a border under border-box. */
+.thumb {
+  box-sizing: border-box;
+  width: var(--ds-size-16);
+  height: var(--ds-size-16);
+  border: var(--ds-border-width-2) solid var(--ds-color-brand-default);
+  border-radius: var(--ds-radius-full);
+  background-color: var(--ds-color-white);
+  box-shadow: var(--ds-shadow-sm);
+}
+
+/*
+ * Figma's Focus cell drops the brand stroke and the shadow and draws a `border.focus` stroke of
+ * `border-width.2` outside the edge, with no gap.
+ */
+.thumb:has(:focus-visible) {
+  border-color: transparent;
+  outline: var(--ds-border-width-2) solid var(--ds-color-border-focus);
+  outline-offset: 0;
+  box-shadow: none;
+}

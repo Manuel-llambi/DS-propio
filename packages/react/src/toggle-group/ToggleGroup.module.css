@@ -1,0 +1,25 @@
+/*
+ * ToggleGroup — the Figma component set `Toggle Group` (6:4258): axis Orientation (Horizontal,
+ * Vertical), holding `Toggle` instances.
+ * Every value is the token bound to that property in Figma, mapped through .figma/maps/tokens.json.
+ * Token references and structure only (ADR 0009, rule 7).
+ *
+ * Orientation is Base UI's `orientation` prop, rendered as `data-orientation`. No prop of our own.
+ * The toggles inside are `Toggle`, styled by its own module; Figma draws no Disabled state for the
+ * group, so `data-disabled` is not styled here.
+ */
+
+/* Figma draws the stroke inside the edge, counted in the layout: a border under border-box. */
+.root {
+  box-sizing: border-box;
+  display: inline-flex;
+  gap: var(--ds-spacing-2);
+  padding: var(--ds-spacing-4);
+  border: var(--ds-border-width-1) solid var(--ds-color-border-default);
+  border-radius: var(--ds-radius-8);
+  background-color: var(--ds-color-bg-default);
+}
+
+.root[data-orientation='vertical'] {
+  flex-direction: column;
+}

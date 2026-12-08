@@ -1,0 +1,74 @@
+/*
+ * Toolbar — the Figma component `Toolbar` (6:4352): one horizontal cell holding two groups of
+ * `Toggle` instances, two separators, a link and a primary `Button`.
+ * Every value is the token bound to that property in Figma, mapped through .figma/maps/tokens.json.
+ * Token references and structure only (ADR 0009, rule 7).
+ *
+ * No prop of our own. Orientation is Base UI's `data-orientation`. Figma draws only the horizontal
+ * toolbar; the vertical rules below mirror it and are an inference, not a measurement. Button and
+ * Input are not styled here: the buttons are `Toggle` and `Button`, styled by their own modules, and
+ * Figma draws no input.
+ */
+
+/* Figma draws the stroke inside the edge, counted in the layout: a border under border-box. */
+.root {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ds-spacing-4);
+  padding: var(--ds-spacing-4);
+  border: var(--ds-border-width-1) solid var(--ds-color-border-default);
+  border-radius: var(--ds-radius-8);
+  background-color: var(--ds-color-bg-default);
+}
+
+.root[data-orientation='vertical'] {
+  flex-direction: column;
+}
+
+.group {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ds-spacing-2);
+}
+
+.group[data-orientation='vertical'] {
+  flex-direction: column;
+}
+
+/*
+ * Figma draws a 1 × 20 rectangle filled `border.default`; only the fill is bound. The thickness is
+ * `border-width.1`, as on Menu's separator, and the length `size.20`. In a horizontal toolbar Base UI
+ * marks the separator `vertical`.
+ */
+.separator {
+  flex-shrink: 0;
+  border: 0;
+  background-color: var(--ds-color-border-default);
+}
+
+.separator[data-orientation='vertical'] {
+  width: var(--ds-border-width-1);
+  height: var(--ds-size-20);
+}
+
+.separator[data-orientation='horizontal'] {
+  width: var(--ds-size-20);
+  height: var(--ds-border-width-1);
+}
+
+/* Figma draws the link as 12/16 regular `text.subtle`, 36 high with 8 of side padding. */
+.link {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  height: var(--ds-size-36);
+  padding: 0 var(--ds-spacing-8);
+  color: var(--ds-color-text-subtle);
+  font-family: var(--ds-font-family-sans);
+  font-size: var(--ds-font-size-12);
+  font-weight: var(--ds-font-weight-400);
+  line-height: var(--ds-line-height-16);
+  text-decoration: none;
+  white-space: nowrap;
+}

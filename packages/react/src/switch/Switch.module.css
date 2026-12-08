@@ -1,0 +1,60 @@
+/*
+ * Switch — the Figma component set `Switch` (6:5079): axes Checked (Off, On) and State (Default,
+ * Focus, Disabled).
+ * Every value is the token bound to that property in Figma, mapped through .figma/maps/tokens.json.
+ * Token references and structure only (ADR 0009, rule 7).
+ *
+ * Checked is Base UI's `data-checked` and `data-unchecked`; Disabled is `data-disabled`; Focus is a
+ * pseudo-class. No prop of our own. The label is the consumer's element, not a part.
+ *
+ * Gaps: Figma draws no Hover and no transition. The Off thumb is bound to the primitive
+ * `color.white`, not a semantic role, so it stays white in every theme (ADR 0008, rule 5).
+ */
+
+.root {
+  box-sizing: border-box;
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: flex-start;
+  width: var(--ds-size-36);
+  height: var(--ds-size-20);
+  margin: 0;
+  padding: var(--ds-spacing-2);
+  border: 0;
+  border-radius: var(--ds-radius-full);
+  background-color: var(--ds-color-border-strong);
+}
+
+/* On: Figma fills the track `brand.default` and moves the thumb to the end. */
+.root[data-checked] {
+  justify-content: flex-end;
+  background-color: var(--ds-color-brand-default);
+}
+
+/* Figma draws focus as a stroke outside the edge, with no gap. */
+.root:focus-visible {
+  outline: var(--ds-border-width-2) solid var(--ds-color-border-focus);
+  outline-offset: 0;
+}
+
+/* Figma lowers the whole row (switch and label) to `opacity.40`; only the switch is ours. */
+.root[data-disabled] {
+  opacity: var(--ds-opacity-40);
+}
+
+/*
+ * Figma does not bind the thumb's size: it is the track's height less its padding, so it is set from
+ * the track rather than from a size token.
+ */
+.thumb {
+  height: 100%;
+  aspect-ratio: 1;
+  border-radius: var(--ds-radius-full);
+  background-color: var(--ds-color-white);
+  box-shadow: var(--ds-shadow-sm);
+}
+
+.thumb[data-checked] {
+  background-color: var(--ds-color-brand-on);
+}

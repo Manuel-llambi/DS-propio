@@ -6,7 +6,7 @@
     "@base-ui/react": "1.9.0",
     "typescript": "5.9.3"
   },
-  "counts": { "modules": 42, "components": 275, "distinctProps": 156, "propRows": 1606 },
+  "counts": { "modules": 42, "components": 275, "distinctProps": 156, "propRows": 1607 },
   "modules": {
     "accordion": {
       "file": "packages/react/src/accordion/Accordion.props.json",
@@ -1407,6 +1407,7 @@
       "Menubar",
       "NavigationMenu.Root",
       "OTPField.Separator",
+      "RadioGroup",
       "ScrollArea.Scrollbar",
       "Select.Separator",
       "Separator",

@@ -42,47 +42,47 @@ utilities have no story.
 
 | Folder                | Main export         | Story | Styled |
 | --------------------- | ------------------- | ----- | ------ |
-| `accordion/`          | `Accordion`         | yes   | no     |
-| `alert-dialog/`       | `AlertDialog`       | yes   | no     |
-| `autocomplete/`       | `Autocomplete`      | yes   | no     |
-| `avatar/`             | `Avatar`            | yes   | no     |
+| `accordion/`          | `Accordion`         | yes   | yes    |
+| `alert-dialog/`       | `AlertDialog`       | yes   | yes    |
+| `autocomplete/`       | `Autocomplete`      | yes   | yes    |
+| `avatar/`             | `Avatar`            | yes   | yes    |
 | `button/`             | `Button`            | yes   | yes    |
-| `checkbox/`           | `Checkbox`          | yes   | no     |
-| `checkbox-group/`     | `CheckboxGroup`     | yes   | no     |
-| `collapsible/`        | `Collapsible`       | yes   | no     |
-| `combobox/`           | `Combobox`          | yes   | no     |
-| `context-menu/`       | `ContextMenu`       | yes   | no     |
+| `checkbox/`           | `Checkbox`          | yes   | yes    |
+| `checkbox-group/`     | `CheckboxGroup`     | yes   | yes    |
+| `collapsible/`        | `Collapsible`       | yes   | yes    |
+| `combobox/`           | `Combobox`          | yes   | yes    |
+| `context-menu/`       | `ContextMenu`       | yes   | yes    |
 | `csp-provider/`       | `CSPProvider`       | no    | no     |
-| `dialog/`             | `Dialog`            | yes   | no     |
+| `dialog/`             | `Dialog`            | yes   | yes    |
 | `direction-provider/` | `DirectionProvider` | no    | no     |
-| `drawer/`             | `Drawer`            | yes   | no     |
-| `field/`              | `Field`             | yes   | no     |
-| `fieldset/`           | `Fieldset`          | yes   | no     |
-| `form/`               | `Form`              | yes   | no     |
+| `drawer/`             | `Drawer`            | yes   | yes    |
+| `field/`              | `Field`             | yes   | yes    |
+| `fieldset/`           | `Fieldset`          | yes   | yes    |
+| `form/`               | `Form`              | yes   | yes    |
 | `input/`              | `Input`             | yes   | yes    |
-| `menu/`               | `Menu`              | yes   | no     |
-| `menubar/`            | `Menubar`           | yes   | no     |
+| `menu/`               | `Menu`              | yes   | yes    |
+| `menubar/`            | `Menubar`           | yes   | yes    |
 | `merge-props/`        | `mergeProps`        | no    | no     |
-| `meter/`              | `Meter`             | yes   | no     |
-| `navigation-menu/`    | `NavigationMenu`    | yes   | no     |
-| `number-field/`       | `NumberField`       | yes   | no     |
-| `otp-field/`          | `OTPField`          | yes   | no     |
-| `popover/`            | `Popover`           | yes   | no     |
-| `preview-card/`       | `PreviewCard`       | yes   | no     |
-| `progress/`           | `Progress`          | yes   | no     |
-| `radio/`              | `Radio`             | yes   | no     |
-| `radio-group/`        | `RadioGroup`        | yes   | no     |
-| `scroll-area/`        | `ScrollArea`        | yes   | no     |
-| `select/`             | `Select`            | yes   | no     |
-| `separator/`          | `Separator`         | yes   | no     |
-| `slider/`             | `Slider`            | yes   | no     |
-| `switch/`             | `Switch`            | yes   | no     |
-| `tabs/`               | `Tabs`              | yes   | no     |
-| `toast/`              | `Toast`             | yes   | no     |
-| `toggle/`             | `Toggle`            | yes   | no     |
-| `toggle-group/`       | `ToggleGroup`       | yes   | no     |
-| `toolbar/`            | `Toolbar`           | yes   | no     |
-| `tooltip/`            | `Tooltip`           | yes   | no     |
+| `meter/`              | `Meter`             | yes   | yes    |
+| `navigation-menu/`    | `NavigationMenu`    | yes   | yes    |
+| `number-field/`       | `NumberField`       | yes   | yes    |
+| `otp-field/`          | `OTPField`          | yes   | yes    |
+| `popover/`            | `Popover`           | yes   | yes    |
+| `preview-card/`       | `PreviewCard`       | yes   | yes    |
+| `progress/`           | `Progress`          | yes   | yes    |
+| `radio/`              | `Radio`             | yes   | yes    |
+| `radio-group/`        | `RadioGroup`        | yes   | yes    |
+| `scroll-area/`        | `ScrollArea`        | yes   | yes    |
+| `select/`             | `Select`            | yes   | yes    |
+| `separator/`          | `Separator`         | yes   | yes    |
+| `slider/`             | `Slider`            | yes   | yes    |
+| `switch/`             | `Switch`            | yes   | yes    |
+| `tabs/`               | `Tabs`              | yes   | yes    |
+| `toast/`              | `Toast`             | yes   | yes    |
+| `toggle/`             | `Toggle`            | yes   | yes    |
+| `toggle-group/`       | `ToggleGroup`       | yes   | yes    |
+| `toolbar/`            | `Toolbar`           | yes   | yes    |
+| `tooltip/`            | `Tooltip`           | yes   | yes    |
 | `use-render/`         | `useRender`         | no    | no     |
 
 Usage, parts and props are Base UI's. The reference for a module is the page of the same name in
@@ -196,6 +196,7 @@ set the pattern.
 | `Dialog.Popup`                                      | `size`        | `'sm' \| 'md'` (`DialogPopupSize`)                        | `'md'`       | `data-ds-size`, always set                                       | `Size` (`sm`, `md`); widths are the `panel-width` tokens  | By the owner, 2026-12-04 |
 | `Meter.Root`                                        | `level`       | `'low' \| 'medium' \| 'high'` (`MeterLevel`)              | `'low'`      | `data-ds-level`, always set                                      | `Level` (`Low`, `Medium`, `High`)                         | By the owner, 2026-12-04 |
 | `Toggle`                                            | `layout`      | `'icon' \| 'label'` (`ToggleLayout`)                      | `'icon'`     | `data-ds-layout`, always set                                     | `State` (`With label`; every other state is `'icon'`)     | By the owner, 2026-12-06 |
+| `RadioGroup`                                        | `orientation` | `'vertical' \| 'horizontal'` (`RadioGroupOrientation`)    | `'vertical'` | `data-ds-orientation`, always set                                | `Orientation` (`Vertical`, `Horizontal`)                  | By the owner, 2026-12-06 |
 
 `leadingIcon` is decorative: the component wraps it in `aria-hidden`, so it carries no meaning a
 screen reader would miss. Icons come from `lucide-react`

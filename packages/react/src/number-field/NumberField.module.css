@@ -1,0 +1,92 @@
+/*
+ * NumberField — the Figma component set `Number Field` (6:4577): axis State (Default, Focus,
+ * Disabled). Parts: ScrubArea (the label), Group, Decrement, Input, Increment.
+ * Every value is the token bound to that property in Figma, mapped through .figma/maps/tokens.json.
+ * Token references and structure only (ADR 0009, rule 7).
+ *
+ * Focus is `:focus-visible` on the input, read by the group with `:has()`; Disabled is Base UI's
+ * `data-disabled`. No prop of our own. ScrubAreaCursor is not drawn in Figma and is not styled.
+ * Figma draws no Hover for the steppers and binds no font weight on the label or the value.
+ */
+
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-spacing-8);
+}
+
+/* Figma lowers the whole field (label and group) to `opacity.40`. */
+.root[data-disabled] {
+  opacity: var(--ds-opacity-40);
+}
+
+.scrubArea {
+  color: var(--ds-color-text-default);
+  font-family: var(--ds-font-family-sans);
+  font-size: var(--ds-font-size-14);
+  line-height: var(--ds-line-height-20);
+}
+
+/*
+ * Figma draws the stroke inside the edge. `overflow: hidden` clips the steppers' fill to the
+ * group's radius, which Figma does by clipping content.
+ */
+.group {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-self: flex-start;
+  align-items: center;
+  height: var(--ds-size-36);
+  overflow: hidden;
+  border: var(--ds-border-width-1) solid var(--ds-color-border-default);
+  border-radius: var(--ds-radius-6);
+  background-color: var(--ds-color-bg-default);
+}
+
+/*
+ * Figma draws focus as a `border.focus` stroke of `border-width.2` inside the edge. An outline with
+ * a negative offset draws it over the border and above the steppers' fill, without moving content.
+ */
+.group:has(> .input:focus-visible) {
+  outline: var(--ds-border-width-2) solid var(--ds-color-border-focus);
+  outline-offset: calc(-1 * var(--ds-border-width-2));
+}
+
+/* Decrement and Increment share one look. */
+.stepper {
+  box-sizing: border-box;
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: var(--ds-size-36);
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background-color: var(--ds-color-bg-subtle);
+  color: var(--ds-color-text-default);
+}
+
+/* ADR 0010, rule 3: the part sets the icon's size from a size token; its colour is inherited. */
+.stepper > svg {
+  width: var(--ds-size-16);
+  height: var(--ds-size-16);
+}
+
+/* The group draws the focus ring, so the input draws none of its own. */
+.input {
+  box-sizing: border-box;
+  width: var(--ds-size-80);
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background-color: transparent;
+  color: var(--ds-color-text-default);
+  font-family: var(--ds-font-family-sans);
+  font-size: var(--ds-font-size-14);
+  line-height: var(--ds-line-height-20);
+  text-align: center;
+}

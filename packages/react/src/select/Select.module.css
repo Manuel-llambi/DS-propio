@@ -1,0 +1,173 @@
+/*
+ * Select — the Figma component set `Select trigger` (6:5256), axis State (Placeholder, Filled, Open,
+ * Invalid, Disabled); the component `Select popup` (6:5286); and the component set `Option`
+ * (6:5228), axis State (Default, Highlighted, Selected, Disabled), shared with Combobox.
+ * Every value is the token bound to that property in Figma, mapped through .figma/maps/tokens.json.
+ * Token references and structure only (ADR 0009, rule 7).
+ *
+ * Placeholder is the value's `data-placeholder`; Open is the trigger's `data-popup-open`; Invalid is
+ * `data-invalid` (set only inside `Field.Root`, as on Input); Disabled is `data-disabled`. The
+ * options read `data-highlighted`, `data-selected` and `data-disabled`. No prop of our own.
+ *
+ * As in Combobox, font weights follow the drawn style (Regular 400, Medium 500); Figma does not bind
+ * them. Gaps: the trigger's width (224) is unbound, so none is set; Figma draws no Focus or Hover
+ * for the trigger, so keyboard focus keeps the browser's ring; the stacking order is not drawn, so
+ * the positioner reads `z-index.popover`, unmeasured.
+ */
+
+/* ── Trigger ───────────────────────────────────────────────────────────────── */
+
+.trigger {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ds-spacing-8);
+  height: var(--ds-size-36);
+  margin: 0;
+  padding: 0 var(--ds-spacing-12);
+  border: var(--ds-border-width-1) solid var(--ds-color-border-default);
+  border-radius: var(--ds-radius-6);
+  background-color: var(--ds-color-bg-default);
+  color: var(--ds-color-text-default);
+  font-family: var(--ds-font-family-sans);
+  font-size: var(--ds-font-size-14);
+  font-weight: var(--ds-font-weight-400);
+  line-height: var(--ds-line-height-20);
+  cursor: default;
+  user-select: none;
+}
+
+.trigger[data-invalid] {
+  border-color: var(--ds-color-danger-default);
+}
+
+/*
+ * Open: Figma draws a `border.focus` stroke of `border-width.2` inside the edge. A 2px border would
+ * move the content by 1px, so the second pixel is an inset shadow of `border-width.1`, as on Input.
+ */
+.trigger[data-popup-open] {
+  border-color: var(--ds-color-border-focus);
+  box-shadow: inset 0 0 0 var(--ds-border-width-1) var(--ds-color-border-focus);
+}
+
+.trigger[data-disabled] {
+  background-color: var(--ds-color-bg-muted);
+  opacity: var(--ds-opacity-40);
+}
+
+/* Placeholder: Figma draws the prompt in `text.subtle`; a chosen value is `text.default`. */
+.value[data-placeholder] {
+  color: var(--ds-color-text-subtle);
+}
+
+/* ADR 0010, rule 3: the part sets the icon's size from a size token; its colour is `text.muted`. */
+.icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  color: var(--ds-color-text-muted);
+}
+
+.icon > svg {
+  width: var(--ds-size-16);
+  height: var(--ds-size-16);
+}
+
+/* Open: Figma swaps `chevron-down` for `chevron-up`; turning the icon draws the same thing. */
+.icon[data-popup-open] {
+  transform: rotate(180deg);
+}
+
+/* ── Popup ─────────────────────────────────────────────────────────────────── */
+
+.positioner {
+  z-index: var(--ds-z-index-popover);
+}
+
+/* Figma draws the popup as wide as the trigger: Base UI's `--anchor-width`. */
+.popup {
+  box-sizing: border-box;
+  min-width: var(--anchor-width);
+  padding: var(--ds-spacing-4);
+  border: var(--ds-border-width-1) solid var(--ds-color-border-default);
+  border-radius: var(--ds-radius-8);
+  background-color: var(--ds-color-surface-overlay);
+  box-shadow: var(--ds-shadow-md);
+  font-family: var(--ds-font-family-sans);
+}
+
+.groupLabel {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  height: var(--ds-size-28);
+  padding: 0 var(--ds-spacing-8);
+  color: var(--ds-color-text-subtle);
+  font-size: var(--ds-font-size-12);
+  font-weight: var(--ds-font-weight-500);
+  line-height: var(--ds-line-height-16);
+}
+
+/* Figma draws a 1px `border.subtle` line with `spacing.4` above and below, as in Menu. */
+.separator {
+  flex-shrink: 0;
+  height: var(--ds-border-width-1);
+  margin: var(--ds-spacing-4) 0;
+  border: 0;
+  background-color: var(--ds-color-border-subtle);
+}
+
+/* ── Option (shared with Combobox) ─────────────────────────────────────────── */
+
+.item {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: var(--ds-spacing-8);
+  height: var(--ds-size-32);
+  padding: 0 var(--ds-spacing-8);
+  border-radius: var(--ds-radius-4);
+  outline: none;
+  color: var(--ds-color-text-default);
+  font-size: var(--ds-font-size-14);
+  font-weight: var(--ds-font-weight-400);
+  line-height: var(--ds-line-height-20);
+  cursor: default;
+  user-select: none;
+}
+
+.item[data-highlighted] {
+  background-color: var(--ds-color-bg-muted);
+}
+
+.item[data-selected] {
+  font-weight: var(--ds-font-weight-500);
+}
+
+.item[data-disabled] {
+  opacity: var(--ds-opacity-40);
+}
+
+/* Figma keeps a 16 slot before every option's text; the check only shows on the selected one. */
+.itemIndicator {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: var(--ds-size-16);
+  height: var(--ds-size-16);
+  color: var(--ds-color-brand-text);
+}
+
+.itemIndicator > svg {
+  width: var(--ds-size-16);
+  height: var(--ds-size-16);
+}
+
+/*
+ * With `keepMounted`, Base UI renders the indicator and its icon on every option, selected or not.
+ * The slot stays; the icon hides on the options that are not selected.
+ */
+.item:not([data-selected]) > .itemIndicator > svg {
+  visibility: hidden;
+}

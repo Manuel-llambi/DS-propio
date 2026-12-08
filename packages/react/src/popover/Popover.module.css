@@ -1,0 +1,91 @@
+/*
+ * Popover — the Figma component `Popover` (7:7025), a single component with no variants, drawn on
+ * page 6:3373 with its arrow in "Anchored to a trigger" (7:7029).
+ * Every value is the token bound to that property in Figma, mapped through .figma/maps/tokens.json.
+ * Token references and structure only (ADR 0009, rule 7).
+ *
+ * No prop of our own. The header and field row Figma draws are not Base UI parts; Close is unstyled
+ * on purpose: Figma draws it as an `Icon button` (Ghost, sm), which a consumer renders through its
+ * `render` prop with `Button`, as on Dialog. The `spacing.4` between trigger and popup is the
+ * Positioner's `sideOffset` prop, not CSS.
+ *
+ * Figma does not draw the stacking order; the positioner reads `z-index.popover`, unmeasured.
+ */
+
+.positioner {
+  z-index: var(--ds-z-index-popover);
+}
+
+.popup {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-spacing-12);
+  padding: var(--ds-spacing-16);
+  border: var(--ds-border-width-1) solid var(--ds-color-border-default);
+  border-radius: var(--ds-radius-8);
+  outline: none;
+  background-color: var(--ds-color-surface-overlay);
+  box-shadow: var(--ds-shadow-lg);
+  font-family: var(--ds-font-family-sans);
+}
+
+.title {
+  margin: 0;
+  color: var(--ds-color-text-default);
+  font-size: var(--ds-font-size-14);
+  font-weight: var(--ds-font-weight-600);
+  line-height: var(--ds-line-height-20);
+}
+
+.description {
+  margin: 0;
+  color: var(--ds-color-text-muted);
+  font-size: var(--ds-font-size-14);
+  font-weight: var(--ds-font-weight-400);
+  line-height: var(--ds-line-height-20);
+}
+
+/*
+ * Figma draws the arrow as a 16 × 8 triangle filled `surface.overlay` with a `border.default` edge,
+ * overlapping the popup's border by one so the border breaks under it. Here the edge is the arrow's
+ * own triangle and the fill an inner triangle one border-width in; the slanted edge comes out
+ * slightly thinner than Figma's stroke, an approximation. Base UI places it along the side; it is
+ * drawn pointing up and turned for the other sides.
+ */
+.arrow {
+  width: var(--ds-size-16);
+  height: var(--ds-size-8);
+  background-color: var(--ds-color-border-default);
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+
+.arrow::after {
+  content: '';
+  position: absolute;
+  inset: var(--ds-border-width-1) var(--ds-border-width-1) 0;
+  background-color: var(--ds-color-surface-overlay);
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+
+.arrow[data-side='bottom'] {
+  top: calc(var(--ds-border-width-1) - var(--ds-size-8));
+}
+
+.arrow[data-side='top'] {
+  bottom: calc(var(--ds-border-width-1) - var(--ds-size-8));
+  transform: rotate(180deg);
+}
+
+/* Turned a quarter, the 16 × 8 box spans 8 across: shift it by the other 4 so its base meets the edge. */
+.arrow[data-side='left'],
+.arrow[data-side='inline-start'] {
+  right: calc(var(--ds-border-width-1) - var(--ds-size-12));
+  transform: rotate(90deg);
+}
+
+.arrow[data-side='right'],
+.arrow[data-side='inline-end'] {
+  left: calc(var(--ds-border-width-1) - var(--ds-size-12));
+  transform: rotate(-90deg);
+}

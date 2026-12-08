@@ -1,0 +1,66 @@
+/*
+ * OTPField — the Figma component set `OTP Field` (6:4675): axis State (Empty, Partial, Complete,
+ * Invalid), six inputs with a separator after the third.
+ * Every value is the token bound to that property in Figma, mapped through .figma/maps/tokens.json.
+ * Token references and structure only (ADR 0009, rule 7).
+ *
+ * Empty, Partial and Complete are not styles: they show which cells hold a digit and which cell has
+ * focus. Focus is `:focus-visible`; Invalid is Base UI's `data-invalid`, which it sets only inside
+ * `Field.Root` (as on Input). No prop of our own.
+ *
+ * Gaps: Figma binds no font weight on the digit (drawn Inter Medium), and the separator's 8 × 2 line
+ * and its radius are unbound; Figma draws no Hover and no Disabled.
+ */
+
+.root {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ds-spacing-8);
+}
+
+/* Figma draws the stroke inside the edge: a border under border-box. */
+.input {
+  box-sizing: border-box;
+  width: var(--ds-size-44);
+  height: var(--ds-size-44);
+  margin: 0;
+  padding: 0;
+  border: var(--ds-border-width-1) solid var(--ds-color-border-default);
+  border-radius: var(--ds-radius-6);
+  outline: none;
+  background-color: var(--ds-color-bg-default);
+  color: var(--ds-color-text-default);
+  font-family: var(--ds-font-family-sans);
+  font-size: var(--ds-font-size-20);
+  line-height: var(--ds-line-height-28);
+  text-align: center;
+}
+
+.input[data-invalid] {
+  border-color: var(--ds-color-danger-default);
+}
+
+/*
+ * Figma draws focus as a `border.focus` stroke of `border-width.2` inside the edge. A 2px border
+ * would move the digit by 1px, so the second pixel is an inset shadow of `border-width.1`, as on
+ * Input.
+ */
+.input:focus-visible {
+  border-color: var(--ds-color-border-focus);
+  box-shadow: inset 0 0 0 var(--ds-border-width-1) var(--ds-color-border-focus);
+}
+
+/*
+ * Figma draws a 12-wide frame (`size.12`) holding a `border.strong` line 8 × 2 with radius 2. Those
+ * three are unbound; the line is `size.8` × `border-width.2` with `radius.2`, and `spacing.2` on each
+ * side keeps the 12.
+ */
+.separator {
+  flex-shrink: 0;
+  width: var(--ds-size-8);
+  height: var(--ds-border-width-2);
+  margin: 0 var(--ds-spacing-2);
+  border: 0;
+  border-radius: var(--ds-radius-2);
+  background-color: var(--ds-color-border-strong);
+}

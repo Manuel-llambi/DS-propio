@@ -1,0 +1,82 @@
+/*
+ * Progress — the Figma component set `Progress` (7:8014): axis Value (0%, 40%, 100%, Indeterminate),
+ * drawn on page 6:3389. Every value is the token bound to that property in Figma, mapped through
+ * .figma/maps/tokens.json. Token references and structure only (ADR 0009, rule 7).
+ *
+ * No prop of our own. 0%, 40% and 100% are Base UI's `value`: the indicator's width is set inline by
+ * Base UI. Indeterminate is Base UI's `data-indeterminate`, present when `value` is null.
+ *
+ * Figma lays the label and the value in a row above the track; that row is not a Base UI part, so the
+ * root is a grid, as on Meter: label at the start, value at the end, track across both.
+ */
+
+.root {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  row-gap: var(--ds-spacing-8);
+  font-family: var(--ds-font-family-sans);
+}
+
+.label {
+  color: var(--ds-color-text-default);
+  font-size: var(--ds-font-size-14);
+  font-weight: var(--ds-font-weight-500);
+  line-height: var(--ds-line-height-20);
+}
+
+.value {
+  grid-column: 2;
+  color: var(--ds-color-text-muted);
+  font-size: var(--ds-font-size-14);
+  font-weight: var(--ds-font-weight-400);
+  line-height: var(--ds-line-height-20);
+}
+
+/* Figma draws the track 4 high without binding a variable; 4 is `size.4`. */
+.track {
+  grid-column: 1 / -1;
+  height: var(--ds-size-4);
+  overflow: hidden;
+  border-radius: var(--ds-radius-full);
+  background-color: var(--ds-color-bg-muted);
+}
+
+.indicator {
+  height: 100%;
+  border-radius: var(--ds-radius-full);
+  background-color: var(--ds-color-brand-default);
+}
+
+/*
+ * Figma draws Indeterminate as a still segment, 96 of the track's 320: 30% wide. Its note says the
+ * segment moves along the track. The motion was chosen by the owner's delegate on 2026-12-07 and is
+ * pending the owner's review: the segment sweeps from just outside the start to just past the end,
+ * linear (docs/design/motion.md keeps linear for progress bars and loops), looping every two
+ * `duration.500`. The translate is relative to the segment: the track is 100/30 of it, so the
+ * segment leaves the track at 100% / 30% ≈ 333.33%.
+ */
+.indicator[data-indeterminate] {
+  width: 30%;
+  animation: indeterminate calc(var(--ds-duration-500) * 2) linear infinite;
+}
+
+@keyframes indeterminate {
+  from {
+    transform: translateX(-100%);
+  }
+
+  to {
+    transform: translateX(333.33%);
+  }
+}
+
+/* DR2: with reduced motion the segment holds still where Figma draws it, 45% in. The indeterminate
+ * state is still announced: Base UI leaves `aria-valuenow` off the root. */
+@media (prefers-reduced-motion: reduce) {
+  .indicator[data-indeterminate] {
+    margin-inline-start: 45%;
+    animation: none;
+  }
+}

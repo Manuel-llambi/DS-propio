@@ -1,0 +1,97 @@
+/*
+ * Toast — the Figma component set `Toast` (7:6934): axis Type (Neutral, Success, Warning, Danger),
+ * drawn on page 6:3378. Every value is the token bound to that property in Figma, mapped through
+ * .figma/maps/tokens.json. Token references and structure only (ADR 0009, rule 7).
+ *
+ * No prop of our own. Type is Base UI's `data-type` on Root, set from the `type` given to the toast
+ * manager: 'success', 'warning' or 'danger'; with no type the toast is Neutral. The type changes only
+ * the leading icon and its colour; the surface stays neutral.
+ *
+ * Figma lays a toast as a row: the type's icon (the consumer's Lucide icon, sized here), Content
+ * holding the title, the description and an optional action, then Close. Close is unstyled on
+ * purpose: Figma draws it as an `Icon button` (Ghost, sm), rendered through its `render` prop with
+ * `Button`, as on Dialog. The action is a `Button` (Outline, sm) rendered through Action's `render`.
+ *
+ * Figma draws the toast 380 wide, a width with no token; it is not set, so the viewport sizes it.
+ * Figma draws the stack expanded, toasts 12 apart, and draws neither the viewport's place on screen,
+ * nor the enter and exit, nor the collapsed stack; the viewport is fixed to the bottom end corner
+ * `spacing.16` in, an inference, and reads `z-index.toast`, unmeasured.
+ */
+
+.viewport {
+  position: fixed;
+  right: var(--ds-spacing-16);
+  bottom: var(--ds-spacing-16);
+  z-index: var(--ds-z-index-toast);
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-spacing-12);
+  margin: 0;
+  padding: 0;
+  outline: none;
+}
+
+/* Figma draws the stroke inside the edge, counted in the layout: a border under border-box. */
+.root {
+  box-sizing: border-box;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--ds-spacing-12);
+  padding: var(--ds-spacing-16);
+  border: var(--ds-border-width-1) solid var(--ds-color-border-default);
+  border-radius: var(--ds-radius-8);
+  outline: none;
+  background-color: var(--ds-color-surface-overlay);
+  box-shadow: var(--ds-shadow-lg);
+  font-family: var(--ds-font-family-sans);
+}
+
+/* ADR 0010, rule 3: the part sets the icon's size from a size token. Neutral's icon is `text.default`. */
+.root > svg {
+  flex-shrink: 0;
+  width: var(--ds-size-20);
+  height: var(--ds-size-20);
+  color: var(--ds-color-text-default);
+}
+
+.root[data-type='success'] > svg {
+  color: var(--ds-color-success-text);
+}
+
+.root[data-type='warning'] > svg {
+  color: var(--ds-color-warning-text);
+}
+
+.root[data-type='danger'] > svg {
+  color: var(--ds-color-danger-text);
+}
+
+.content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--ds-spacing-4);
+  min-width: 0;
+}
+
+.title {
+  margin: 0;
+  color: var(--ds-color-text-default);
+  font-size: var(--ds-font-size-14);
+  font-weight: var(--ds-font-weight-600);
+  line-height: var(--ds-line-height-20);
+}
+
+.description {
+  margin: 0;
+  color: var(--ds-color-text-muted);
+  font-size: var(--ds-font-size-14);
+  font-weight: var(--ds-font-weight-400);
+  line-height: var(--ds-line-height-20);
+}
+
+/* Figma sets the action `spacing.8` further below the description than the content's gap. */
+.action {
+  margin-top: var(--ds-spacing-8);
+}

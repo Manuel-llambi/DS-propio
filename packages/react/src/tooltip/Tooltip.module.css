@@ -1,0 +1,62 @@
+/*
+ * Tooltip — the Figma component set `Tooltip` (7:7135): axis Side (Top, Bottom), drawn on page
+ * 6:3374. Every value is the token bound to that property in Figma, mapped through
+ * .figma/maps/tokens.json. Token references and structure only (ADR 0009, rule 7).
+ *
+ * No prop of our own. Side is Base UI's `side` prop on Positioner, which arrives as `data-side` on
+ * the arrow; Top puts the tooltip above its trigger, so the arrow points down.
+ *
+ * Figma draws neither the distance to the trigger nor the stacking order; the distance is the
+ * Positioner's `sideOffset` prop, and the positioner reads `z-index.tooltip`, unmeasured.
+ */
+
+.positioner {
+  z-index: var(--ds-z-index-tooltip);
+}
+
+.popup {
+  box-sizing: border-box;
+  padding: var(--ds-spacing-4) var(--ds-spacing-8);
+  border-radius: var(--ds-radius-6);
+  background-color: var(--ds-color-bg-inverse);
+  color: var(--ds-color-text-inverse);
+  font-family: var(--ds-font-family-sans);
+  font-size: var(--ds-font-size-12);
+  font-weight: var(--ds-font-weight-500);
+  line-height: var(--ds-line-height-16);
+}
+
+/*
+ * Figma draws the arrow as a 12 × 6 triangle filled `bg.inverse`, touching the popup with no border.
+ * Its size is not bound to a variable; 12 and 6 are `size.12` and `size.6`. Base UI places it along
+ * the side; it is drawn pointing down and turned for the other sides. Figma draws Top and Bottom
+ * only; left and right are an inference.
+ */
+.arrow {
+  width: var(--ds-size-12);
+  height: var(--ds-size-6);
+  background-color: var(--ds-color-bg-inverse);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+
+.arrow[data-side='top'] {
+  bottom: calc(var(--ds-size-6) * -1);
+}
+
+.arrow[data-side='bottom'] {
+  top: calc(var(--ds-size-6) * -1);
+  transform: rotate(180deg);
+}
+
+/* Turned a quarter, the 12 × 6 box spans 6 across: shift it by the other 3 so its base meets the edge. */
+.arrow[data-side='left'],
+.arrow[data-side='inline-start'] {
+  right: calc((var(--ds-size-12) + var(--ds-size-6)) / -2);
+  transform: rotate(-90deg);
+}
+
+.arrow[data-side='right'],
+.arrow[data-side='inline-end'] {
+  left: calc((var(--ds-size-12) + var(--ds-size-6)) / -2);
+  transform: rotate(90deg);
+}
