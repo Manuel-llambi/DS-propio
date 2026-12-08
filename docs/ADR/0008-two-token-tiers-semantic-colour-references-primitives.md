@@ -29,7 +29,15 @@ Lo que contienen los archivos, medido el 2026-12-03:
   anclajes `#38618c` y `#dbe9ee` ya no existen: `primary` es ahora una escala naranja
   (`primary.500` = `#ff8a2b`) y `secondary` una verde (`secondary.600` = `#5fae5c`). Los roles
   semánticos no se tocaron, así que siguen apuntando a los mismos pasos, que ahora tienen otros
-  valores; reasignarlos es un cambio aparte.
+  valores; reasignarlos es un cambio aparte. El mismo día, a pedido del responsable, el primero:
+  en el tema claro `color.brand.default` pasó de `primary.700` a `primary.500` (`#ff8a2b`).
+  Después, al estilar Button según una referencia del responsable, también en el tema claro:
+  `color.brand.on` pasó de blanco a `neutral.1000` (`#2b2520`, el texto de la referencia; 6.43:1
+  sobre `primary.500`), `color.brand.subtle` de `primary.50` a `primary.100` (el paso más cercano al
+  `#ffe3c7` de la referencia) y `color.brand.subtle-hover` de `primary.100` a `primary.200`.
+  Con el texto oscuro, `brand.hover` (`primary.800`) y `brand.active` (`primary.900`) daban 2.21:1
+  y 1.46:1, así que, a pedido del responsable, los estados se aclaran en vez de oscurecerse:
+  `brand.hover` es `primary.400` (7.55:1) y `brand.active` es `primary.300` (9.37:1).
 - 51 roles de color en dos temas, cada uno una referencia a un paso de una escala, salvo
   `color.bg.backdrop`.
 - Trece colecciones no cromáticas (spacing, size, border width, radius, opacity, font family, font

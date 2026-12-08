@@ -71,22 +71,22 @@
     },
     "brand": {
       "default": {
-        "$value": "{color.primary.700}"
+        "$value": "{color.primary.500}"
       },
       "hover": {
-        "$value": "{color.primary.800}"
+        "$value": "{color.primary.400}"
       },
       "active": {
-        "$value": "{color.primary.900}"
+        "$value": "{color.primary.300}"
       },
       "subtle": {
-        "$value": "{color.primary.50}"
-      },
-      "subtle-hover": {
         "$value": "{color.primary.100}"
       },
+      "subtle-hover": {
+        "$value": "{color.primary.200}"
+      },
       "on": {
-        "$value": "{color.white}"
+        "$value": "{color.neutral.1000}"
       },
       "text": {
         "$value": "{color.primary.700}"
