@@ -22,6 +22,22 @@ Lo que contienen los archivos, medido el 2026-12-03:
   primitivos: ningún paso tiene esos valores, y no hay escalas `blue` ni `rose`. Los demás pasos se
   calcularon en OKLCH y los eligió el agente que hizo el trabajo; no se midieron a partir de un
   diseño existente.
+- **Actualizado el 2026-12-08.** El responsable reemplazó todos los valores primitivos con una
+  paleta propia y sumó siete escalas (`tertiary`, `pine`, `cherry`, `brick`, `soil`, `wood`,
+  `steel`): trece escalas de 12 pasos, 158 tokens. La paleta de referencia numera sus dos últimos
+  pasos 950 y 1000; se guardaron como `1000` y `1100` para no romper ninguna referencia. Los
+  anclajes `#38618c` y `#dbe9ee` ya no existen: `primary` es ahora una escala naranja
+  (`primary.500` = `#ff8a2b`) y `secondary` una verde (`secondary.600` = `#5fae5c`). Los roles
+  semánticos no se tocaron, así que siguen apuntando a los mismos pasos, que ahora tienen otros
+  valores; reasignarlos es un cambio aparte. El mismo día, a pedido del responsable, el primero:
+  en el tema claro `color.brand.default` pasó de `primary.700` a `primary.500` (`#ff8a2b`).
+  Después, al estilar Button según una referencia del responsable, también en el tema claro:
+  `color.brand.on` pasó de blanco a `neutral.1000` (`#2b2520`, el texto de la referencia; 6.43:1
+  sobre `primary.500`), `color.brand.subtle` de `primary.50` a `primary.100` (el paso más cercano al
+  `#ffe3c7` de la referencia) y `color.brand.subtle-hover` de `primary.100` a `primary.200`.
+  Con el texto oscuro, `brand.hover` (`primary.800`) y `brand.active` (`primary.900`) daban 2.21:1
+  y 1.46:1, así que, a pedido del responsable, los estados se aclaran en vez de oscurecerse:
+  `brand.hover` es `primary.400` (7.55:1) y `brand.active` es `primary.300` (9.37:1).
 - 51 roles de color en dos temas, cada uno una referencia a un paso de una escala, salvo
   `color.bg.backdrop`.
 - Trece colecciones no cromáticas (spacing, size, border width, radius, opacity, font family, font
@@ -30,10 +46,12 @@ Lo que contienen los archivos, medido el 2026-12-03:
   `sm` 400, `md` 560), aprobada por el responsable al estilar Dialog y Drawer: es la primera colección cuyos valores se
   midieron en un diseño.
 
-Contraste (WCAG 2, luminancia relativa), recalculado el 2026-12-03 a partir de los hex de los
-archivos: blanco (`#ffffff`) sobre `secondary.100` (`#dbe9ee`) es 1.24:1, muy por debajo del mínimo
-de 4.5:1 para texto; `primary.700` (`#38618c`) contra `neutral.1100` (`#181a1c`), el paso más
-oscuro, es 2.71:1.
+Contraste (WCAG 2, luminancia relativa), recalculado el 2026-12-08 a partir de los hex de los
+archivos: blanco sobre `secondary.100` (`#ddf5db`) es 1.16:1, muy por debajo del mínimo de 4.5:1
+para texto; `primary.700` (`#b65b01`) contra `neutral.1100` (`#1a1511`), el paso más oscuro, es
+3.87:1. Blanco sobre `primary.500` (`#ff8a2b`), el naranja de la paleta nueva, es 2.35:1, y
+`neutral.1100` sobre ese mismo naranja es 7.70:1. Las cifras de las consecuencias de más abajo son
+de la paleta anterior al 2026-12-08 y se recalculan al reasignar los roles semánticos.
 
 La nomenclatura de estos tokens se etiquetó como provisional en cada paso. Este registro indica lo
 que hacen los archivos actualmente, para que cambiarlo sea una edición visible y no una desviación.

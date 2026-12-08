@@ -11,7 +11,9 @@ entry per `@ds/react` module (40, three of them `not-modelled`) and the 30 Lucid
 file (223 in 14 collections), each mapped to its token in `packages/tokens/tokens/` with no value
 drift; the six shadow tokens have no variable because Figma holds them as effect styles. On
 2026-12-04 the Panel width collection (3 variables) was added in code and in Figma together, and `size.8` the same day: 227 in
-15 collections. On 2026-12-06 `size.6` and `size.4` were added the same way: 229.
+15 collections. On 2026-12-06 `size.6` and `size.4` were added the same way: 229. On 2026-12-08
+every Primitives value was replaced with the owner's new palette and seven ramps were added
+(`tertiary`, `pine`, `cherry`, `brick`, `soil`, `wood`, `steel`), in code and in Figma together: 313.
 
 **Build isolation.** `.figma/` is development-time tooling only: it sits at the repo root outside
 every workspace package, no package source imports from it, and no build target reads it. Nothing
