@@ -22,7 +22,7 @@ The sources are in `tokens/`; the build script is in `scripts/`; the generated s
 
 | File                               | Tokens | Type         | Notes                                                                        |
 | ---------------------------------- | ------ | ------------ | ---------------------------------------------------------------------------- |
-| `color-primitives.tokens.json`     | 74     | `color`      | Six 12-step ramps (50–1100), plus white and black                            |
+| `color-primitives.tokens.json`     | 158    | `color`      | Thirteen 12-step ramps (50–1100), plus white and black                       |
 | `color-semantic.light.tokens.json` | 51     | `color`      | Roles, as references to primitives                                           |
 | `color-semantic.dark.tokens.json`  | 51     | `color`      | The same 51 paths, pointed at other steps                                    |
 | `spacing.tokens.json`              | 18     | `dimension`  |                                                                              |
