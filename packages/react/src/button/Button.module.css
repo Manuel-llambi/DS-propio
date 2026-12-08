@@ -16,7 +16,7 @@
   border: 0;
   border-radius: var(--ds-radius-6);
   font-family: var(--ds-font-family-sans);
-  font-weight: var(--ds-font-weight-500);
+  font-weight: var(--ds-font-weight-700);
   white-space: nowrap;
   user-select: none;
 }
@@ -70,9 +70,10 @@
   color: var(--ds-color-brand-on);
 }
 
+/* Secondary is the quiet brand action: the subtle brand fill with default text, not `brand-secondary`. */
 .root[data-ds-variant='secondary'] {
-  background-color: var(--ds-color-brand-secondary-default);
-  color: var(--ds-color-brand-secondary-on);
+  background-color: var(--ds-color-brand-subtle);
+  color: var(--ds-color-text-default);
 }
 
 /*
@@ -103,7 +104,7 @@
   }
 
   .root[data-ds-variant='secondary']:hover:not([data-disabled]) {
-    background-color: var(--ds-color-brand-secondary-hover);
+    background-color: var(--ds-color-brand-subtle-hover);
   }
 
   .root[data-ds-variant='outline']:hover:not([data-disabled]),
@@ -122,8 +123,9 @@
   background-color: var(--ds-color-brand-active);
 }
 
+/* There is no `color.brand.subtle-active`: like Danger, Secondary/Active uses the hover fill. */
 .root[data-ds-variant='secondary']:active:not([data-disabled]) {
-  background-color: var(--ds-color-brand-secondary-active);
+  background-color: var(--ds-color-brand-subtle-hover);
 }
 
 .root[data-ds-variant='outline']:active:not([data-disabled]),
