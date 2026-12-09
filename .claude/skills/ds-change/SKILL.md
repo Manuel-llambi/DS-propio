@@ -1,0 +1,63 @@
+---
+name: ds-change
+description: 'Trigger: modify or create a token, change a component style, add a size/variant/prop, cambiar token, modificar componente. Run the Figma ⇄ code change cycle.'
+license: Apache-2.0
+metadata:
+  author: 'Manuel Aguilar'
+  version: '1.0'
+---
+
+# ds-change
+
+## Activation Contract
+
+Load before changing a token in `packages/tokens/tokens/`, a component's style or props in `packages/react/src/`, or a Figma variable or master component — whether the request starts in Figma or in chat.
+
+## Hard Rules
+
+- Code is canonical. Update Figma masters and variables ONLY after the PR is merged into `main`, and compare against `main`, never a branch.
+- Before the merge, Figma is read-only except an exploration copy named `<Component> / exploración`.
+- Every value is a token. A missing value becomes a token first; adding or renaming a token needs the owner's explicit approval (ADR 0007, ADR 0008). Never invent one.
+- Tokens and components ship in separate PRs; the token PR merges first. Every PR targets `main`; never stack PRs (merged heads are not retargeted).
+- A new prop, or a new value of an existing prop, is public API: get the owner's approval before writing it.
+- Commit, push and open PRs only when the owner asks. `pnpm verify` must pass first.
+
+## Decision Gates
+
+| Change                       | Starts at                             | Path                                    |
+| ---------------------------- | ------------------------------------- | --------------------------------------- |
+| Token value, new or changed  | `packages/tokens/tokens/`             | Its own PR, merged before any component |
+| Component style              | Exploration copy, or the owner's spec | Full cycle                              |
+| Size, variant or prop        | Exploration copy with the new variant | Classify each axis (below) before code  |
+| Component that Base UI has   | Its pass-through in `@ds/react`       | Full cycle                              |
+| Component that Base UI lacks | `ds-decide` (ADR 0003)                | STOP until decided                      |
+
+| Case | The change is…                     | Do                                                                                                                      |
+| ---- | ---------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| A    | A new value for something existing | CSS and tokens only; the API is unchanged                                                                               |
+| B    | A new value of an existing prop    | Type, `data-ds-*` selector, tests, story, `pnpm prop-catalogue`, Figma axis; record it (ADR 0011 / README)              |
+| C    | A new axis                         | Classify with `ds-style-to-css`: state → CSS, Base UI attribute → style it, consumer setting → new prop (owner decides) |
+
+## Execution Steps
+
+1. Route the change with the tables; read the README of the package you touch.
+2. If it starts in Figma, read the master and the exploration copy (read-only) and build a token-by-token diff, e.g. `padding spacing/8 → spacing/12`.
+3. Branch from a fresh `main`; edit tokens or the CSS Module. Run `pnpm verify` (and `pnpm prop-catalogue` if props changed).
+4. Report the diff and wait for the owner to ask for commit and PR. PR against `main`; the owner reviews in Storybook and merges.
+5. After the merge: pull `main`, then sync Figma — variables, master bindings, hand-written labels on documentation pages that state a token value — update `.figma/maps/`, delete the exploration copy.
+6. Run the parity check against `main` (`references/parity-check.md`).
+
+## Output Contract
+
+- Route and axis classification (case A/B/C).
+- Token-by-token diff applied; `pnpm verify` result; branch and PR URL.
+- After sync: per-collection parity table (count and hash, Figma vs `main`) and the definition-of-done checklist with each row done or open.
+
+## References
+
+- `references/workflow.md` — the Workflow page in English, with the definition of done.
+- `references/parity-check.md` — how to prove Figma equals `main`.
+- `scripts/code-fingerprint.mjs` — code-side fingerprint for a git ref.
+- `../ds-style-to-css/SKILL.md` — axis classification and CSS writing.
+- `../ds-decide/SKILL.md` — when a change is a decision.
+- `../../../.figma/README.md` — reading and writing the design file.
