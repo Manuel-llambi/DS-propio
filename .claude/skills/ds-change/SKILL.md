@@ -21,6 +21,7 @@ Load before changing a token in `packages/tokens/tokens/`, a component's style o
 - Tokens and components ship in separate PRs; the token PR merges first. Every PR targets `main`; never stack PRs (merged heads are not retargeted).
 - A new prop, or a new value of an existing prop, is public API: get the owner's approval before writing it.
 - Commit, push and open PRs only when the owner asks. `pnpm verify` must pass first.
+- Opening the PR does not end the turn: start the PR watch (step 5) in the same turn, before replying. The `PostToolUse` hook in `.claude/settings.json` reminds you after every `gh pr create`.
 
 ## Decision Gates
 
@@ -62,7 +63,7 @@ Never flip a row the owner has not approved.
 ## Output Contract
 
 - Route and axis classification (case A/B/C).
-- Token-by-token diff applied; `pnpm verify` result; branch and PR URL.
+- Token-by-token diff applied; `pnpm verify` result; branch and PR URL; the PR watch Monitor running (or why not).
 - After sync: per-collection parity table (count and hash, Figma vs `main`) and the definition-of-done checklist with each row done or open.
 
 ## References
