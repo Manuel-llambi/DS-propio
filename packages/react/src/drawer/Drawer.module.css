@@ -83,8 +83,8 @@
 .title {
   margin: 0;
   color: var(--ds-color-text-default);
-  font-size: var(--ds-font-size-18);
-  font-weight: var(--ds-font-weight-600);
+  font-size: var(--ds-font-size-20);
+  font-weight: var(--ds-font-weight-700);
   line-height: var(--ds-line-height-28);
 }
 
