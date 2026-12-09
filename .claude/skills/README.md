@@ -18,14 +18,15 @@ The repo's governing sequence is **explore → report → decide (ADR) → build
 person does when they need reference. What Figma is here, and the call sequences for reading it,
 live in [`../../.figma/README.md`](../../.figma/README.md).
 
-**Building has no skill yet.** The React library and the token system are being authored from
-scratch; a build skill written before the first component exists would encode conventions nobody has
-decided.
+**Changing what exists has a skill:** [`ds-change`](./ds-change/) runs the Figma ⇄ code cycle from the
+Workflow page in the design file for every token or component change. Building a component Base UI
+does not have is still a decision first.
 
 ## Index
 
 | Skill                                         | What it does                                                                                                              | Writes to                            |
 | --------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- | ------------------------------------ |
+| [`ds-change`](./ds-change/)                   | Runs the change cycle for a token or component: route, implement, PR to `main`, sync Figma after the merge, parity check. | `packages/`, Figma, `.figma/maps/`   |
 | [`ds-decide`](./ds-decide/)                   | Turns a research report's open questions into Architecture Decision Records. Writes records, never code.                  | `docs/ADR/`                          |
 | [`ds-style-to-css`](./ds-style-to-css/)       | Before a style JSON becomes CSS, flags axes that need a prop Base UI does not have, and reports them in Figma in Spanish. | Figma, `packages/react/`             |
 | [`ds-figma-component`](./ds-figma-component/) | Generates a Figma component set from a component contract. **Not adapted yet.**                                           | Figma, `.figma/maps/components.json` |
