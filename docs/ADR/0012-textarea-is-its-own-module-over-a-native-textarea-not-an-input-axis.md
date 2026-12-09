@@ -45,13 +45,16 @@ El 2026-12-09 el responsable consideró dos opciones: un módulo `TextArea` inde
    igual que en `Input`. No existe una prop para ningún estado.
 5. La stylesheet usa los mismos tokens que `Input` para cada estado. Las únicas diferencias son las
    que liga Figma: padding vertical `spacing.8` y una altura mínima `size.80`. La altura es un
-   mínimo, no un valor fijo: la caja crece.
+   mínimo, no un valor fijo.
 6. `TextArea` no tiene props propias. Las que acepta son las del `<textarea>` nativo y las que
    necesite el cableado de `Field`. Una prop propia futura sigue el patrón del
    [ADR 0011](./0011-button-variant-and-size-are-props-rendered-as-data-attributes.md) y se registra
    en `packages/react/README.md`.
-7. Quedan **sin decidir**, y este registro no los fija: si se muestra o se permite el control nativo
-   de redimensionado y en qué dirección, y el ancho (Figma usa 240, como `Input`).
+7. El control nativo de redimensionado no se muestra: el usuario no puede cambiar el tamaño de la
+   caja arrastrando (`resize: none`). Decidido por el owner el 2026-12-09.
+8. Quedan **sin decidir**, y este registro no los fija: el ancho (Figma usa 240, como `Input`) y qué
+   pasa cuando el texto supera la altura mínima, si la caja crece con el contenido o muestra scroll.
+   Sin el control de redimensionado, un `<textarea>` nativo no crece solo.
 
 ## Contrato
 
