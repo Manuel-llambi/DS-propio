@@ -55,7 +55,8 @@ El 2026-12-09 el responsable consideró dos opciones: un módulo `TextArea` inde
 8. La caja no crece con el contenido. Cuando el texto supera su altura, la caja muestra scroll
    vertical (`overflow-y: auto`). Sin JavaScript de auto-crecimiento ni `field-sizing`. Decidido por
    el owner el 2026-12-09.
-9. Queda **sin decidir**, y este registro no lo fija: el ancho (Figma usa 240, como `Input`).
+9. La caja ocupa todo el ancho de su contenedor (`width: 100%`). El 240 de Figma es el ancho del
+   ejemplo, no un valor del componente. Decidido por el owner el 2026-12-09.
 
 ## Contrato
 
