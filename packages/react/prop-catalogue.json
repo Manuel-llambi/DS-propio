@@ -6,7 +6,7 @@
     "@base-ui/react": "1.9.0",
     "typescript": "5.9.3"
   },
-  "counts": { "modules": 42, "components": 275, "distinctProps": 156, "propRows": 1607 },
+  "counts": { "modules": 43, "components": 276, "distinctProps": 156, "propRows": 1610 },
   "modules": {
     "accordion": {
       "file": "packages/react/src/accordion/Accordion.props.json",
@@ -367,6 +367,10 @@
     "tabs": {
       "file": "packages/react/src/tabs/Tabs.props.json",
       "components": ["Tabs.Indicator", "Tabs.List", "Tabs.Panel", "Tabs.Root", "Tabs.Tab"]
+    },
+    "text-area": {
+      "file": "packages/react/src/text-area/TextArea.props.json",
+      "components": ["TextArea"]
     },
     "toast": {
       "file": "packages/react/src/toast/Toast.props.json",
@@ -772,6 +776,7 @@
       "Tabs.Panel",
       "Tabs.Root",
       "Tabs.Tab",
+      "TextArea",
       "Toast.Action",
       "Toast.Arrow",
       "Toast.Close",
@@ -1365,6 +1370,7 @@
       "Select.Root",
       "Slider.Root",
       "Tabs.Root",
+      "TextArea",
       "ToggleGroup"
     ],
     "onValueCommitted": ["NumberField.Root", "Slider.Root"],
@@ -1989,6 +1995,7 @@
       "Tabs.Panel",
       "Tabs.Root",
       "Tabs.Tab",
+      "TextArea",
       "Toast.Action",
       "Toast.Arrow",
       "Toast.Close",
