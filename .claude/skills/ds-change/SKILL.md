@@ -47,6 +47,17 @@ Load before changing a token in `packages/tokens/tokens/`, a component's style o
 5. After the merge: pull `main`, then sync Figma — variables, master bindings, hand-written labels on documentation pages that state a token value — update `.figma/maps/`, delete the exploration copy.
 6. Run the parity check against `main` (`references/parity-check.md`).
 
+## Screen-Report Items
+
+When the change comes from a 🟠 row of a `ds-screen-report` page, work the rows one at a time. Once the owner approves that row's change (or its closure with no change), update the report page in Figma right away — this is a report page, not a master, so the merge rule does not apply:
+
+1. Row: mark `🟢 Encaja`, rewrite "Qué falta o qué cambiar" as what was resolved plus `Aprobado <YYYY-MM-DD>`, and set Destino to `—`.
+2. Mockup: remove that item's orange border and its note; keep the numbered badge.
+3. Header: recount `N elementos · a 🟢 · b 🟠 · c 🔴`.
+4. Screenshot the report to confirm, then move to the next 🟠 row.
+
+Never flip a row the owner has not approved.
+
 ## Output Contract
 
 - Route and axis classification (case A/B/C).

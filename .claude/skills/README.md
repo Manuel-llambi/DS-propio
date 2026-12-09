@@ -27,6 +27,7 @@ does not have is still a decision first.
 | Skill                                         | What it does                                                                                                              | Writes to                            |
 | --------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- | ------------------------------------ |
 | [`ds-change`](./ds-change/)                   | Runs the change cycle for a token or component: route, implement, PR to `main`, sync Figma after the merge, parity check. | `packages/`, Figma, `.figma/maps/`   |
+| [`ds-screen-report`](./ds-screen-report/)     | Mocks an app screen image with DS component instances in Figma, marks every gap, and routes the gaps to `ds-change`.      | Figma (`Reportes de pantallas`)      |
 | [`ds-decide`](./ds-decide/)                   | Turns a research report's open questions into Architecture Decision Records. Writes records, never code.                  | `docs/ADR/`                          |
 | [`ds-style-to-css`](./ds-style-to-css/)       | Before a style JSON becomes CSS, flags axes that need a prop Base UI does not have, and reports them in Figma in Spanish. | Figma, `packages/react/`             |
 | [`ds-figma-component`](./ds-figma-component/) | Generates a Figma component set from a component contract. **Not adapted yet.**                                           | Figma, `.figma/maps/components.json` |

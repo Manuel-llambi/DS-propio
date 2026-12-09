@@ -119,6 +119,7 @@ Working against an accepted ADR without updating it is a defect, not a shortcut.
 | Explaining any of this to a designer                   | `docs/documentation/` — plain language. Explanation, not spec: where they disagree, the spec wins. |
 | Authoring or changing a component                      | `packages/react/README.md`                                                                         |
 | Working on tokens                                      | `packages/tokens/README.md`                                                                        |
+| Mapping an app screen image to the DS and its gaps     | the `ds-screen-report` skill — mockup with DS instances, gaps marked, writes only the report page  |
 | Changing or creating a token or a component            | the `ds-change` skill — the Figma ⇄ code cycle, Figma synced only after the merge                  |
 | Adding or changing a story, or the preview app         | `apps/storybook/README.md`                                                                         |
 | Translating a style JSON into a component's CSS        | the `ds-style-to-css` skill                                                                        |
