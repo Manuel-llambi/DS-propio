@@ -4,7 +4,7 @@
 - **Fecha:** 2026-11-14
 - **Responsables:** cris
 - **Etiquetas:** componentes
-- **Relacionados:** [ADR 0003 — `@ds/react` depende de `@base-ui/react` y reexporta sin cambios cada punto de entrada de componente](./0003-the-library-re-exports-base-ui-entry-points-unchanged.md)
+- **Relacionados:** [ADR 0003 — `@ds/react` depende de `@base-ui/react` y reexporta sin cambios cada punto de entrada de componente](./0003-the-library-re-exports-base-ui-entry-points-unchanged.md), [ADR 0012 — `TextArea` es un módulo propio sobre un `<textarea>` nativo, no un eje de `Input`](./0012-textarea-is-its-own-module-over-a-native-textarea-not-an-input-axis.md)
 
 ## Contexto
 

@@ -56,6 +56,7 @@ system start at **0007**.
 | [0009](./0009-tokens-build-to-one-stylesheet-of-custom-properties-and-the-theme-is-a-root-attribute.md) | Los tokens se compilan en una sola stylesheet de custom properties, y el tema es un atributo en el elemento raíz          | Accepted |
 | [0010](./0010-icons-come-from-lucide.md)                                                                | Los iconos provienen de Lucide, a través de `lucide-react`                                                                | Draft    |
 | [0011](./0011-button-variant-and-size-are-props-rendered-as-data-attributes.md)                         | `Button` recibe sus primeras props propias, `variant` y `size`, y las expresa como atributos `data-<dataPrefix>-*`        | Draft    |
+| [0012](./0012-textarea-is-its-own-module-over-a-native-textarea-not-an-input-axis.md)                   | `TextArea` es un módulo propio sobre un `<textarea>` nativo, no un eje de `Input`                                         | Draft    |
 
 <!-- adr-index:end -->
 
