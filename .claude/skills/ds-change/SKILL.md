@@ -44,8 +44,9 @@ Load before changing a token in `packages/tokens/tokens/`, a component's style o
 2. If it starts in Figma, read the master and the exploration copy (read-only) and build a token-by-token diff, e.g. `padding spacing/8 → spacing/12`.
 3. Branch from a fresh `main`; edit tokens or the CSS Module. Run `pnpm verify` (and `pnpm prop-catalogue` if props changed).
 4. Report the diff and wait for the owner to ask for commit and PR. PR against `main`; the owner reviews in Storybook and merges.
-5. After the merge: pull `main`, then sync Figma — variables, master bindings, hand-written labels on documentation pages that state a token value — update `.figma/maps/`, delete the exploration copy.
-6. Run the parity check against `main` (`references/parity-check.md`).
+5. Watch the PR: right after opening it, start a background Monitor with an until-loop that polls `gh pr view <number> --json state -q .state` every 60 s and exits on `MERGED` or `CLOSED`. Never merge it yourself; never poll in the foreground. On `CLOSED`, stop and report — no sync. If the session ends before the merge, the owner asks for the sync by hand and the cycle resumes at step 6.
+6. On `MERGED`: check the Figma bridge (`figma_get_status`); if it is down, report and wait for the owner instead of syncing partially. Then pull `main` and sync Figma — variables, master bindings, hand-written labels on documentation pages that state a token value — update `.figma/maps/`, delete the exploration copy.
+7. Run the parity check against `main` (`references/parity-check.md`).
 
 ## Screen-Report Items
 
