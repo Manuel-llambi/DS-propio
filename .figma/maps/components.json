@@ -530,6 +530,22 @@
       "note": "A single component, no variants. Also on the page: Tab, Tabs.",
       "generatedAt": "2026-12-02"
     },
+    "TextArea": {
+      "source": "main",
+      "codePath": "packages/react/src/text-area",
+      "pageId": "64:3121",
+      "componentSetId": "65:3134",
+      "componentId": null,
+      "componentKey": null,
+      "assetType": "component_set",
+      "variantCount": 6,
+      "axes": {
+        "State": ["Default", "Hover", "Focus", "Filled", "Invalid", "Disabled"]
+      },
+      "dependsOn": [],
+      "note": "Not a Base UI re-export (ADR 0012). State is :hover, :focus-visible, data-invalid and data-disabled, not a prop, and Filled is ::placeholder. The master is 240 wide; in code the box fills its container (ADR 0012, rule 9) and 80 is a minimum height.",
+      "generatedAt": "2026-12-09"
+    },
     "Toast": {
       "source": "main",
       "codePath": "packages/react/src/toast",
