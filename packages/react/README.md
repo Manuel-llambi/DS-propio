@@ -2,23 +2,27 @@
 
 The React component library. Every Base UI component is re-exported here **with no API of our own**,
 except two styled modules, each with props of our own: `Button` (`variant` and `size`) and `Input`
-(`leadingIcon`). Every other module under `src/` is still a pass-through with no styles.
+(`leadingIcon`). Every other module under `src/` is still a pass-through with no styles. One module,
+`TextArea`, is not a Base UI re-export at all: Base UI has no multi-line component, so it is a native
+`<textarea>` wired to `Field`
+([ADR 0012](../../docs/ADR/0012-textarea-is-its-own-module-over-a-native-textarea-not-an-input-axis.md)).
 
 ## What is decided
 
-| Fact                                                                | Where it is recorded                                                                                                     |
-| ------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
-| Behaviour comes from `@base-ui/react`, re-exported unchanged        | [ADR 0003](../../docs/ADR/0003-the-library-re-exports-base-ui-entry-points-unchanged.md)                                 |
-| Styles are CSS Modules beside the component                         | [ADR 0004](../../docs/ADR/0004-component-styles-are-written-as-css-modules.md)                                           |
-| A stylesheet reads tokens as `var(--ds-…)` and holds no other value | [ADR 0009](../../docs/ADR/0009-tokens-build-to-one-stylesheet-of-custom-properties-and-the-theme-is-a-root-attribute.md) |
-| `Button`'s `variant` and `size`, rendered as `data-ds-*` attributes | [ADR 0011](../../docs/ADR/0011-button-variant-and-size-are-props-rendered-as-data-attributes.md)                         |
-| `Input`'s `leadingIcon`, rendered as `data-ds-icon`                 | [Props of our own](#props-of-our-own), under ADR 0003 rule 5                                                             |
-| Icons are Lucide, imported from `lucide-react`                      | [ADR 0010](../../docs/ADR/0010-icons-come-from-lucide.md)                                                                |
-| One folder per component, named after its Base UI entry point       | [ADR 0005](../../docs/ADR/0005-one-folder-per-component-named-after-its-base-ui-entry-point.md)                          |
-| React 18 and 19 are supported as peers                              | `package.json` → `peerDependencies`                                                                                      |
-| The package scope and the CSS / data-attribute prefixes             | `/ds.config.json` — never hard-code                                                                                      |
-| Stories sit beside their component                                  | `apps/storybook/README.md`                                                                                               |
-| The prop surface is a generated catalogue, checked in CI            | [ADR 0006](../../docs/ADR/0006-the-prop-surface-is-a-generated-catalogue-checked-in-ci.md)                               |
+| Fact                                                                 | Where it is recorded                                                                                                     |
+| -------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| Behaviour comes from `@base-ui/react`, re-exported unchanged         | [ADR 0003](../../docs/ADR/0003-the-library-re-exports-base-ui-entry-points-unchanged.md)                                 |
+| Styles are CSS Modules beside the component                          | [ADR 0004](../../docs/ADR/0004-component-styles-are-written-as-css-modules.md)                                           |
+| A stylesheet reads tokens as `var(--ds-…)` and holds no other value  | [ADR 0009](../../docs/ADR/0009-tokens-build-to-one-stylesheet-of-custom-properties-and-the-theme-is-a-root-attribute.md) |
+| `Button`'s `variant` and `size`, rendered as `data-ds-*` attributes  | [ADR 0011](../../docs/ADR/0011-button-variant-and-size-are-props-rendered-as-data-attributes.md)                         |
+| `Input`'s `leadingIcon`, rendered as `data-ds-icon`                  | [Props of our own](#props-of-our-own), under ADR 0003 rule 5                                                             |
+| Icons are Lucide, imported from `lucide-react`                       | [ADR 0010](../../docs/ADR/0010-icons-come-from-lucide.md)                                                                |
+| One folder per component, named after its Base UI entry point        | [ADR 0005](../../docs/ADR/0005-one-folder-per-component-named-after-its-base-ui-entry-point.md)                          |
+| `TextArea`: a native `<textarea>` over `Field.Control`, no own props | [ADR 0012](../../docs/ADR/0012-textarea-is-its-own-module-over-a-native-textarea-not-an-input-axis.md)                   |
+| React 18 and 19 are supported as peers                               | `package.json` → `peerDependencies`                                                                                      |
+| The package scope and the CSS / data-attribute prefixes              | `/ds.config.json` — never hard-code                                                                                      |
+| Stories sit beside their component                                   | `apps/storybook/README.md`                                                                                               |
+| The prop surface is a generated catalogue, checked in CI             | [ADR 0006](../../docs/ADR/0006-the-prop-surface-is-a-generated-catalogue-checked-in-ci.md)                               |
 
 ## What is here
 
@@ -27,7 +31,7 @@ src/<entry>/<Name>.ts            re-exports @base-ui/react/<entry>
 src/<entry>/<Name>.parts.ts      STYLED MODULES ONLY, when the export is a namespace of parts
 src/<entry>/<Name>.module.css    STYLED MODULES ONLY: the stylesheet
 src/<entry>/<Name>.stories.tsx   the component assembled with placeholder content
-src/<entry>/<Name>.test.tsx      ONLY Button and Input so far: what the component writes onto the element
+src/<entry>/<Name>.test.tsx      ONLY Button, Input and TextArea so far: what the component writes onto the element
 src/internal/withClassName.tsx   gives a Base UI part a class and changes nothing else about it
 src/css-modules.d.ts             the type of a `*.module.css` import
 src/<entry>/<Name>.props.json    GENERATED: every component and part of the module, with its props
@@ -35,7 +39,7 @@ prop-catalogue.json              GENERATED: the index — which components take 
 src/index.ts                     the barrel: one line per module
 ```
 
-38 components and 4 utilities (`CSPProvider`, `DirectionProvider`, `mergeProps`, `useRender`). The
+39 components and 4 utilities (`CSPProvider`, `DirectionProvider`, `mergeProps`, `useRender`). The
 utilities have no story.
 
 ### Modules
@@ -78,6 +82,7 @@ utilities have no story.
 | `slider/`             | `Slider`            | yes   | yes    |
 | `switch/`             | `Switch`            | yes   | yes    |
 | `tabs/`               | `Tabs`              | yes   | yes    |
+| `text-area/`          | `TextArea`          | yes   | yes    |
 | `toast/`              | `Toast`             | yes   | yes    |
 | `toggle/`             | `Toggle`            | yes   | yes    |
 | `toggle-group/`       | `ToggleGroup`       | yes   | yes    |
@@ -85,7 +90,8 @@ utilities have no story.
 | `tooltip/`            | `Tooltip`           | yes   | yes    |
 | `use-render/`         | `useRender`         | no    | no     |
 
-Usage, parts and props are Base UI's. The reference for a module is the page of the same name in
+Usage, parts and props are Base UI's, except `text-area/`, which has no Base UI entry point: its
+folder is its main export in kebab-case (ADR 0012, rule 2). The reference for a module is the page of the same name in
 the documentation bundled with the dependency, under `docs/react/components/` in the installed
 `@base-ui/react` package.
 
@@ -228,6 +234,27 @@ token; the gaps are values Figma does not bind and states it does not draw.
 - **No transition**, **the typeface is not loaded**, and **`size.36` is below the 44-point touch
   target**: the same gaps as `Button`.
 
+### The TextArea
+
+`TextArea` renders Base UI's `Field.Control` with `render` set to a `<textarea>`, so Field labels
+it, names it, validates it and sets `data-invalid`, `data-disabled`, `data-focused` and `data-filled`
+on it, as it does for `Input`
+([ADR 0012](../../docs/ADR/0012-textarea-is-its-own-module-over-a-native-textarea-not-an-input-axis.md)).
+It has no props of our own: it takes the native `<textarea>` attributes (`rows` included), plus
+`className` and `style` as a string or a function of the state, and `onValueChange`. `render` is not
+accepted; the element is always a `<textarea>`.
+
+- **The types are adapted by hand.** `Field.Control` is typed over `<input>`; the module casts the
+  props and the ref. A Base UI release that makes `Field.Control` depend on `<input>` would not be a
+  type error: `TextArea.test.tsx` is the check.
+- **The stylesheet is a copy.** `TextArea.module.css` uses `Input.module.css`'s token for every state;
+  only the vertical padding (`spacing.8`) and the minimum height (`size.80`) differ. Nothing keeps the
+  two in step.
+- **It fills its container, does not resize and does not grow.** `width: 100%`, `resize: none`, and
+  text taller than the box scrolls inside it (ADR 0012, rules 7 to 9).
+- **The Input's other gaps apply.** Focus is `:focus-visible`, Invalid works only inside a Field,
+  combined states are not drawn, and there is no transition.
+
 ## What is not decided
 
 Each of these is open. Decide it when a component forces the question, and write the decision down.
@@ -236,7 +263,7 @@ Each of these is open. Decide it when a component forces the question, and write
 - How a consumer restyles a part
 - Build tooling and the published entry points — `package.json` → `exports` points at source for
   now, which is enough for the workspace and Storybook but not for publishing
-- Component testing beyond static markup. `Button.test.tsx` and `Input.test.tsx` render with
+- Component testing beyond static markup. `Button.test.tsx`, `Input.test.tsx` and `TextArea.test.tsx` render with
   `react-dom/server`, so they check attributes and classes but not events or computed styles; there
   is no DOM environment in the test setup. `Input.test.tsx` checks its ref on the element tree the
   component returns, not on a mounted element

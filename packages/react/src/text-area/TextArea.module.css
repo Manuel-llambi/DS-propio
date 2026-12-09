@@ -1,0 +1,65 @@
+/*
+ * TextArea — the Figma component set `Text Area` (65:3134): six states, the same as `Input` (6:4494).
+ * Every value is the token `Input.module.css` uses for the same property (ADR 0012, rule 5), except
+ * the two Figma binds differently: vertical padding `spacing.8` and a minimum height `size.80`.
+ * Token references and structure only (ADR 0009, rule 7).
+ *
+ * A <textarea> holds its own content, so there is no wrapper: the element draws the box and carries
+ * the state — `:focus-visible`, and Base UI's `data-invalid` and `data-disabled`. It fills its
+ * container (rule 9), is not resizable by the user (rule 7), and scrolls once the text is taller
+ * than the box (rule 8).
+ *
+ * Nothing keeps this file in step with `Input.module.css`: a token changed there must be changed
+ * here by hand.
+ */
+
+.textarea {
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  min-height: var(--ds-size-80);
+  margin: 0;
+  padding: var(--ds-spacing-8) var(--ds-spacing-12);
+  border: var(--ds-border-width-1) solid var(--ds-color-border-default);
+  border-radius: var(--ds-radius-12);
+  outline: none;
+  background-color: var(--ds-color-bg-default);
+  color: var(--ds-color-text-default);
+  font-family: var(--ds-font-family-sans);
+  font-size: var(--ds-font-size-14);
+  font-weight: var(--ds-font-weight-400);
+  line-height: var(--ds-line-height-20);
+  resize: none;
+  overflow-y: auto;
+}
+
+/* Figma's Filled state is the value drawn in `text.default`; the placeholder is `text.subtle`. */
+.textarea::placeholder {
+  color: var(--ds-color-text-subtle);
+}
+
+/* ── States ────────────────────────────────────────────────────────────────── */
+
+@media (hover: hover) {
+  .textarea:hover:not([data-disabled]) {
+    border-color: var(--ds-color-border-strong);
+  }
+}
+
+.textarea[data-invalid] {
+  border-color: var(--ds-color-danger-default);
+}
+
+/*
+ * Figma draws focus as a `border.focus` stroke of `border-width.2` inside the edge. A 2px border
+ * would move the content by 1px, so the second pixel is an inset shadow of `border-width.1`.
+ */
+.textarea:focus-visible {
+  border-color: var(--ds-color-border-focus);
+  box-shadow: inset 0 0 0 var(--ds-border-width-1) var(--ds-color-border-focus);
+}
+
+.textarea[data-disabled] {
+  background-color: var(--ds-color-bg-muted);
+  opacity: var(--ds-opacity-40);
+}

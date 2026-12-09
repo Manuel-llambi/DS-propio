@@ -60,17 +60,15 @@ El 2026-12-09 el responsable consideró dos opciones: un módulo `TextArea` inde
 
 ## Contrato
 
-Nada de esto existe todavía; las rutas son las previstas.
-
-| Aspecto                                  | Dónde                                                                                      |
-| ---------------------------------------- | ------------------------------------------------------------------------------------------ |
-| El módulo y su cableado a `Field`        | `TextArea.ts` en `packages/react/src/text-area/` (pendiente)                               |
-| Los tokens por estado (regla 5)          | `TextArea.module.css` en la misma carpeta (pendiente)                                      |
-| Que el cableado de `Field` funcione      | `TextArea.test.tsx` en la misma carpeta, `pnpm test` (pendiente)                           |
-| La superficie de props (regla 6)         | `TextArea.props.json`, `pnpm prop-catalogue:check` (pendiente)                             |
-| La entrada en la documentación de la lib | [`packages/react/README.md`](../../packages/react/README.md) (sin entrada todavía)         |
-| El diseño de origen                      | Figma, component set `Text Area` (`65:3134`); sin entrada en `.figma/maps/components.json` |
-| Aplicación de las reglas 4 y 5           | Ninguna. Nada compara los tokens de `TextArea` con los de `Input` ni con Figma.            |
+| Aspecto                                  | Dónde                                                                                                        |
+| ---------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| El módulo y su cableado a `Field`        | [`TextArea.ts`](../../packages/react/src/text-area/TextArea.ts)                                              |
+| Los tokens por estado (regla 5)          | [`TextArea.module.css`](../../packages/react/src/text-area/TextArea.module.css)                              |
+| Que el cableado de `Field` funcione      | [`TextArea.test.tsx`](../../packages/react/src/text-area/TextArea.test.tsx), `pnpm test`                     |
+| La superficie de props (regla 6)         | [`TextArea.props.json`](../../packages/react/src/text-area/TextArea.props.json), `pnpm prop-catalogue:check` |
+| La entrada en la documentación de la lib | [`packages/react/README.md`](../../packages/react/README.md) → «The TextArea»                                |
+| El diseño de origen                      | Figma, component set `Text Area` (`65:3134`); sin entrada en `.figma/maps/components.json`                   |
+| Aplicación de las reglas 4 y 5           | Ninguna. Nada compara los tokens de `TextArea` con los de `Input` ni con Figma.                              |
 
 ## Consecuencias
 

@@ -32,6 +32,7 @@ export * from './separator/Separator';
 export * from './slider/Slider';
 export * from './switch/Switch';
 export * from './tabs/Tabs';
+export * from './text-area/TextArea';
 export * from './toast/Toast';
 export * from './toggle/Toggle';
 export * from './toggle-group/ToggleGroup';
