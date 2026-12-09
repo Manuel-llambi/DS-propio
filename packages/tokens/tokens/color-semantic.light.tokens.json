@@ -32,7 +32,7 @@
         "$value": "{color.white}"
       },
       "overlay": {
-        "$value": "{color.white}"
+        "$value": "{color.neutral.50}"
       }
     },
     "text": {
