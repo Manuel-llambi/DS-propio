@@ -3,7 +3,7 @@
     "$type": "fontFamily",
     "$description": "Typefaces.",
     "sans": {
-      "$value": ["Inter", "sans-serif"]
+      "$value": ["Nunito", "sans-serif"]
     },
     "mono": {
       "$value": ["Roboto Mono", "monospace"]

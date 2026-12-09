@@ -30,7 +30,7 @@ The sources are in `tokens/`; the build script is in `scripts/`; the generated s
 | `border-width.tokens.json`         | 4      | `dimension`  |                                                                              |
 | `radius.tokens.json`               | 9      | `dimension`  | `full` is 9999px                                                             |
 | `opacity.tokens.json`              | 8      | `number`     | 0–1. The Figma variable holds the same value as 0–100                        |
-| `font-family.tokens.json`          | 2      | `fontFamily` | Inter and Roboto Mono, each with a generic fallback                          |
+| `font-family.tokens.json`          | 2      | `fontFamily` | Nunito and Roboto Mono, each with a generic fallback                         |
 | `font-size.tokens.json`            | 10     | `dimension`  |                                                                              |
 | `line-height.tokens.json`          | 9      | `dimension`  | Absolute, in px                                                              |
 | `font-weight.tokens.json`          | 4      | `fontWeight` |                                                                              |

@@ -9,7 +9,7 @@
  * Base UI's `data-disabled`. No prop of our own.
  *
  * Gaps: the slider's width (240) is unbound, so no width is set. Figma binds no font weight on the
- * label (drawn Inter Medium). The thumb is bound to the primitive `color.white`, so it stays white
+ * label (drawn Nunito Medium). The thumb is bound to the primitive `color.white`, so it stays white
  * in every theme (ADR 0008, rule 5). Figma draws no Hover and no vertical slider.
  */
 
