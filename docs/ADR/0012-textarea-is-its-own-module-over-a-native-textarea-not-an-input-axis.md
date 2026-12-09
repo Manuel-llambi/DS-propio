@@ -52,9 +52,10 @@ El 2026-12-09 el responsable consideró dos opciones: un módulo `TextArea` inde
    en `packages/react/README.md`.
 7. El control nativo de redimensionado no se muestra: el usuario no puede cambiar el tamaño de la
    caja arrastrando (`resize: none`). Decidido por el owner el 2026-12-09.
-8. Quedan **sin decidir**, y este registro no los fija: el ancho (Figma usa 240, como `Input`) y qué
-   pasa cuando el texto supera la altura mínima, si la caja crece con el contenido o muestra scroll.
-   Sin el control de redimensionado, un `<textarea>` nativo no crece solo.
+8. La caja no crece con el contenido. Cuando el texto supera su altura, la caja muestra scroll
+   vertical (`overflow-y: auto`). Sin JavaScript de auto-crecimiento ni `field-sizing`. Decidido por
+   el owner el 2026-12-09.
+9. Queda **sin decidir**, y este registro no lo fija: el ancho (Figma usa 240, como `Input`).
 
 ## Contrato
 
