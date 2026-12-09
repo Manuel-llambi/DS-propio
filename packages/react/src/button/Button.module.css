@@ -14,7 +14,7 @@
   justify-content: center;
   margin: 0;
   border: 0;
-  border-radius: var(--ds-radius-6);
+  border-radius: var(--ds-radius-12);
   font-family: var(--ds-font-family-sans);
   font-weight: var(--ds-font-weight-700);
   white-space: nowrap;

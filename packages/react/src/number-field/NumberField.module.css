@@ -39,7 +39,7 @@
   height: var(--ds-size-36);
   overflow: hidden;
   border: var(--ds-border-width-1) solid var(--ds-color-border-default);
-  border-radius: var(--ds-radius-6);
+  border-radius: var(--ds-radius-12);
   background-color: var(--ds-color-bg-default);
 }
 
