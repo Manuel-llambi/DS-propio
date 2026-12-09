@@ -24,7 +24,7 @@
   gap: var(--ds-spacing-12);
   padding: var(--ds-spacing-16);
   border: var(--ds-border-width-1) solid var(--ds-color-border-default);
-  border-radius: var(--ds-radius-12);
+  border-radius: var(--ds-radius-24);
   outline: none;
   background-color: var(--ds-color-surface-overlay);
   box-shadow: var(--ds-shadow-lg);

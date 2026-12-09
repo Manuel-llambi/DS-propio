@@ -27,7 +27,7 @@
   max-width: 100vw;
   padding: var(--ds-spacing-24);
   border: var(--ds-border-width-1) solid var(--ds-color-border-subtle);
-  border-radius: var(--ds-radius-12);
+  border-radius: var(--ds-radius-24);
   background-color: var(--ds-color-surface-overlay);
   box-shadow: var(--ds-shadow-xl);
   font-family: var(--ds-font-family-sans);

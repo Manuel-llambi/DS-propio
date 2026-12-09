@@ -161,8 +161,8 @@ every state) through the figma-console bridge; each value in the stylesheet is t
 Figma, mapped through [`.figma/maps/tokens.json`](../../.figma/maps/tokens.json). Each gap below is
 a decision that was not made, recorded so it is not mistaken for one.
 
-- **The typeface is not loaded.** `font-family.sans` names Inter, and nothing ships or loads the
-  font file; where Inter is not installed the button renders in the generic `sans-serif`.
+- **The typeface is not loaded.** `font-family.sans` names Nunito, and nothing ships or loads the
+  font file; where Nunito is not installed the button renders in the generic `sans-serif`.
 - **Disabled is opacity alone.** Figma dims the whole button with `opacity.40` and keeps the label
   on the variant's text colour; `text.disabled` is not used.
 - **The focus ring.** Figma draws it as a `border.focus` stroke of `border-width.2` outside the edge,

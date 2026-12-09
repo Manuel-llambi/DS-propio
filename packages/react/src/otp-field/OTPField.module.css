@@ -8,7 +8,7 @@
  * focus. Focus is `:focus-visible`; Invalid is Base UI's `data-invalid`, which it sets only inside
  * `Field.Root` (as on Input). No prop of our own.
  *
- * Gaps: Figma binds no font weight on the digit (drawn Inter Medium), and the separator's 8 × 2 line
+ * Gaps: Figma binds no font weight on the digit (drawn Nunito Medium), and the separator's 8 × 2 line
  * and its radius are unbound; Figma draws no Hover and no Disabled.
  */
 
@@ -26,7 +26,7 @@
   margin: 0;
   padding: 0;
   border: var(--ds-border-width-1) solid var(--ds-color-border-default);
-  border-radius: var(--ds-radius-6);
+  border-radius: var(--ds-radius-12);
   outline: none;
   background-color: var(--ds-color-bg-default);
   color: var(--ds-color-text-default);
