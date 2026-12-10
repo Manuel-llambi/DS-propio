@@ -58,6 +58,11 @@ jobs:
       # "In this system" section still renders, but can no longer be reviewed against or traced.
       - run: pnpm design-index:check
 
+      # The Dart token package is generated and committed, because pub installs a git dependency
+      # without running Node (ADR 0013, rule 2). A token change that is built for CSS but not
+      # regenerated for Dart leaves the app on old values, and every other step stays green.
+      - run: pnpm tokens-dart:check
+
       # This repo points instead of restating, so its characteristic defect is a pointer that
       # resolves to nothing: a moved file, a deleted skill, a `pnpm` script that was never
       # added. Docs still render, the build still passes, the reader lands on nothing.
@@ -74,6 +79,28 @@ jobs:
 
       # The preview app has to keep building as components and stories land.
       - run: pnpm build:storybook
+
+  # ---------------------------------------------------------------------------------------
+  # The generated Dart package has to compile (ADR 0013, rule 8). Node cannot tell: a value printed
+  # as an expression Dart rejects, or a ThemeExtension that no longer matches its base class, passes
+  # every Node gate. Separate from `verify` because it needs the Flutter SDK, not Node.
+  dart:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: packages/tokens_dart
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - run: flutter pub get
+
+      # Fails on any issue, infos included.
+      - run: flutter analyze --fatal-infos --fatal-warnings
 
   # ---------------------------------------------------------------------------------------
   # `pnpm init-ds <name>` runs once per project, which means in normal use it is never exercised

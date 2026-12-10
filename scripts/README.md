@@ -18,7 +18,9 @@ earns a place in `pnpm verify`.
 | [`verify-figma.mjs`](./verify-figma.mjs)     | `pnpm verify:figma`                                 | **gate**  | `.figma/maps/*.json` validate against their schemas, and claim no code path they lack                       |
 
 A script that belongs to one package lives in that package. The token build, for one, is
-[`packages/tokens/scripts/build.mjs`](../packages/tokens/scripts/build.mjs), run by `pnpm build`.
+[`packages/tokens/scripts/build.mjs`](../packages/tokens/scripts/build.mjs), run by `pnpm build`;
+with `--check` it is also the **gate** `pnpm tokens-dart:check`, which fails when the committed Dart
+package differs from what the build would generate.
 
 ## The rule these follow
 
@@ -35,7 +37,8 @@ The corollary: **a gate must run in CI, not only in `pnpm verify`.** A rule enfo
 
 It is a codemod, not a check. It rewrites the package scope (`@ds/*`), the CSS custom-property
 prefix (`--ds-*`) and the data-attribute prefix (`data-ds-*`) **together**, because they are one
-decision in three syntaxes. Renaming one by hand leaves a repo that builds green and is wrong.
+decision in three syntaxes. It also renames the Dart token package (`ds_tokens`, and the entry file
+named after it) and the Dart class prefix (`DsColors`, in `.dart` and `.md` files only). Renaming one by hand leaves a repo that builds green and is wrong.
 
 `/ds.config.json` is the source of truth for that identity; `init-ds` rewrites it and every
 reference to it. Run `--dry` first. CI runs the whole codemod on a matrix of names and asserts the

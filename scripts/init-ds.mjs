@@ -6,6 +6,8 @@
  *   @ds/…          -> @<name>/…        package scope
  *   --ds-…         -> --<name>-…       CSS custom properties
  *   data-ds-…      -> data-<name>-…    component anatomy attributes
+ *   ds_tokens      -> <name>_tokens    the Dart token package, and any file named after it
+ *   DsColors, …    -> <Name>Colors, …  the Dart class prefix, in .dart and .md files only
  *   ds.config.json                     the identity itself
  *
  * WHY A CODEMOD RATHER THAN FIND-AND-REPLACE
@@ -18,10 +20,10 @@
  * Run it ONCE, before writing any components. It is not a migration tool.
  */
 
-import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, readdirSync, renameSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { dirname, resolve, join, relative } from 'node:path';
+import { dirname, resolve, join, relative, basename } from 'node:path';
 
 const REPO_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -34,6 +36,7 @@ const SKIP_DIRS = new Set([
   '.turbo',
   'storybook-static',
   'coverage',
+  '.dart_tool',
 ]);
 
 /**
@@ -60,6 +63,7 @@ const EXTENSIONS = new Set([
   '.html',
   '.yaml',
   '.yml',
+  '.dart',
 ]);
 
 const args = process.argv.slice(2);
@@ -81,7 +85,8 @@ if (!name) {
 if (!/^[a-z][a-z0-9]*$/.test(name)) {
   fatal(
     `"${name}" is not usable as a prefix.\n\n` +
-      'It becomes an npm scope, a CSS custom-property namespace and a data-attribute prefix, so it\n' +
+      'It becomes an npm scope, a CSS custom-property namespace, a data-attribute prefix and a Dart\n' +
+      'package name (<name>_tokens) and class prefix, so it\n' +
       'must be lowercase letters and digits, starting with a letter. No dashes: a dash would make\n' +
       '--<name>-color-fill- ambiguous about where the prefix ends.',
   );
@@ -105,11 +110,21 @@ if (!check && from !== 'ds') {
 //
 // There is deliberately NO blanket `ds-` rule: `.claude/skills/` holds `ds-decide`, which is agent
 // tooling rather than the brand, and renaming it would break the name it is invoked by.
+//
+// The Dart package (ADR 0013, rule 9) carries the brand twice: its package name, `<name>_tokens`,
+// which is also the name of its entry file, and the class prefix, `<Name>Colors`, `_<Name>Primitives`.
+// The class-prefix rule is limited to .dart and .md, because a capitalised two-letter prefix also
+// occurs by chance inside hashes and words in other files.
+const pascal = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+const DART_PACKAGE = new RegExp(`(?<![A-Za-z0-9_])${from}_tokens(?![A-Za-z0-9_])`, 'g');
 const RULES = [
   [new RegExp(`data-${from}-`, 'g'), `data-${name}-`],
   [new RegExp(`@${from}/`, 'g'), `@${name}/`],
   [new RegExp(`--${from}-`, 'g'), `--${name}-`],
+  [DART_PACKAGE, `${name}_tokens`],
+  [new RegExp(`(?<![A-Za-z0-9])${pascal(from)}(?=[A-Z])`, 'g'), pascal(name), ['.dart', '.md']],
 ];
+const appliesTo = (file, only) => !only || only.includes(file.slice(file.lastIndexOf('.')));
 
 function* walk(dir) {
   for (const entry of readdirSync(dir, { withFileTypes: true }).sort((a, b) =>
@@ -136,13 +151,21 @@ for (const file of walk(REPO_ROOT)) {
   const rel = relative(REPO_ROOT, file).split('\\').join('/');
   if (SKIP_FILES.has(rel)) continue;
 
+  const rules = RULES.filter(([, , only]) => appliesTo(rel, only));
   const before = readFileSync(file, 'utf8');
   let after = before;
-  for (const [re, to] of RULES) after = after.replace(re, to);
-  if (after !== before) {
-    const hits = RULES.reduce((n, [re]) => n + (before.match(re)?.length ?? 0), 0);
-    changed.push({ file: rel, hits });
-    if (!dry) writeFileSync(file, after);
+  for (const [re, to] of rules) after = after.replace(re, to);
+  // A file named after the Dart package (its entry file) moves with it.
+  const renamedTo = basename(rel).replace(DART_PACKAGE, `${name}_tokens`);
+  const target = renamedTo === basename(rel) ? rel : `${dirname(rel)}/${renamedTo}`;
+  if (after !== before || target !== rel) {
+    const hits =
+      rules.reduce((n, [re]) => n + (before.match(re)?.length ?? 0), 0) + (target !== rel ? 1 : 0);
+    changed.push({ file: target === rel ? rel : `${rel} -> ${target}`, path: target, hits });
+    if (!dry) {
+      writeFileSync(file, after);
+      if (target !== rel) renameSync(file, join(REPO_ROOT, target));
+    }
   }
 }
 
@@ -176,7 +199,15 @@ if (!dry && changed.length) {
   try {
     execFileSync(
       'npx',
-      ['prettier', '--write', '--log-level', 'warn', ...changed.map((c) => c.file)],
+      // --ignore-unknown: .dart files are renamed too, and Prettier has no parser for them.
+      [
+        'prettier',
+        '--write',
+        '--ignore-unknown',
+        '--log-level',
+        'warn',
+        ...changed.map((c) => c.path),
+      ],
       {
         cwd: REPO_ROOT,
         stdio: 'pipe',

@@ -23,11 +23,12 @@ and tooling are in place. The component library **re-exports every Base UI compo
 (ADR 0012); only `Button`, `Input` and `TextArea` are styled so far, and only `Button` and `Input`
 have props of our own (`Button`'s `variant` and `size`, ADR 0011; `Input`'s `leadingIcon`, recorded
 in `packages/react/README.md`). The tokens are **DTCG source files built to one stylesheet of CSS custom
-properties**.
+properties**, and to a committed Dart package for Flutter UI components (ADR 0013).
 
 ```
 packages/react/    @ds/react  — React component library. Base UI re-exported, one folder each; Button styled
 packages/tokens/   @ds/tokens — design tokens as DTCG JSON, one file per collection, built to tokens.css
+packages/tokens_dart/ ds_tokens — the same tokens as a Flutter package; lib/ is generated and committed
 apps/storybook/    storybook-web — preview app, globs the stories beside each component in packages/react
 docs/research/     pre-decision: what is measurably true
 docs/ADR/          post-decision: what we decided and why
@@ -38,8 +39,8 @@ docs/documentation/ plain-language explanations for designers
 scripts/           repo-wide gates, generators and the branding codemod
 ```
 
-Most of `@ds/react` has no styles **on purpose**, and `@ds/tokens` builds one stylesheet and nothing
-more **on purpose**; their READMEs list what is undecided: [`packages/react/README.md`](./packages/react/README.md) and
+Most of `@ds/react` has no styles **on purpose**, and `@ds/tokens` builds one stylesheet and one Dart
+package and nothing more **on purpose**; their READMEs list what is undecided: [`packages/react/README.md`](./packages/react/README.md) and
 [`packages/tokens/README.md`](./packages/tokens/README.md). Two constraints bind work there:
 
 - **Base UI is the behaviour layer for `@ds/react`, and each component is a pass-through until it is
@@ -87,18 +88,19 @@ anywhere else.
 
 ```bash
 pnpm dev:storybook       # Storybook; STORYBOOK_PORT overrides the default 6006
-pnpm build               # runs `build` in every package that defines one (none yet)
+pnpm build               # runs `build` in every package that defines one: tokens.css and the Dart package
 pnpm verify              # the full local gate — run this before pushing
 
 pnpm adr-index           # regenerate the ADR index from the records — never edit it by hand
 pnpm design-index        # regenerate the design-record index — never edit it by hand
 pnpm prop-catalogue      # regenerate the prop catalogue from the library's types — never edit it by hand
+pnpm tokens-dart:check   # the committed Dart token package matches what `pnpm build` would generate
 pnpm verify:docs         # every link, path and command in the docs resolves
 pnpm verify:figma        # .figma/maps validate against their schemas
 ```
 
 `pnpm verify` chains: `format:check → lint → typecheck → prop-catalogue:check → adr-index:check → design-index:check →
-verify:docs → verify:figma → build → test`.
+tokens-dart:check → verify:docs → verify:figma → build → test`.
 
 ## Governance lives in the ADRs — consult the one your task touches
 
