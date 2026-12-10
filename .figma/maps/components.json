@@ -802,6 +802,17 @@
       "note": "lucide-react EllipsisIcon (ADR 0010).",
       "generatedAt": "2026-12-02"
     },
+    "exclamation-mark": {
+      "source": "main",
+      "codePath": null,
+      "pageId": "6:3346",
+      "componentSetId": null,
+      "componentId": "76:2413",
+      "componentKey": null,
+      "assetType": "component",
+      "note": "lucide-react ExclamationMarkIcon (ADR 0010).",
+      "generatedAt": "2026-12-10"
+    },
     "eye": {
       "source": "main",
       "codePath": null,
