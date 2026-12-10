@@ -54,7 +54,9 @@ A reference is written `{color.primary.700}`. The correspondence to Figma variab
 
 ## What is not decided
 
-- **Outputs beyond the stylesheet** — typed constants, other platforms
+- **Outputs beyond the stylesheet** — a Dart package for UI components is decided in
+  [ADR 0013](../../docs/ADR/0013-tokens-also-build-to-a-dart-package-for-ui-components.md) (Draft, not
+  built yet); its versioning is not decided. Other typed constants and platforms are not decided
 - **Validation against the DTCG schema** — the build fails on a broken reference, a reference cycle,
   mode files that declare different paths, a token with no type and a value shape it cannot print,
   but nothing checks the files against the DTCG JSON schema itself
