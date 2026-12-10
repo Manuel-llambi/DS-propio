@@ -2,7 +2,8 @@
 // and restates the type namespace Base UI merges onto it; a part with no styles is passed through.
 // Close is unstyled on purpose: Figma draws it as an `Icon button`, which a consumer renders through
 // its `render` prop with `Button`. Positioner and Arrow (anchored toasts) are not drawn in Figma.
-// See ../../README.md → "How a module is styled".
+// Root also takes `appearance`, a prop of our own. See ../../README.md → "How a module is styled".
+import { createElement, forwardRef } from 'react';
 import { Toast as Base } from '@base-ui/react/toast';
 import { withClassName } from '../internal/withClassName';
 import styles from './Toast.module.css';
@@ -21,11 +22,35 @@ export namespace Viewport {
   export type Props = Base.Viewport.Props;
 }
 
-export const Root = withClassName(Base.Root, styles.root);
+const StyledRoot = withClassName(Base.Root, styles.root);
+
+export interface RootProps extends Base.Root.Props {
+  /**
+   * The look of the toast. The values are the Figma `Appearance` axis, lower-cased: `'card'` is the
+   * larger bottom card, with a circled icon, a larger title and an optional row of buttons below.
+   * @default 'default'
+   */
+  appearance?: 'default' | 'card' | undefined;
+}
+
+// Root takes one prop of our own, `appearance`, rendered as `data-ds-appearance` (the ADR 0011
+// pattern).
+export const Root = forwardRef<HTMLDivElement, Omit<RootProps, 'ref'>>(function ToastRoot(
+  { appearance = 'default', ...rest },
+  ref,
+) {
+  // Always set, the default included, so the stylesheet never has to guess which value is implied.
+  // Placed after `rest`, so the attribute always agrees with the prop.
+  const attributes = { 'data-ds-appearance': appearance };
+  return createElement(StyledRoot, { ...rest, ref, ...attributes });
+});
+
+Root.displayName = 'ToastRoot';
+
 export namespace Root {
   export type ToastObject<Data extends object = any> = Base.Root.ToastObject<Data>;
   export type State = Base.Root.State;
-  export type Props = Base.Root.Props;
+  export type Props = RootProps;
 }
 
 export const Content = withClassName(Base.Content, styles.content);

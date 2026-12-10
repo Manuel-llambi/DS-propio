@@ -1,6 +1,13 @@
 import type { CSSProperties } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { CircleCheckIcon, CircleXIcon, InfoIcon, TriangleAlertIcon, XIcon } from 'lucide-react';
+import {
+  CircleCheckIcon,
+  CircleXIcon,
+  InfoIcon,
+  MapPinIcon,
+  TriangleAlertIcon,
+  XIcon,
+} from 'lucide-react';
 import { Button } from '../button/Button';
 import { Toast } from './Toast';
 
@@ -83,6 +90,65 @@ export const Types: StoryObj = {
       <Toast.Portal>
         <Toast.Viewport>
           <ToastList />
+        </Toast.Viewport>
+      </Toast.Portal>
+    </Toast.Provider>
+  ),
+};
+
+// The persistent bottom card (Figma exploration, `Type=Neutral, Appearance=Card`). `timeout: 0` is
+// Base UI's per-toast option: the toast stays until it is dismissed (or swiped away).
+const cards = [
+  { label: 'Card', title: 'Choose a plot to build your habit', timeout: 0 },
+  {
+    label: 'Card with buttons',
+    title: 'Choose a plot to build your habit',
+    timeout: 0,
+    actionProps: { children: 'Choose plot' },
+  },
+];
+
+function CardButtons() {
+  const toastManager = Toast.useToastManager();
+  return (
+    <div style={buttons}>
+      {cards.map(({ label, ...toast }) => (
+        <Button key={label} variant="outline" onClick={() => toastManager.add(toast)}>
+          {label}
+        </Button>
+      ))}
+    </div>
+  );
+}
+
+// No × close: the card is dismissed by its Cancel button. Close and Action are direct children of
+// Root, after Content, so the stylesheet wraps them onto a row of two equal buttons.
+function CardList() {
+  const { toasts } = Toast.useToastManager();
+  return toasts.map((toast) => (
+    <Toast.Root key={toast.id} toast={toast} appearance="card">
+      <MapPinIcon aria-hidden />
+      <Toast.Content>
+        <Toast.Title />
+        <Toast.Description />
+      </Toast.Content>
+      {toast.actionProps ? (
+        <>
+          <Toast.Close render={<Button variant="outline" size="lg" />}>Cancel</Toast.Close>
+          <Toast.Action render={<Button variant="primary" size="lg" />} />
+        </>
+      ) : null}
+    </Toast.Root>
+  ));
+}
+
+export const Card: StoryObj = {
+  render: () => (
+    <Toast.Provider>
+      <CardButtons />
+      <Toast.Portal>
+        <Toast.Viewport>
+          <CardList />
         </Toast.Viewport>
       </Toast.Portal>
     </Toast.Provider>
