@@ -3,9 +3,16 @@
  * drawn on page 6:3378. Every value is the token bound to that property in Figma, mapped through
  * .figma/maps/tokens.json. Token references and structure only (ADR 0009, rule 7).
  *
- * No prop of our own. Type is Base UI's `data-type` on Root, set from the `type` given to the toast
- * manager: 'success', 'warning' or 'danger'; with no type the toast is Neutral. The type changes only
- * the leading icon and its colour; the surface stays neutral.
+ * Type is Base UI's `data-type` on Root, set from the `type` given to the toast manager: 'success',
+ * 'warning' or 'danger'; with no type the toast is Neutral. The type changes only the leading icon and
+ * its colour; the surface stays neutral.
+ *
+ * Appearance is our prop on Root, `appearance`, which arrives as `data-ds-appearance` and is always
+ * set (ADR 0011): 'default' is the toast above, 'card' the persistent bottom card of the Figma
+ * exploration `Toast / exploración` (74:2298), variant `Type=Neutral, Appearance=Card` (74:2326).
+ * The card has no border, a larger radius, padding and title, its icon drawn in a brand-subtle
+ * circle, and an optional row of buttons below the text: Close and Action placed as direct children
+ * of Root. Only the card's rules select the attribute, so the default toast is unchanged.
  *
  * Figma lays a toast as a row: the type's icon (the consumer's Lucide icon, sized here), Content
  * holding the title, the description and an optional action, then Close. Close is unstyled on
@@ -94,4 +101,51 @@
 /* Figma sets the action `spacing.8` further below the description than the content's gap. */
 .action {
   margin-top: var(--ds-spacing-8);
+}
+
+/* ── Appearance: card ──────────────────────────────────────────────────────── */
+
+/*
+ * The card is one wrapping flex row, so no wrapper part is needed for the buttons. The icon and
+ * Content fill the first line exactly: Content's basis is the full width minus the icon's 48 and the
+ * 16 between them, so anything after it (Close, Action) cannot fit and wraps onto a second line.
+ * Grid was not used: the first line is icon + text and the second two equal halves, which do not
+ * share columns. Flex applies one column gap to every line, so the gap is the buttons' 12 and the
+ * icon adds the remaining 4 as a margin (12 + 4 = 16); the row gap is the 16 between the lines.
+ */
+.root[data-ds-appearance='card'] {
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ds-spacing-16) var(--ds-spacing-12);
+  padding: var(--ds-spacing-20);
+  border: 0;
+  border-radius: var(--ds-radius-24);
+}
+
+/* A 24 glyph in a 48 circle: content-box sizing, so 24 + 12 + 12 = 48. Its colour is unchanged. */
+.root[data-ds-appearance='card'] > svg {
+  box-sizing: content-box;
+  width: var(--ds-size-24);
+  height: var(--ds-size-24);
+  margin-inline-end: var(--ds-spacing-4);
+  padding: var(--ds-spacing-12);
+  border-radius: var(--ds-radius-full);
+  background-color: var(--ds-color-brand-subtle);
+}
+
+.root[data-ds-appearance='card'] > .content {
+  flex: 1 1 calc(100% - var(--ds-size-48) - var(--ds-spacing-16));
+}
+
+/* Everything after the icon and the text is a button of the second line: two equal halves. */
+.root[data-ds-appearance='card'] > :not(svg, .content) {
+  flex: 1 1 0;
+  min-width: 0;
+  margin-top: 0;
+}
+
+.root[data-ds-appearance='card'] .title {
+  font-size: var(--ds-font-size-18);
+  font-weight: var(--ds-font-weight-700);
+  line-height: var(--ds-line-height-24);
 }
