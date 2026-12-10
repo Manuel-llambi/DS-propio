@@ -45,6 +45,7 @@ const SKIP_DIRS = new Set([
   '.vite',
   'coverage',
   '.atl',
+  '.dart_tool',
 ]);
 
 const rel = (p) => relative(REPO_ROOT, p).split(SEP).join('/');

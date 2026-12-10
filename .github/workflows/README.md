@@ -7,9 +7,9 @@ The scripts themselves live in [`scripts/`](../../scripts/README.md); this direc
 
 ## What is here
 
-| Workflow                     | Jobs                | What it protects                               |
-| ---------------------------- | ------------------- | ---------------------------------------------- |
-| [`verify.yml`](./verify.yml) | `verify`, `init-ds` | Repository checks, and branding codemod health |
+| Workflow                     | Jobs                        | What it protects                                                           |
+| ---------------------------- | --------------------------- | -------------------------------------------------------------------------- |
+| [`verify.yml`](./verify.yml) | `verify`, `dart`, `init-ds` | Repository checks, the generated Dart package, and branding codemod health |
 
 ### `verify`
 
@@ -22,6 +22,14 @@ GitHub UI without anyone reading a log.
 **A gate must not depend on anything produced later in its own chain.** The `init-ds` job below runs
 the real `pnpm verify` on a clean checkout, which is what catches a gate that accidentally needs
 build output.
+
+### `dart`
+
+Installs Flutter (stable) and runs `flutter pub get` and `flutter analyze` in
+[`packages/tokens_dart/`](../../packages/tokens_dart/README.md), failing on any issue, infos
+included (ADR 0013, rule 8). Node cannot tell whether the generated Dart compiles; this is the only
+step that does. It is its own job because it needs the Flutter SDK and nothing from Node. Whether the
+committed Dart is up to date is a separate gate, `pnpm tokens-dart:check`, in `verify`.
 
 ### `init-ds`
 

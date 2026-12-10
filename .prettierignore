@@ -8,3 +8,6 @@ apps/storybook/storybook-static
 # Machine-local and git-ignored — written by the agent harness, never committed. Checking it
 # would make `pnpm verify` go red on a file that is not part of the repo.
 .claude/settings.local.json
+
+# Written by `flutter pub get` in the Dart token package; git-ignored there.
+packages/tokens_dart/.dart_tool

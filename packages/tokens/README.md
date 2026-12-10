@@ -1,7 +1,9 @@
 # @ds/tokens
 
 The design token package. It holds the **token source files** and the build that turns them into one
-stylesheet of CSS custom properties, `build/tokens.css` (see [The build](#the-build)).
+stylesheet of CSS custom properties, `build/tokens.css` (see [The build](#the-build)), and into a
+Dart package for Flutter UI components, [`packages/tokens_dart/`](../tokens_dart/README.md) (see
+[The Dart package](#the-dart-package)).
 
 ## What is decided
 
@@ -11,6 +13,7 @@ stylesheet of CSS custom properties, `build/tokens.css` (see [The build](#the-bu
 | Two tiers; semantic colour references primitives; path naming | [ADR 0008](../../docs/ADR/0008-two-token-tiers-semantic-colour-references-primitives.md)    |
 | These files are canonical for values; Figma is downstream     | [`.figma/README.md`](../../.figma/README.md)                                                |
 | The custom-property prefix comes from `/ds.config.json`       | `tokenPrefix` — never hard-code it                                                          |
+| The build also emits a Dart package, committed to git         | [ADR 0013](../../docs/ADR/0013-tokens-also-build-to-a-dart-package-for-ui-components.md)    |
 
 Both records are **Draft**. The values and the names were proposed during one working session and
 have not been reviewed as a set.
@@ -54,9 +57,10 @@ A reference is written `{color.primary.700}`. The correspondence to Figma variab
 
 ## What is not decided
 
-- **Outputs beyond the stylesheet** — a Dart package for UI components is decided in
-  [ADR 0013](../../docs/ADR/0013-tokens-also-build-to-a-dart-package-for-ui-components.md) (Draft, not
-  built yet); its versioning is not decided. Other typed constants and platforms are not decided
+- **How the Dart package is versioned** — it is built and committed
+  ([ADR 0013](../../docs/ADR/0013-tokens-also-build-to-a-dart-package-for-ui-components.md)), but
+  `version: 0.0.0` is a placeholder and no tagging scheme exists. Other platforms (TypeScript
+  constants, native) are not decided
 - **Validation against the DTCG schema** — the build fails on a broken reference, a reference cycle,
   mode files that declare different paths, a token with no type and a value shape it cannot print,
   but nothing checks the files against the DTCG JSON schema itself
@@ -99,6 +103,48 @@ paths, and two paths that would print the same property name. It never skips a t
 deterministic: names in code-point order, LF endings, no timestamps or paths.
 
 The tests are in [`tests/tokens-build.test.mjs`](../../tests/tokens-build.test.mjs).
+
+## The Dart package
+
+The same `pnpm build` writes `lib/` of [`packages/tokens_dart/`](../tokens_dart/README.md), from the
+same resolved token set, and writes neither output if either fails. The generated Dart is committed;
+`pnpm tokens-dart:check` regenerates it in memory and fails if the committed files differ, or if
+`pubspec.yaml` names another package. What it emits, and why, is decided in
+[ADR 0013](../../docs/ADR/0013-tokens-also-build-to-a-dart-package-for-ui-components.md):
+
+- The package is `<name>_tokens` and every class carries the prefix `<Name>`, both from `name` in
+  `/ds.config.json` (today `ds_tokens`, `DsColors`).
+- Set tokens of `$type` `color` are the **primitives**: members of `_DsPrimitives`, a class private
+  to the generated library, so no consumer can import one. Only the primitives some public value
+  reaches are emitted; an unreachable private constant is dead code.
+- The `theme` modifier is `DsColors extends ThemeExtension<DsColors>`: one `final Color` field per
+  role, one `static const` instance per context (`light`, `dark`), and `fallback`, the resolver's
+  default context. A role that references a primitive is emitted as `_DsPrimitives.<member>`, never
+  as the literal; a raw role (`color.bg.backdrop`) is emitted as its literal.
+- Every other collection is a public `abstract final class` named `Ds` + the collection key in
+  PascalCase (`z-index` → `DsZIndex`), with one `static const` per token.
+
+**Member names.** A member is the camelCase of the token's path **below the collection**, splitting
+on `-` and `_`: `color.bg.default` → `bgDefault`, `z-index.popover` → `popover`. A name that would
+start with a digit takes the **first letter of the collection key** as a prefix: `spacing.16` →
+`DsSpacing.s16`, `radius.12` → `DsRadius.r12`, `opacity.50` → `DsOpacity.o50`, `breakpoint.2xl` →
+`DsBreakpoint.b2xl`.
+
+| `$type`      | Dart type         | Emitted as                                                                               |
+| ------------ | ----------------- | ---------------------------------------------------------------------------------------- |
+| `color`      | `Color`           | `Color(0xAARRGGBB)`; alpha 0–1 is rounded to the nearest of 256 steps                    |
+| `dimension`  | `double`          | Logical pixels, 1 px = 1 logical px; any unit other than `px` fails                      |
+| `number`     | `double`          | The number (`z-index` too)                                                               |
+| `fontWeight` | `FontWeight`      | `FontWeight.w100` to `w900`; any other weight fails                                      |
+| `fontFamily` | `String`          | The first family only; the fallbacks are the platform's business                         |
+| `duration`   | `Duration`        | `Duration(milliseconds: n)`; `s` is converted; a fraction of a millisecond fails         |
+| `shadow`     | `List<BoxShadow>` | One `BoxShadow` per layer, in order; an `inset` layer fails, Flutter has no inset shadow |
+
+The Dart build fails on everything the CSS build fails on, and also on: two paths that would produce
+the same identifier in one class, two collections that would produce the same class, an identifier
+that is a Dart reserved word or an `Object` member, a set token that references a theme role (a
+constant cannot depend on the theme), a theme token that is not a colour, more than one modifier, and
+every value in the table above that Flutter cannot express.
 
 The Storybook preview imports `tokens.css`, and `Button`'s stylesheet in `@ds/react` reads it. A
 consumer of `@ds/react` has to import it too; nothing tells them so yet.

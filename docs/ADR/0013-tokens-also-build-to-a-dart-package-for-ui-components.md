@@ -1,6 +1,6 @@
 # ADR 0013 — Los tokens también se compilan en un paquete Dart, generado y versionado, que solo alimenta componentes de UI
 
-- **Status:** Draft
+- **Status:** Accepted
 - **Fecha:** 2026-12-10
 - **Responsables:** Manuel Aguilar
 - **Etiquetas:** tokens, packaging
@@ -57,23 +57,25 @@ mano que viene a resolver.
    familia; `duration` → `Duration`; `shadow` → `List<BoxShadow>`.
 7. El build falla, con código distinto de cero, en todos los casos de la regla 8 del ADR 0009 y,
    además, si dos rutas producirían el mismo identificador de Dart.
-8. CI instala el SDK de Dart y ejecuta `dart analyze` sobre el paquete generado.
+8. CI instala Flutter y ejecuta `flutter analyze` sobre el paquete generado. `dart analyze` no alcanza: el
+   paquete depende de tipos de Flutter.
 9. `pnpm init-ds` renombra también el paquete Dart: recorre los `.dart` y `.yaml` del paquete, igual
    que el resto de los archivos que lleva el prefijo.
 
 ## Contrato
 
-Ninguno de estos artefactos existe todavía; por eso el registro es **Draft**.
+Las nueve reglas están mecanizadas, y las que no producen un error de compilación corren en CI; por
+eso el registro es **Accepted**.
 
-| Aspecto                                 | Ubicación                                                                                                  |
-| --------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
-| El build (segundo emisor)               | [`packages/tokens/scripts/build.mjs`](../../packages/tokens/scripts/build.mjs), ejecutado por `pnpm build` |
-| El paquete generado                     | `packages/tokens_dart/` — por crear                                                                        |
-| Aplicación de la regla 2                | Un script `:check` del build — por crear; en `pnpm verify` y en el job `verify` de CI                      |
-| Aplicación de las reglas 6 y 7          | [`tests/tokens-build.test.mjs`](../../tests/tokens-build.test.mjs), ampliado — por hacer                   |
-| Aplicación de la regla 8                | El job `verify` de [`.github/workflows/verify.yml`](../../.github/workflows/verify.yml) — por ampliar      |
-| Aplicación de la regla 9                | [`scripts/init-ds.mjs`](../../scripts/init-ds.mjs) y su job de CI con la matriz de nombres — por ampliar   |
-| Qué queda sin decidir de la salida Dart | [`packages/tokens/README.md`](../../packages/tokens/README.md), "What is not decided" — por actualizar     |
+| Aspecto                                 | Ubicación                                                                                                                                                                 |
+| --------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| El build (segundo emisor)               | [`packages/tokens/scripts/build.mjs`](../../packages/tokens/scripts/build.mjs), `buildTokensDart`, ejecutado por `pnpm build`                                             |
+| El paquete generado                     | [`packages/tokens_dart/`](../../packages/tokens_dart/README.md); lo generado es todo `lib/`                                                                               |
+| Aplicación de la regla 2                | `pnpm tokens-dart:check` (`build.mjs --check`), en `pnpm verify` y en el job `verify` de [`.github/workflows/verify.yml`](../../.github/workflows/verify.yml)             |
+| Aplicación de las reglas 3 a 7          | [`tests/tokens-build.test.mjs`](../../tests/tokens-build.test.mjs), "Dart output"                                                                                         |
+| Aplicación de la regla 8                | El job `dart` de [`.github/workflows/verify.yml`](../../.github/workflows/verify.yml): `flutter pub get` y `flutter analyze` sobre el paquete                             |
+| Aplicación de la regla 9                | [`scripts/init-ds.mjs`](../../scripts/init-ds.mjs), su prueba [`tests/init-ds.test.mjs`](../../tests/init-ds.test.mjs), y el job `init-ds` de CI con la matriz de nombres |
+| Qué queda sin decidir de la salida Dart | [`packages/tokens/README.md`](../../packages/tokens/README.md), "What is not decided"                                                                                     |
 
 ## Consecuencias
 
@@ -87,6 +89,8 @@ Ninguno de estos artefactos existe todavía; por eso el registro es **Draft**.
 
 **Negativas / compromisos**
 
+- El paquete depende de `material_ui` (^1.1.0), donde vive hoy `ThemeExtension`, y por eso exige Flutter
+  3.47 o posterior. La app ya depende de la misma versión; una app que use otra no puede consumirlo.
 - El repositorio pasa a ser multilenguaje: CI necesita el SDK de Dart, y quien trabaje en tokens
   necesita entender dos salidas.
 - El script propio crece: cada tipo DTCG nuevo ahora exige saber imprimirlo en CSS y en Dart.
