@@ -846,6 +846,17 @@
       "note": "lucide-react MailIcon (ADR 0010).",
       "generatedAt": "2026-12-02"
     },
+    "map-pin": {
+      "source": "main",
+      "codePath": null,
+      "pageId": "6:3346",
+      "componentSetId": null,
+      "componentId": "72:3554",
+      "componentKey": null,
+      "assetType": "component",
+      "note": "lucide-react MapPinIcon (ADR 0010).",
+      "generatedAt": "2026-12-10"
+    },
     "menu": {
       "source": "main",
       "codePath": null,
