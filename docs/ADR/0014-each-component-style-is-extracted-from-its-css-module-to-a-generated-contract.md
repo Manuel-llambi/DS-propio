@@ -4,12 +4,12 @@
 - **Fecha:** 2026-12-10
 - **Responsables:** Manuel Aguilar
 - **Etiquetas:** components, tokens, packaging
-- **Relacionados:** [ADR 0004 — Los estilos de los componentes se escriben como CSS Modules](./0004-component-styles-are-written-as-css-modules.md), [ADR 0005 — Una carpeta por componente, con el nombre de su punto de entrada de Base UI](./0005-one-folder-per-component-named-after-its-base-ui-entry-point.md), [ADR 0006 — La superficie de props de `@ds/react` es un catálogo generado, versionado y verificado en CI](./0006-the-prop-surface-is-a-generated-catalogue-checked-in-ci.md), [ADR 0009 — Los tokens se compilan en una sola stylesheet de custom properties, y el tema es un atributo en el elemento raíz](./0009-tokens-build-to-one-stylesheet-of-custom-properties-and-the-theme-is-a-root-attribute.md)
+- **Relacionados:** [ADR 0004 — Los estilos de los componentes se escriben como CSS Modules](./0004-component-styles-are-written-as-css-modules.md), [ADR 0005 — Una carpeta por componente, con el nombre de su punto de entrada de Base UI](./0005-one-folder-per-component-named-after-its-base-ui-entry-point.md), [ADR 0006 — La superficie de props de `@ds/react` es un catálogo generado, versionado y verificado en CI](./0006-the-prop-surface-is-a-generated-catalogue-checked-in-ci.md), [ADR 0009 — Los tokens se compilan en una sola stylesheet de custom properties, y el tema es un atributo en el elemento raíz](./0009-tokens-build-to-one-stylesheet-of-custom-properties-and-the-theme-is-a-root-attribute.md), [ADR 0013 — Los tokens también se compilan en un paquete Dart, generado y versionado, que solo alimenta componentes de UI](./0013-tokens-also-build-to-a-dart-package-for-ui-components.md)
 
 ## Contexto
 
 El responsable quiere que la app Flutter Ciudad de hábitos tenga widgets que repliquen los componentes
-de `@ds/react` y usen cada token para lo mismo que la web. El ADR 0013 (en revisión, PR #26) le da a
+de `@ds/react` y usen cada token para lo mismo que la web. El [ADR 0013](./0013-tokens-also-build-to-a-dart-package-for-ui-components.md) le da a
 Dart los valores de los tokens; no dice qué token va en qué parte de qué componente. Ese conocimiento
 existe hoy solo en los CSS Modules, en un formato que lee el navegador.
 

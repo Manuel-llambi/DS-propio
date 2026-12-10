@@ -57,6 +57,7 @@ system start at **0007**.
 | [0010](./0010-icons-come-from-lucide.md)                                                                | Los iconos provienen de Lucide, a través de `lucide-react`                                                                | Draft    |
 | [0011](./0011-button-variant-and-size-are-props-rendered-as-data-attributes.md)                         | `Button` recibe sus primeras props propias, `variant` y `size`, y las expresa como atributos `data-<dataPrefix>-*`        | Draft    |
 | [0012](./0012-textarea-is-its-own-module-over-a-native-textarea-not-an-input-axis.md)                   | `TextArea` es un módulo propio sobre un `<textarea>` nativo, no un eje de `Input`                                         | Draft    |
+| [0013](./0013-tokens-also-build-to-a-dart-package-for-ui-components.md)                                 | Los tokens también se compilan en un paquete Dart, generado y versionado, que solo alimenta componentes de UI             | Draft    |
 | [0014](./0014-each-component-style-is-extracted-from-its-css-module-to-a-generated-contract.md)         | El estilo de cada componente se extrae de su CSS Module a un contrato generado, uno por componente                        | Draft    |
 
 <!-- adr-index:end -->
