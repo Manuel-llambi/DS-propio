@@ -23,6 +23,7 @@ except two styled modules, each with props of our own: `Button` (`variant` and `
 | The package scope and the CSS / data-attribute prefixes              | `/ds.config.json` — never hard-code                                                                                      |
 | Stories sit beside their component                                   | `apps/storybook/README.md`                                                                                               |
 | The prop surface is a generated catalogue, checked in CI             | [ADR 0006](../../docs/ADR/0006-the-prop-surface-is-a-generated-catalogue-checked-in-ci.md)                               |
+| Each style is extracted from its CSS Module to a generated contract  | [ADR 0014](../../docs/ADR/0014-each-component-style-is-extracted-from-its-css-module-to-a-generated-contract.md)         |
 
 ## What is here
 
@@ -36,6 +37,7 @@ src/internal/withClassName.tsx   gives a Base UI part a class and changes nothin
 src/css-modules.d.ts             the type of a `*.module.css` import
 src/<entry>/<Name>.props.json    GENERATED: every component and part of the module, with its props
 prop-catalogue.json              GENERATED: the index — which components take each prop
+src/<entry>/<Name>.style.json    GENERATED: the style of the module's CSS Module, as cells another platform reads
 src/index.ts                     the barrel: one line per module
 ```
 
@@ -105,6 +107,36 @@ module's file. Never edit them by hand.
 `pnpm prop-catalogue:check` fails when they no longer match the types — after an upgrade of
 `@base-ui/react` or `typescript`, or an edit to a module. If the change is intended, regenerate and
 commit the result with it.
+
+### The style contract
+
+`<Name>.style.json` is written by `pnpm style-contract` from `<Name>.module.css`, beside it
+([ADR 0014](../../docs/ADR/0014-each-component-style-is-extracted-from-its-css-module-to-a-generated-contract.md)).
+It is for another platform — the Flutter widgets — to read which token goes on which part, variant
+and state without interpreting CSS. The CSS Module stays the source: never edit the contract by
+hand, and nothing generates CSS from it.
+
+It is a list of **cells**, one per selector of every rule that sets a visual property:
+
+- `part` — the class; `slot` — `icon` (`> svg`), `trigger` (`> button`), `placeholder`, `after`,
+  or `children` minus `except`; `within` — an ancestor part other than `root`.
+- `when` — the variant axes (`data-ds-*`), `state` / `exceptState` (Base UI attributes and
+  pseudo-classes), `slotState`, `withinState`, `childState` / `exceptChildState` (`:has(…)`),
+  `contains`, and `pointerOnly` (`@media (hover: hover)`) and `reducedMotion`.
+- `order` and `specificity` — so a reader can reproduce the cascade when two cells set the same
+  property.
+- `props` — visual properties only, each value tagged: `token` (its path, `color.brand.default`),
+  `keyword`, `runtime` (a Base UI variable such as `--anchor-width`), `literal`, or a named
+  `shape` (`inset-ring`, `multiply`).
+
+Layout (display, flex, grid, position, transform…) is left out; a rule with nothing visual is
+skipped. The full vocabulary is the header of [`scripts/style-contract.mjs`](../../scripts/style-contract.mjs),
+and the shape is [`scripts/style-contract.schema.json`](../../scripts/style-contract.schema.json). A
+selector outside the vocabulary fails the run, naming the file, line and selector: write the CSS in
+a form it reads, or widen the vocabulary in the same change.
+
+`pnpm style-contract:check` fails when a contract no longer matches its CSS Module. After a style
+change, run `pnpm style-contract` and commit the diff with it — it shows the change cell by cell.
 
 Import components from `@ds/react`, not from `@base-ui/react`: the module is where a component will
 gain its styles, and a direct import bypasses it.
@@ -276,6 +308,7 @@ Each of these is open. Decide it when a component forces the question, and write
 pnpm typecheck        # tsc over this package and the Storybook config
 pnpm dev:storybook    # preview components
 pnpm prop-catalogue   # regenerate the prop catalogue
+pnpm style-contract   # regenerate every <Name>.style.json from its CSS Module
 ```
 
 There is no `build` script yet. `pnpm build` at the root runs each package's `build` if it has one,

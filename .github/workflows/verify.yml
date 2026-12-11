@@ -50,6 +50,11 @@ jobs:
       # builds — this is the only step that turns it into a diff someone has to accept.
       - run: pnpm prop-catalogue:check
 
+      # Each component's style, read from its CSS Module, is committed as a contract another platform
+      # reads (ADR 0014). A CSS change that moves a part to another token builds and renders; this
+      # step turns it into a cell-by-cell diff, and fails a selector the contract cannot express.
+      - run: pnpm style-contract:check
+
       # The index is derived from the records. Forget to regenerate it and the record becomes
       # invisible — nobody browses a directory listing — while every other tool stays green.
       - run: pnpm adr-index:check
