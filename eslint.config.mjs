@@ -15,7 +15,14 @@ export default [
     // Global: generated output is never linted. An `ignores` beside `files` only narrows that one
     // config object, and ESLint still lints a matching `.js` file with its defaults — which is how
     // a local `pnpm build:storybook` made `pnpm lint` fail on the bundle's own disable comments.
-    ignores: ['**/node_modules/**', '**/dist/**', '**/build/**', '**/storybook-static/**'],
+    // `flutter build web` also leaves its compiled JavaScript under a Flutter project's .dart_tool/.
+    ignores: [
+      '**/node_modules/**',
+      '**/dist/**',
+      '**/build/**',
+      '**/storybook-static/**',
+      '**/.dart_tool/**',
+    ],
   },
   {
     files: ['**/*.mjs', '**/*.js'],

@@ -8,15 +8,16 @@ earns a place in `pnpm verify`.
 
 ## What is here
 
-| Script                                       | Command                                             | Kind      | What it is for                                                                                              |
-| -------------------------------------------- | --------------------------------------------------- | --------- | ----------------------------------------------------------------------------------------------------------- |
-| [`init-ds.mjs`](./init-ds.mjs)               | `pnpm init-ds <name> [--dry]`                       | codemod   | Brand the repo **once**: package scope, token prefix and data-attribute prefix together                     |
-| [`verify-docs.mjs`](./verify-docs.mjs)       | `pnpm verify:docs`                                  | **gate**  | Every link, path and `pnpm` command named in the docs resolves, and every directory is covered by a doc     |
-| [`adr-index.mjs`](./adr-index.mjs)           | `pnpm adr-index` / `pnpm adr-index:check`           | generator | The ADR index, derived from the records themselves                                                          |
-| [`design-index.mjs`](./design-index.mjs)     | `pnpm design-index` / `pnpm design-index:check`     | generator | The design-record index, derived from the records; the check also fails a record missing a required section |
-| [`prop-catalogue.mjs`](./prop-catalogue.mjs) | `pnpm prop-catalogue` / `pnpm prop-catalogue:check` | generator | The prop surface of the React library, read from its types; the check is a **gate** on any change to it     |
-| [`style-contract.mjs`](./style-contract.mjs) | `pnpm style-contract` / `pnpm style-contract:check` | generator | Each component's style, read from its CSS Module (ADR 0014); the check is a **gate** on any style change    |
-| [`verify-figma.mjs`](./verify-figma.mjs)     | `pnpm verify:figma`                                 | **gate**  | `.figma/maps/*.json` validate against their schemas, and claim no code path they lack                       |
+| Script                                           | Command                                                 | Kind      | What it is for                                                                                                                                             |
+| ------------------------------------------------ | ------------------------------------------------------- | --------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [`init-ds.mjs`](./init-ds.mjs)                   | `pnpm init-ds <name> [--dry]`                           | codemod   | Brand the repo **once**: package scope, token prefix and data-attribute prefix together                                                                    |
+| [`verify-docs.mjs`](./verify-docs.mjs)           | `pnpm verify:docs`                                      | **gate**  | Every link, path and `pnpm` command named in the docs resolves, and every directory is covered by a doc                                                    |
+| [`adr-index.mjs`](./adr-index.mjs)               | `pnpm adr-index` / `pnpm adr-index:check`               | generator | The ADR index, derived from the records themselves                                                                                                         |
+| [`design-index.mjs`](./design-index.mjs)         | `pnpm design-index` / `pnpm design-index:check`         | generator | The design-record index, derived from the records; the check also fails a record missing a required section                                                |
+| [`prop-catalogue.mjs`](./prop-catalogue.mjs)     | `pnpm prop-catalogue` / `pnpm prop-catalogue:check`     | generator | The prop surface of the React library, read from its types; the check is a **gate** on any change to it                                                    |
+| [`style-contract.mjs`](./style-contract.mjs)     | `pnpm style-contract` / `pnpm style-contract:check`     | generator | Each component's style, read from its CSS Module (ADR 0014); the check is a **gate** on any style change                                                   |
+| [`dart-style-tests.mjs`](./dart-style-tests.mjs) | `pnpm dart-style-tests` / `pnpm dart-style-tests:check` | generator | Each Flutter widget's style tests, from its manifest and its React module's style contract (ADR 0015); the check is a **gate** on a cell no manifest sorts |
+| [`verify-figma.mjs`](./verify-figma.mjs)         | `pnpm verify:figma`                                     | **gate**  | `.figma/maps/*.json` validate against their schemas, and claim no code path they lack                                                                      |
 
 `style-contract.mjs` has its file shape beside it, [`style-contract.schema.json`](./style-contract.schema.json),
 which the tests validate every generated contract against.
@@ -41,8 +42,9 @@ The corollary: **a gate must run in CI, not only in `pnpm verify`.** A rule enfo
 
 It is a codemod, not a check. It rewrites the package scope (`@ds/*`), the CSS custom-property
 prefix (`--ds-*`) and the data-attribute prefix (`data-ds-*`) **together**, because they are one
-decision in three syntaxes. It also renames the Dart token package (`ds_tokens`, and the entry file
-named after it) and the Dart class prefix (`DsColors`, in `.dart` and `.md` files only). Renaming one by hand leaves a repo that builds green and is wrong.
+decision in three syntaxes. It also renames the Dart packages (`ds_tokens`, `ds_ui`) with every snake-case
+name and file name that carries the brand (`ds_button.dart`), and the Dart class prefix (`DsColors`, `DsButton`, in
+`.dart` and `.md` files only). Renaming one by hand leaves a repo that builds green and is wrong.
 
 `/ds.config.json` is the source of truth for that identity; `init-ds` rewrites it and every
 reference to it. Run `--dry` first. CI runs the whole codemod on a matrix of names and asserts the

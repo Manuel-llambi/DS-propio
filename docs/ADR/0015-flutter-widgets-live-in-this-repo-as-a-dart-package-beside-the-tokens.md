@@ -53,16 +53,31 @@ entra a `main` sin que nadie vea que el widget quedó viejo.
 
 ## Contrato
 
-Ninguno de estos artefactos existe todavía; por eso el registro es **Draft**.
+| Aspecto                                 | Ubicación                                                                                                                                                                                                                                                         |
+| --------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| El paquete (reglas 1, 3 y 9)            | [`packages/ui_dart/`](../../packages/ui_dart/README.md)                                                                                                                                                                                                           |
+| El primer widget                        | `DsButton`, en `packages/ui_dart/lib/src/button/`                                                                                                                                                                                                                 |
+| De dónde sale el estilo                 | `packages/react/src/<entry>/<Name>.style.json` ([ADR 0014](./0014-each-component-style-is-extracted-from-its-css-module-to-a-generated-contract.md))                                                                                                              |
+| De dónde sale la API                    | `packages/react/src/<entry>/<Name>.props.json` ([ADR 0006](./0006-the-prop-surface-is-a-generated-catalogue-checked-in-ci.md))                                                                                                                                    |
+| Aplicación de la regla 2                | El widget se nombra desde `/ds.config.json` en los tests generados, que no compilan con otro nombre; `test/button/ds_button_test.dart` compara los valores y los valores por defecto de `variant` y `size` con `Button.props.json`                                |
+| Qué celdas implementa cada widget       | Un manifiesto escrito a mano junto al widget, `<widget>.contract.json`: cada celda está en `implemented` o en `notApplicable` con su motivo                                                                                                                       |
+| Generador de tests y su check (regla 6) | [`scripts/dart-style-tests.mjs`](../../scripts/dart-style-tests.mjs): `pnpm dart-style-tests` y `pnpm dart-style-tests:check`, en `pnpm verify` y en el job `verify` de CI; su prueba, [`tests/dart-style-tests.test.mjs`](../../tests/dart-style-tests.test.mjs) |
+| Aplicación de la regla 7                | El job `dart` de [`.github/workflows/verify.yml`](../../.github/workflows/verify.yml): `flutter analyze` y `flutter test` sobre el paquete                                                                                                                        |
+| Aplicación de la regla 8                | [`scripts/init-ds.mjs`](../../scripts/init-ds.mjs), su prueba [`tests/init-ds.test.mjs`](../../tests/init-ds.test.mjs), y el job `init-ds` de CI, que ejecuta `pnpm dart-style-tests:check` sobre el repositorio renombrado                                       |
 
-| Aspecto                                 | Ubicación                                                                                                                                            |
-| --------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
-| El paquete                              | `packages/ui_dart/` — por crear                                                                                                                      |
-| De dónde sale el estilo                 | `packages/react/src/<entry>/<Name>.style.json` ([ADR 0014](./0014-each-component-style-is-extracted-from-its-css-module-to-a-generated-contract.md)) |
-| De dónde sale la API                    | `packages/react/src/<entry>/<Name>.props.json` ([ADR 0006](./0006-the-prop-surface-is-a-generated-catalogue-checked-in-ci.md))                       |
-| Generador de tests y su check (regla 6) | Un script en `scripts/` — por crear                                                                                                                  |
-| Aplicación de la regla 7                | [`.github/workflows/verify.yml`](../../.github/workflows/verify.yml) — por ampliar                                                                   |
-| Aplicación de la regla 8                | [`scripts/init-ds.mjs`](../../scripts/init-ds.mjs) — por ampliar                                                                                     |
+### Estado de la implementación
+
+El registro sigue en **Draft** porque no todas las reglas están mecanizadas:
+
+- **Mecanizadas y en CI:** la regla 2 (nombre y props del widget), la 6 (tests generados y su check,
+  que además falla si una celda del contrato no está en el manifiesto o si el manifiesto nombra una
+  celda que ya no existe, lo que cierra el fallo silencioso descrito abajo), la 7 y la 8.
+- **Mecanizada en parte:** la regla 4. Los tests generados verifican el token de cada propiedad de
+  cada celda implementada, pero nada impide que el código del widget contenga un literal en una
+  propiedad que el contrato no describe.
+- **No mecanizadas:** la regla 3 (que no se agregue otra dependencia en tiempo de ejecución sin un
+  registro) y la regla 5 (construir un widget solo cuando un reporte de pantalla lo pide) dependen
+  de la revisión del PR; la regla 9 depende de la app que consume el paquete.
 
 ## Consecuencias
 

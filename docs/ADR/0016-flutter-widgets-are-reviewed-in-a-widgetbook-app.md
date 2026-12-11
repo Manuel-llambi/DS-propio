@@ -41,14 +41,25 @@ uso dentro de `packages/ui_dart/` haría que el paquete que consume la app depen
 
 ## Contrato
 
-Ninguno de estos artefactos existe todavía; por eso el registro es **Draft**.
+| Aspecto                  | Ubicación                                                                                                                                            |
+| ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| La app (reglas 1 a 4)    | [`apps/widgetbook/`](../../apps/widgetbook/README.md); los casos de uso de `DsButton` en `apps/widgetbook/lib/button/`                               |
+| Cómo se corre            | `pnpm dev:widgetbook`, en el `package.json` raíz, que ejecuta `flutter run -d chrome` con [`apps/widgetbook/dev.mjs`](../../apps/widgetbook/dev.mjs) |
+| Aplicación de la regla 6 | El job `dart` de [`.github/workflows/verify.yml`](../../.github/workflows/verify.yml): `flutter analyze` y `flutter build web` sobre la app          |
+| El equivalente web       | [`apps/storybook/README.md`](../../apps/storybook/README.md)                                                                                         |
 
-| Aspecto                  | Ubicación                                                                          |
-| ------------------------ | ---------------------------------------------------------------------------------- |
-| La app                   | `apps/widgetbook/` — por crear                                                     |
-| Cómo se corre            | Un script en el `package.json` raíz — por crear                                    |
-| Aplicación de la regla 6 | [`.github/workflows/verify.yml`](../../.github/workflows/verify.yml) — por ampliar |
-| El equivalente web       | [`apps/storybook/README.md`](../../apps/storybook/README.md)                       |
+### Estado de la implementación
+
+El registro sigue en **Draft** porque solo la regla 6 está mecanizada en CI. La app existe y cumple
+las reglas 1 a 4 (dependencias `path:`, casos de uso fuera del paquete, un caso de uso por valor de
+`variant` y de `size` con controles para cada prop, y la elección entre `DsColors.light` y
+`DsColors.dark`), pero ningún check lo verifica: que `packages/ui_dart/` no dependa de Widgetbook,
+que haya un caso de uso por valor de eje y que un widget nuevo llegue con los suyos (regla 5) dependen
+de la revisión del PR. La regla 7 se cumple porque ningún workflow publica la app.
+
+Verificado al construir (2026-12-11): Widgetbook 3.25.0 es compatible con Flutter 3.50 y con
+`material_ui`. Su propia interfaz usa la librería Material del SDK; los casos de uso corren bajo el
+`MaterialApp` de `material_ui`, que es la base de los widgets.
 
 ## Consecuencias
 

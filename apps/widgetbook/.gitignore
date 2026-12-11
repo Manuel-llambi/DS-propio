@@ -1,0 +1,5 @@
+# Pub, the analyzer and `flutter build` write these; none of them is part of the app.
+.dart_tool/
+.flutter-plugins-dependencies
+pubspec.lock
+build/

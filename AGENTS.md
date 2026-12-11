@@ -23,13 +23,17 @@ and tooling are in place. The component library **re-exports every Base UI compo
 (ADR 0012); only `Button`, `Input` and `TextArea` are styled so far, and only `Button` and `Input`
 have props of our own (`Button`'s `variant` and `size`, ADR 0011; `Input`'s `leadingIcon`, recorded
 in `packages/react/README.md`). The tokens are **DTCG source files built to one stylesheet of CSS custom
-properties**, and to a committed Dart package for Flutter UI components (ADR 0013).
+properties**, and to a committed Dart package for Flutter UI components (ADR 0013). Flutter widgets
+that mirror the React components live in their own Dart package, added one by one as screens need
+them (only `DsButton` so far, ADR 0015), and are reviewed in a Widgetbook app (ADR 0016).
 
 ```
 packages/react/    @ds/react  — React component library. Base UI re-exported, one folder each; Button styled
 packages/tokens/   @ds/tokens — design tokens as DTCG JSON, one file per collection, built to tokens.css
 packages/tokens_dart/ ds_tokens — the same tokens as a Flutter package; lib/ is generated and committed
+packages/ui_dart/  ds_ui — Flutter widgets mirroring @ds/react, styled from ds_tokens; style tests generated
 apps/storybook/    storybook-web — preview app, globs the stories beside each component in packages/react
+apps/widgetbook/   Widgetbook app reviewing the widgets of packages/ui_dart, one folder of use cases each
 docs/research/     pre-decision: what is measurably true
 docs/ADR/          post-decision: what we decided and why
 docs/design/       design direction: how a screen should look, one record per concern
@@ -88,6 +92,7 @@ anywhere else.
 
 ```bash
 pnpm dev:storybook       # Storybook; STORYBOOK_PORT overrides the default 6006
+pnpm dev:widgetbook      # Widgetbook in Chrome via flutter run; WIDGETBOOK_DEVICE picks another device
 pnpm build               # runs `build` in every package that defines one: tokens.css and the Dart package
 pnpm verify              # the full local gate — run this before pushing
 
@@ -95,13 +100,16 @@ pnpm adr-index           # regenerate the ADR index from the records — never e
 pnpm design-index        # regenerate the design-record index — never edit it by hand
 pnpm prop-catalogue      # regenerate the prop catalogue from the library's types — never edit it by hand
 pnpm style-contract      # regenerate each component's style contract from its CSS Module — never edit it by hand
+pnpm dart-style-tests    # regenerate each Flutter widget's style tests from its manifest — never edit them by hand
 pnpm tokens-dart:check   # the committed Dart token package matches what `pnpm build` would generate
 pnpm verify:docs         # every link, path and command in the docs resolves
 pnpm verify:figma        # .figma/maps validate against their schemas
 ```
 
 `pnpm verify` chains: `format:check → lint → typecheck → prop-catalogue:check → style-contract:check →
-adr-index:check → design-index:check → tokens-dart:check → verify:docs → verify:figma → build → test`.
+dart-style-tests:check → adr-index:check → design-index:check → tokens-dart:check → verify:docs →
+verify:figma → build → test`. Flutter's own checks (`flutter analyze`, `flutter test`, `flutter build web`)
+need the Flutter SDK and run in CI's `dart` job; see each Dart package's README to run them locally.
 
 ## Governance lives in the ADRs — consult the one your task touches
 
@@ -126,6 +134,7 @@ Working against an accepted ADR without updating it is a defect, not a shortcut.
 | Mapping an app screen image to the DS and its gaps     | the `ds-screen-report` skill — mockup with DS instances, gaps marked, writes only the report page  |
 | Changing or creating a token or a component            | the `ds-change` skill — the Figma ⇄ code cycle, Figma synced only after the merge                  |
 | Adding or changing a story, or the preview app         | `apps/storybook/README.md`                                                                         |
+| Authoring or changing a Flutter widget                 | `packages/ui_dart/README.md`, and `apps/widgetbook/README.md` for its use cases                    |
 | Translating a style JSON into a component's CSS        | the `ds-style-to-css` skill                                                                        |
 | Reading the design source                              | `.figma/README.md`                                                                                 |
 | Designing or reviewing a screen, or a component's look | `docs/design/README.md` — start at `design-priorities`                                             |

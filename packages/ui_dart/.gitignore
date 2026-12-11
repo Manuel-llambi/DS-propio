@@ -1,0 +1,4 @@
+# Pub and the analyzer write these; none of them is part of the package.
+.dart_tool/
+pubspec.lock
+build/
