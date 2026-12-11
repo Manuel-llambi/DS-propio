@@ -15,7 +15,11 @@ earns a place in `pnpm verify`.
 | [`adr-index.mjs`](./adr-index.mjs)           | `pnpm adr-index` / `pnpm adr-index:check`           | generator | The ADR index, derived from the records themselves                                                          |
 | [`design-index.mjs`](./design-index.mjs)     | `pnpm design-index` / `pnpm design-index:check`     | generator | The design-record index, derived from the records; the check also fails a record missing a required section |
 | [`prop-catalogue.mjs`](./prop-catalogue.mjs) | `pnpm prop-catalogue` / `pnpm prop-catalogue:check` | generator | The prop surface of the React library, read from its types; the check is a **gate** on any change to it     |
+| [`style-contract.mjs`](./style-contract.mjs) | `pnpm style-contract` / `pnpm style-contract:check` | generator | Each component's style, read from its CSS Module (ADR 0014); the check is a **gate** on any style change    |
 | [`verify-figma.mjs`](./verify-figma.mjs)     | `pnpm verify:figma`                                 | **gate**  | `.figma/maps/*.json` validate against their schemas, and claim no code path they lack                       |
+
+`style-contract.mjs` has its file shape beside it, [`style-contract.schema.json`](./style-contract.schema.json),
+which the tests validate every generated contract against.
 
 A script that belongs to one package lives in that package. The token build, for one, is
 [`packages/tokens/scripts/build.mjs`](../packages/tokens/scripts/build.mjs), run by `pnpm build`;
