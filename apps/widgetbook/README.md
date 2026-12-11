@@ -1,0 +1,69 @@
+# `apps/widgetbook`
+
+The Widgetbook app where the Flutter widgets of [`packages/ui_dart/`](../../packages/ui_dart/README.md)
+are reviewed, decided in
+[ADR 0016](../../docs/ADR/0016-flutter-widgets-are-reviewed-in-a-widgetbook-app.md). It is the
+Flutter counterpart of [`apps/storybook/`](../storybook/README.md): every variant and size of a
+widget, with knobs for its props and a choice of theme, without opening an app that uses it.
+
+## Running it
+
+```bash
+pnpm dev:widgetbook
+```
+
+That runs `flutter run -d chrome` here, through [`dev.mjs`](./dev.mjs); `WIDGETBOOK_DEVICE` picks
+another Flutter device (`flutter devices` lists them). Flutter must be on `PATH`; pnpm does not
+install it. By hand, the same thing:
+
+```bash
+cd apps/widgetbook
+flutter pub get
+flutter run -d chrome
+```
+
+The app is never published (ADR 0016, rule 7); it runs locally.
+
+## What lives where
+
+| Path            | What it is                                                                              |
+| --------------- | --------------------------------------------------------------------------------------- |
+| `lib/main.dart` | The Widgetbook: the directory of widgets, the theme addon and the alignment addon       |
+| `lib/button/`   | The use cases of `DsButton`                                                             |
+| `web/`          | The web entry `flutter create --platforms=web` wrote; the only platform the app targets |
+| `pubspec.yaml`  | `ds_ui` and `ds_tokens` by path, and `widgetbook`                                       |
+| `dev.mjs`       | The `pnpm dev:widgetbook` launcher                                                      |
+
+Use cases live **here**, one folder per widget, never beside the widget: `packages/ui_dart/` must not
+depend on Widgetbook, because the app that consumes the widgets would inherit it (ADR 0016, rule 2).
+A new widget arrives with its use cases in the same PR (rule 5).
+
+## What a widget gets
+
+- **One use case per value of each axis** of its React props (rule 3). `DsButton` has
+  `variant: primary` … `variant: danger` and `size: sm` … `size: lg`.
+- **Knobs for every prop.** Each use case starts at its own value and the widget's defaults for the
+  rest; the knobs change any of them. `DsButton` has `variant`, `size`, `label`, `disabled` (which
+  sets `onPressed` to null) and `leading icon`.
+- **The theme addon** switches between the instances of `DsColors`, `light` and `dark` (rule 4). It
+  registers the chosen one in `ThemeData.extensions`, as an app does, and paints the page in that
+  theme's `bgDefault`.
+
+The use cases run under `material_ui`'s `MaterialApp`, the Material the widgets are built on; the
+Widgetbook shell itself uses the SDK's.
+
+## What it does not show
+
+- **States.** Hover, pressed and focus are seen only by provoking them with the mouse and keyboard
+  (ADR 0016, the quiet failure). Their values are checked by the generated style tests in
+  `packages/ui_dart/test/`, not here.
+- **The token font.** The widgets name `DsFontFamily.sans` (Nunito), but the app bundles no font
+  files: adding one means committing the font or fetching it over the network, which nothing has
+  decided. Text falls back to Flutter's default font, so type size and weight are right and the face
+  is not.
+
+## Checks
+
+CI runs `flutter analyze` and `flutter build web` here, in the `dart` job of
+[`.github/workflows/verify.yml`](../../.github/workflows/verify.yml), so a use case that stops
+compiling fails before the merge (rule 6).

@@ -1,0 +1,24 @@
+# Hand-written. The Widgetbook app where the widgets of packages/ui_dart are reviewed (ADR 0016).
+name: widgetbook_app
+description: Reviews the Flutter widgets of the design system, one folder of use cases per widget.
+# Never published (ADR 0016, rule 7).
+version: 0.0.0
+publish_to: none
+
+environment:
+  # Same constraint as the packages it reviews.
+  sdk: ^3.13.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  material_ui: ^1.1.0
+  ds_tokens:
+    path: ../../packages/tokens_dart
+  ds_ui:
+    path: ../../packages/ui_dart
+  widgetbook: ^3.25.0
+
+flutter:
+  # The icons the use cases show in the leading-icon slot.
+  uses-material-design: true

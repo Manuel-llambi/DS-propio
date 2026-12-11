@@ -11,3 +11,9 @@ apps/storybook/storybook-static
 
 # Written by `flutter pub get` in the Dart token package; git-ignored there.
 packages/tokens_dart/.dart_tool
+
+# Written by `flutter pub get` and `flutter build` in the Flutter widget package and the Widgetbook
+# app; git-ignored there.
+packages/ui_dart/.dart_tool
+apps/widgetbook/.dart_tool
+apps/widgetbook/build

@@ -7,9 +7,9 @@ The scripts themselves live in [`scripts/`](../../scripts/README.md); this direc
 
 ## What is here
 
-| Workflow                     | Jobs                        | What it protects                                                           |
-| ---------------------------- | --------------------------- | -------------------------------------------------------------------------- |
-| [`verify.yml`](./verify.yml) | `verify`, `dart`, `init-ds` | Repository checks, the generated Dart package, and branding codemod health |
+| Workflow                     | Jobs                        | What it protects                                                                         |
+| ---------------------------- | --------------------------- | ---------------------------------------------------------------------------------------- |
+| [`verify.yml`](./verify.yml) | `verify`, `dart`, `init-ds` | Repository checks, the Dart packages and the Widgetbook app, and branding codemod health |
 
 ### `verify`
 
@@ -25,11 +25,20 @@ build output.
 
 ### `dart`
 
-Installs Flutter (stable) and runs `flutter pub get` and `flutter analyze` in
-[`packages/tokens_dart/`](../../packages/tokens_dart/README.md), failing on any issue, infos
-included (ADR 0013, rule 8). Node cannot tell whether the generated Dart compiles; this is the only
-step that does. It is its own job because it needs the Flutter SDK and nothing from Node. Whether the
-committed Dart is up to date is a separate gate, `pnpm tokens-dart:check`, in `verify`.
+Installs Flutter (stable), then, in order:
+
+- [`packages/tokens_dart/`](../../packages/tokens_dart/README.md): `flutter pub get` and
+  `flutter analyze`, failing on any issue, infos included (ADR 0013, rule 8). Node cannot tell
+  whether the generated Dart compiles; this is the only step that does.
+- [`packages/ui_dart/`](../../packages/ui_dart/README.md): `flutter analyze` the same way, and
+  `flutter test` (ADR 0015, rule 7), which runs the style tests generated from each widget's
+  contract: the step that fails when a widget draws another token than its React counterpart.
+- [`apps/widgetbook/`](../../apps/widgetbook/README.md): `flutter analyze` and `flutter build web`
+  (ADR 0016, rule 6), so a use case that no longer compiles fails before the merge.
+
+It is its own job because it needs the Flutter SDK and nothing from Node. Whether the committed Dart
+is up to date is a pair of separate gates in `verify`: `pnpm tokens-dart:check` for the token
+package and `pnpm dart-style-tests:check` for the generated widget tests.
 
 ### `init-ds`
 

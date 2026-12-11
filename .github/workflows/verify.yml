@@ -55,6 +55,12 @@ jobs:
       # step turns it into a cell-by-cell diff, and fails a selector the contract cannot express.
       - run: pnpm style-contract:check
 
+      # Each Flutter widget's style tests are generated from the contract of the module it mirrors,
+      # through a hand-written manifest that sorts every cell (ADR 0015, rule 6). A new cell, a
+      # removed one, or a test not regenerated builds fine everywhere; this step fails it. The tests
+      # themselves run in the `dart` job.
+      - run: pnpm dart-style-tests:check
+
       # The index is derived from the records. Forget to regenerate it and the record becomes
       # invisible — nobody browses a directory listing — while every other tool stays green.
       - run: pnpm adr-index:check
@@ -89,11 +95,12 @@ jobs:
   # The generated Dart package has to compile (ADR 0013, rule 8). Node cannot tell: a value printed
   # as an expression Dart rejects, or a ThemeExtension that no longer matches its base class, passes
   # every Node gate. Separate from `verify` because it needs the Flutter SDK, not Node.
+  #
+  # The widget package is analyzed and tested here too (ADR 0015, rule 7): its generated style tests
+  # are what fail when a widget draws a token other than its contract's. And the Widgetbook app is
+  # built (ADR 0016, rule 6), so a use case that no longer compiles fails before the merge.
   dart:
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: packages/tokens_dart
     steps:
       - uses: actions/checkout@v7
 
@@ -102,10 +109,33 @@ jobs:
           channel: stable
           cache: true
 
+      # ---- the token package --------------------------------------------------------------
       - run: flutter pub get
+        working-directory: packages/tokens_dart
 
       # Fails on any issue, infos included.
       - run: flutter analyze --fatal-infos --fatal-warnings
+        working-directory: packages/tokens_dart
+
+      # ---- the widget package -------------------------------------------------------------
+      - run: flutter pub get
+        working-directory: packages/ui_dart
+
+      - run: flutter analyze --fatal-infos --fatal-warnings
+        working-directory: packages/ui_dart
+
+      - run: flutter test
+        working-directory: packages/ui_dart
+
+      # ---- the Widgetbook app -------------------------------------------------------------
+      - run: flutter pub get
+        working-directory: apps/widgetbook
+
+      - run: flutter analyze --fatal-infos --fatal-warnings
+        working-directory: apps/widgetbook
+
+      - run: flutter build web
+        working-directory: apps/widgetbook
 
   # ---------------------------------------------------------------------------------------
   # `pnpm init-ds <name>` runs once per project, which means in normal use it is never exercised

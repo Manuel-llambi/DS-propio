@@ -6,7 +6,8 @@
  *   @ds/…          -> @<name>/…        package scope
  *   --ds-…         -> --<name>-…       CSS custom properties
  *   data-ds-…      -> data-<name>-…    component anatomy attributes
- *   ds_tokens      -> <name>_tokens    the Dart token package, and any file named after it
+ *   ds_tokens, …   -> <name>_tokens, … the Dart packages (ds_tokens, ds_ui) and every snake-case
+ *                                      Dart name and file name that carries the brand (ds_button)
  *   DsColors, …    -> <Name>Colors, …  the Dart class prefix, in .dart and .md files only
  *   ds.config.json                     the identity itself
  *
@@ -86,7 +87,7 @@ if (!/^[a-z][a-z0-9]*$/.test(name)) {
   fatal(
     `"${name}" is not usable as a prefix.\n\n` +
       'It becomes an npm scope, a CSS custom-property namespace, a data-attribute prefix and a Dart\n' +
-      'package name (<name>_tokens) and class prefix, so it\n' +
+      'package name (<name>_tokens, <name>_ui) and class prefix, so it\n' +
       'must be lowercase letters and digits, starting with a letter. No dashes: a dash would make\n' +
       '--<name>-color-fill- ambiguous about where the prefix ends.',
   );
@@ -111,17 +112,19 @@ if (!check && from !== 'ds') {
 // There is deliberately NO blanket `ds-` rule: `.claude/skills/` holds `ds-decide`, which is agent
 // tooling rather than the brand, and renaming it would break the name it is invoked by.
 //
-// The Dart package (ADR 0013, rule 9) carries the brand twice: its package name, `<name>_tokens`,
-// which is also the name of its entry file, and the class prefix, `<Name>Colors`, `_<Name>Primitives`.
+// The Dart packages carry the brand twice. In snake case: the package names, `<name>_tokens`
+// (ADR 0013, rule 9) and `<name>_ui` (ADR 0015, rule 8), and the files named after the brand, such as
+// each package's entry file and `<name>_button.dart`; a file whose name carries it is moved too. In
+// PascalCase: the class prefix, `<Name>Colors`, `_<Name>Primitives`, `<Name>Button`.
 // The class-prefix rule is limited to .dart and .md, because a capitalised two-letter prefix also
 // occurs by chance inside hashes and words in other files.
 const pascal = (s) => s.charAt(0).toUpperCase() + s.slice(1);
-const DART_PACKAGE = new RegExp(`(?<![A-Za-z0-9_])${from}_tokens(?![A-Za-z0-9_])`, 'g');
+const DART_PACKAGE = new RegExp(`(?<![A-Za-z0-9_])${from}_(?=[a-z])`, 'g');
 const RULES = [
   [new RegExp(`data-${from}-`, 'g'), `data-${name}-`],
   [new RegExp(`@${from}/`, 'g'), `@${name}/`],
   [new RegExp(`--${from}-`, 'g'), `--${name}-`],
-  [DART_PACKAGE, `${name}_tokens`],
+  [DART_PACKAGE, `${name}_`],
   [new RegExp(`(?<![A-Za-z0-9])${pascal(from)}(?=[A-Z])`, 'g'), pascal(name), ['.dart', '.md']],
 ];
 const appliesTo = (file, only) => !only || only.includes(file.slice(file.lastIndexOf('.')));
@@ -155,8 +158,8 @@ for (const file of walk(REPO_ROOT)) {
   const before = readFileSync(file, 'utf8');
   let after = before;
   for (const [re, to] of rules) after = after.replace(re, to);
-  // A file named after the Dart package (its entry file) moves with it.
-  const renamedTo = basename(rel).replace(DART_PACKAGE, `${name}_tokens`);
+  // A file named after the brand in snake case (a package's entry file, a widget) moves with it.
+  const renamedTo = basename(rel).replace(DART_PACKAGE, `${name}_`);
   const target = renamedTo === basename(rel) ? rel : `${dirname(rel)}/${renamedTo}`;
   if (after !== before || target !== rel) {
     const hits =

@@ -599,7 +599,8 @@ const camel = (segments) =>
   words(segments)
     .map((w, i) => (i === 0 ? lowerFirst(w) : upperFirst(w)))
     .join('');
-const pascal = (segments) => words(segments).map(upperFirst).join('');
+/** PascalCase of path segments: the class prefix from a name, a class name from a collection. */
+export const pascal = (segments) => words(segments).map(upperFirst).join('');
 
 /**
  * The member name of a token: camelCase of its path below the collection. A name that would start
@@ -611,9 +612,12 @@ export function dartMemberName(path) {
   return /^[0-9]/.test(name) ? lowerFirst(collection.charAt(0)) + name : name;
 }
 
-/** The Dart package name for a design-system name: `<name>_tokens`, hyphens as underscores. */
-export function dartPackageName(name) {
-  const pkg = `${String(name).replace(/-/g, '_')}_tokens`;
+/**
+ * The Dart package name for a design-system name: `<name>_tokens`, hyphens as underscores. The
+ * widget package (ADR 0015) passes `ui` as the suffix and gets `<name>_ui` by the same rule.
+ */
+export function dartPackageName(name, suffix = 'tokens') {
+  const pkg = `${String(name).replace(/-/g, '_')}_${suffix}`;
   return /^[a-z][a-z0-9_]*$/.test(pkg) && !DART_RESERVED.has(pkg) ? pkg : null;
 }
 
@@ -1009,6 +1013,22 @@ export function buildTokensDart({ resolverPath, name }) {
 
   const counts = { roles: roles.size, primitives: groups.get(PRIMITIVES)?.members.size ?? 0 };
   for (const k of collectionKeys) counts[groups.get(k).className] = groups.get(k).members.size;
+
+  // The public Dart name of every token a consumer can reach, for other generators (the widget style
+  // tests, ADR 0015 rule 6) so they never re-derive a name. A role is a field of the colours class,
+  // read from an instance; a set token is a static constant. Primitives are private and absent.
+  // `themes` are the instances of the colours class, in resolver order.
+  const symbols = {
+    colorsClass,
+    themes: instances.map((i) => camel([i.context])),
+    roles: {},
+    constants: {},
+  };
+  for (const key of [...roles.keys()].sort(byCodePoint)) symbols.roles[key] = roles.get(key);
+  for (const key of [...exprOf.keys()].sort(byCodePoint)) {
+    if (!exprOf.get(key).startsWith(`${primitivesClass}.`))
+      symbols.constants[key] = exprOf.get(key);
+  }
   return {
     packageName,
     files: {
@@ -1016,6 +1036,7 @@ export function buildTokensDart({ resolverPath, name }) {
       'lib/src/tokens.g.dart': out.join('\n').replace(/\n+$/, '\n'),
     },
     counts,
+    symbols,
   };
 }
 

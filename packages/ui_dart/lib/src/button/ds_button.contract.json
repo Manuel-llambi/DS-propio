@@ -1,0 +1,32 @@
+{
+  "_doc": "Hand-written. Sorts every cell of Button.style.json for DsButton (ADR 0015, rule 6): implemented cells get a generated test, notApplicable cells a written reason. Cell identities are part, >slot and [conditions], as scripts/dart-style-tests.mjs prints them. `pnpm dart-style-tests:check` fails when a cell is missing here or no longer exists.",
+  "module": "button",
+  "component": "Button",
+  "implemented": {
+    "root": {},
+    "root[size=sm]": {},
+    "root[size=md]": {},
+    "root[size=lg]": {},
+    "root>icon[size=sm]": {},
+    "root>icon[size=md]": {},
+    "root>icon[size=lg]": {},
+    "root[variant=primary]": {},
+    "root[variant=secondary]": {},
+    "root[variant=outline]": {},
+    "root[variant=ghost]": {},
+    "root[variant=danger]": {},
+    "root[exceptState=disabled,pointerOnly,state=hover,variant=primary]": {},
+    "root[exceptState=disabled,pointerOnly,state=hover,variant=secondary]": {},
+    "root[exceptState=disabled,pointerOnly,state=hover,variant=outline]": {},
+    "root[exceptState=disabled,pointerOnly,state=hover,variant=ghost]": {},
+    "root[exceptState=disabled,pointerOnly,state=hover,variant=danger]": {},
+    "root[exceptState=disabled,state=active,variant=primary]": {},
+    "root[exceptState=disabled,state=active,variant=secondary]": {},
+    "root[exceptState=disabled,state=active,variant=outline]": {},
+    "root[exceptState=disabled,state=active,variant=ghost]": {},
+    "root[exceptState=disabled,state=active,variant=danger]": {},
+    "root[state=focus-visible]": {},
+    "root[state=disabled]": {}
+  },
+  "notApplicable": {}
+}

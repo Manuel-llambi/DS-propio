@@ -1,0 +1,24 @@
+# Hand-written. The widgets are hand-written too; only test/**/*.g.dart is generated, by
+# scripts/dart-style-tests.mjs.
+name: ds_ui
+description: Flutter widgets that mirror the components of the React library, styled from the tokens.
+# Versioning is not decided (ADR 0015, rule 9); 0.0.0 marks "no release yet", not a scheme.
+version: 0.0.0
+publish_to: none
+
+environment:
+  # Same constraint as the token package: material_ui needs Dart 3.13 and Flutter 3.47 or later.
+  sdk: ^3.13.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  # The behaviour layer (ADR 0015, rule 3): focus, keyboard, gestures, semantics.
+  material_ui: ^1.1.0
+  # The only source of style (ADR 0015, rule 4).
+  ds_tokens:
+    path: ../tokens_dart
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
