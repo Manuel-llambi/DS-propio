@@ -59,6 +59,8 @@ system start at **0007**.
 | [0012](./0012-textarea-is-its-own-module-over-a-native-textarea-not-an-input-axis.md)                   | `TextArea` es un módulo propio sobre un `<textarea>` nativo, no un eje de `Input`                                         | Draft    |
 | [0013](./0013-tokens-also-build-to-a-dart-package-for-ui-components.md)                                 | Los tokens también se compilan en un paquete Dart, generado y versionado, que solo alimenta componentes de UI             | Accepted |
 | [0014](./0014-each-component-style-is-extracted-from-its-css-module-to-a-generated-contract.md)         | El estilo de cada componente se extrae de su CSS Module a un contrato generado, uno por componente                        | Accepted |
+| [0015](./0015-flutter-widgets-live-in-this-repo-as-a-dart-package-beside-the-tokens.md)                 | Los widgets de Flutter viven en este repositorio, como un paquete Dart junto al de tokens                                 | Draft    |
+| [0016](./0016-flutter-widgets-are-reviewed-in-a-widgetbook-app.md)                                      | Los widgets de Flutter se revisan en una app de Widgetbook                                                                | Draft    |
 
 <!-- adr-index:end -->
 
