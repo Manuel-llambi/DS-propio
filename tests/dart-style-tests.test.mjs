@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeAll, afterAll } from 'vitest';
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -13,6 +13,10 @@ const P = pascal([name]);
 const BUTTON_MANIFEST = join(
   REPO_ROOT,
   `packages/ui_dart/lib/src/button/${name}_button.contract.json`,
+);
+const INPUT_MANIFEST = join(
+  REPO_ROOT,
+  `packages/ui_dart/lib/src/input/${name}_input.contract.json`,
 );
 const { symbols } = buildTokensDart({ resolverPath: DEFAULTS.resolver, name });
 const committed = () => JSON.parse(readFileSync(BUTTON_MANIFEST, 'utf8'));
@@ -60,6 +64,28 @@ describe('cell identities', () => {
       'root',
       'root>icon[size=lg]',
       'root[exceptState=disabled,pointerOnly,state=hover,variant=primary]',
+    ]);
+  });
+
+  it('name the state of a child part as part:states, with ! for an excepted state', () => {
+    expect(
+      cellIds([
+        { part: 'root', when: { childState: { part: 'input', state: ['invalid'] } }, order: 0 },
+        {
+          part: 'root',
+          when: {
+            state: ['hover'],
+            exceptChildState: { part: 'input', state: ['disabled'] },
+            pointerOnly: true,
+          },
+          order: 1,
+        },
+        { part: 'root', when: { childState: { exceptState: ['disabled'] } }, order: 2 },
+      ]),
+    ).toEqual([
+      'root[childState=input:invalid]',
+      'root[exceptChildState=input:disabled,pointerOnly,state=hover]',
+      'root[childState=*:!disabled]',
     ]);
   });
 
@@ -140,5 +166,87 @@ describe('the generated tests', () => {
       .split("states: const {'disabled', 'hover'},")[1]
       .split('dispose')[0];
     expect(disabledHover).toContain('styleValue(colors.brandDefault)');
+  });
+});
+
+describe('a widget whose cells read a child part (Input)', () => {
+  const text = () => generateFor(INPUT_MANIFEST, { name, symbols }).text;
+  const testOf = (id) => text().split(`testWidgets('${id}'`)[1].split('testWidgets(')[0];
+
+  it('drive a state of the child part as a state of the widget', () => {
+    expect(testOf('root[childState=input:invalid]')).toContain("states: const {'invalid'},");
+    const hover = testOf('root[exceptChildState=input:disabled,pointerOnly,state=hover]');
+    // exceptChildState switches the cell off like exceptState: disabled keeps the rest border.
+    const disabledHover = hover.split("states: const {'disabled', 'hover'},")[1];
+    expect(disabledHover).toContain('styleValue(colors.borderDefault)');
+  });
+
+  it('name a part other than root in the read', () => {
+    expect(testOf('icon')).toContain("h.read('color', part: 'icon')");
+    expect(testOf('input>placeholder')).toContain(
+      "h.read('color', part: 'input', slot: 'placeholder')",
+    );
+    expect(testOf('root')).not.toContain('part:');
+  });
+
+  it('read an inset ring as its shape, width and colour', () => {
+    const focus = testOf('root[childState=input:focus-visible]');
+    expect(focus).toContain("expect(h.read('boxShadow.shape'), styleValue('inset-ring'));");
+    expect(focus).toContain(`expect(h.read('boxShadow.width'), styleValue(${P}BorderWidth.b1));`);
+    expect(focus).toContain("expect(h.read('boxShadow.color'), styleValue(colors.borderFocus));");
+  });
+
+  it('read `none` as a border style only on a style property', () => {
+    expect(testOf('input')).toContain('styleValue(BorderStyle.none)');
+    const problems = (() => {
+      const manifest = JSON.parse(readFileSync(INPUT_MANIFEST, 'utf8'));
+      const style = join(dir, 'input', 'Input.style.json');
+      const contract = JSON.parse(
+        readFileSync(join(REPO_ROOT, 'packages/react/src/input/Input.style.json'), 'utf8'),
+      );
+      contract.cells[0].props.gap = { keyword: 'none' };
+      mkdirSync(dirname(style), { recursive: true });
+      writeFileSync(style, JSON.stringify(contract));
+      copyFileSync(
+        join(REPO_ROOT, 'packages/react/src/input/Input.props.json'),
+        join(dir, 'input', 'Input.props.json'),
+      );
+      const file = join(dir, 'input.contract.json');
+      writeFileSync(file, JSON.stringify(manifest));
+      try {
+        generateFor(file, { name, symbols, reactSrc: dir });
+        return [];
+      } catch (error) {
+        return error.problems;
+      }
+    })();
+    expect(problems.join('\n')).toContain('root: gap: {"keyword":"none"} has no Dart equivalent');
+  });
+
+  it('split an expectation wider than 80 columns, as dart format does', () => {
+    expect(testOf('input')).toContain(
+      [
+        '      expect(',
+        "        h.read('backgroundColor', part: 'input'),",
+        '        styleValue(const Color(0x00000000)),',
+        '      );',
+      ].join('\n'),
+    );
+  });
+
+  it('lay out the same whatever the brand, so a renamed file stays generated', () => {
+    const other = 'longerbrandname';
+    const otherSymbols = buildTokensDart({ resolverPath: DEFAULTS.resolver, name: other }).symbols;
+    const rename = (t) =>
+      t
+        .replace(new RegExp(`(?<![A-Za-z0-9_])${name}_(?=[a-z])`, 'g'), `${other}_`)
+        .replace(new RegExp(`(?<![A-Za-z0-9])${P}(?=[A-Z])`, 'g'), pascal([other]));
+    for (const manifest of [BUTTON_MANIFEST, INPUT_MANIFEST]) {
+      const mine = generateFor(manifest, { name, symbols }).text;
+      const theirs = generateFor(manifest, { name: other, symbols: otherSymbols }).text;
+      // The header names the manifest's path, which only `pnpm init-ds` moves; the rest must match.
+      const body = (t) => t.split('\n').slice(2).join('\n');
+      expect(body(theirs)).toBe(body(rename(mine)));
+    }
   });
 });

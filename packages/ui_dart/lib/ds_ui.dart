@@ -3,3 +3,4 @@
 library;
 
 export 'src/button/ds_button.dart';
+export 'src/input/ds_input.dart';

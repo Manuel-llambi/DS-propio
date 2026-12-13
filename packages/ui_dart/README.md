@@ -12,23 +12,29 @@ The widgets are reviewed in the Widgetbook app, [`apps/widgetbook/`](../../apps/
 
 ## What is here
 
-| Path                                       | Written by                              | What it is                                                                     |
-| ------------------------------------------ | --------------------------------------- | ------------------------------------------------------------------------------ |
-| `lib/ds_ui.dart`                           | hand                                    | The entry library, named after the package; it exports every widget            |
-| `lib/src/button/`                          | hand                                    | `DsButton`, and its manifest `ds_button.contract.json`                         |
-| `test/button/ds_button_test.dart`          | hand                                    | The API and behaviour: props and defaults, taps, keyboard, semantics, focus    |
-| `test/button/ds_button_style_harness.dart` | hand                                    | How the style tests drive a state and read a CSS property from the widget tree |
-| `test/button/*_style_generated_test.dart`  | `pnpm dart-style-tests` — **generated** | One test per implemented cell of `Button.style.json`                           |
-| `pubspec.yaml`                             | hand                                    | Package name, SDK constraint, dependencies                                     |
+| Path                                        | Written by                              | What it is                                                                     |
+| ------------------------------------------- | --------------------------------------- | ------------------------------------------------------------------------------ |
+| `lib/ds_ui.dart`                            | hand                                    | The entry library, named after the package; it exports every widget            |
+| `lib/src/<module>/`                         | hand                                    | One widget, `DsButton` or `DsInput`, and its manifest `<widget>.contract.json` |
+| `test/<module>/<widget>_test.dart`          | hand                                    | The API and behaviour: props and defaults, input, keyboard, semantics, focus   |
+| `test/<module>/<widget>_style_harness.dart` | hand                                    | How the style tests drive a state and read a CSS property from the widget tree |
+| `test/<module>/*_style_generated_test.dart` | `pnpm dart-style-tests` — **generated** | One test per implemented cell of the module's `<Name>.style.json`              |
+| `pubspec.yaml`                              | hand                                    | Package name, SDK constraint, dependencies                                     |
 
 One folder per widget, named after the React module it mirrors (`button/` for
-`packages/react/src/button/`), in `lib/src/` and in `test/`.
+`packages/react/src/button/`, `input/` for `packages/react/src/input/`), in `lib/src/` and in
+`test/`.
+
+`DsInput`'s `invalid` is not a prop of `Input.props.json`: on the web, Base UI sets `data-invalid` on
+the input from a Field. The widget has no Field, so the state the contract styles
+(`root[childState=input:invalid]`) arrives as a prop, as `enabled` stands for `data-disabled`.
 
 ## The widgets
 
-| Widget     | Mirrors                                                  | Own props                                                                  |
-| ---------- | -------------------------------------------------------- | -------------------------------------------------------------------------- |
-| `DsButton` | [`Button`](../react/src/button/Button.ts) of `@ds/react` | `variant`, `size`; plus `child`, `onPressed` (null disables it) and `icon` |
+| Widget     | Mirrors                                                  | Own props                                                                       |
+| ---------- | -------------------------------------------------------- | ------------------------------------------------------------------------------- |
+| `DsButton` | [`Button`](../react/src/button/Button.ts) of `@ds/react` | `variant`, `size`; plus `child`, `onPressed` (null disables it) and `icon`      |
+| `DsInput`  | [`Input`](../react/src/input/Input.ts) of `@ds/react`    | `leadingIcon`; plus `controller`, `hintText`, `onChanged`, `enabled`, `invalid` |
 
 A widget is added **only when a screen report needs it** (ADR 0015, rule 5), not to match the React
 library one for one. A component that exists in React and not here is expected, not a gap to fill
@@ -47,8 +53,10 @@ module it mirrors (`module`, `component`) and sorting **every** cell of that mod
 `pnpm dart-style-tests` reads the manifests and writes one test file per widget, with one
 `testWidgets` per implemented cell. Each test pumps the widget with the cell's variant and size,
 drives its state (hover with a mouse, pressed with a held press, focus with the keyboard, disabled
-with `onPressed: null`) through the hand-written harness, and asserts each property against the
-token's Dart name; a colour is checked under every theme. Where a later or more specific cell
+and invalid through the widget's props) through the hand-written harness, and asserts each property
+against the token's Dart name; a colour is checked under every theme. A state of a child part
+(`childState`, the CSS `:has()`) is driven as a state of the widget, and a cell of a part other
+than `root` is read with that part's name. Where a later or more specific cell
 overrides a property, the test asserts it only where this cell wins, as the CSS cascade does.
 
 `pnpm dart-style-tests:check` fails, locally and in CI, when a committed test differs from what the

@@ -23,6 +23,10 @@
  * which drives a state and reads a CSS property from the rendered tree. This script decides WHICH
  * value each cell expects; the harness decides HOW a property is observed.
  *
+ * STATES. A widget is driven as one unit, so a state of a child part (`childState`, the CSS
+ * `:has(> .input:focus-visible)`) is a state of the widget, and `exceptChildState` is `exceptState`.
+ * A cell of a part other than `root` is read with `part:`; `root` is the widget itself.
+ *
  * WHICH VALUE A CELL EXPECTS. A cell does not hold the final value of its properties: a later or
  * more specific cell can override one (the cascade, which `order` and `specificity` record). For
  * every combination of the axes the cell leaves open, the test asserts each property only where
@@ -32,8 +36,10 @@
  * VALUES. A token becomes its public Dart name, from the token build itself (`symbols` of
  * buildTokensDart): a colour role is read from the theme instance under test, so every colour
  * cell runs once per theme; any other token is a constant. A keyword becomes its literal: `0` is
- * 0.0, `transparent` is a colour with every channel 0, `solid` is BorderStyle.solid. Any other value
- * fails, unless the manifest marks the property not applicable.
+ * 0.0, `transparent` is a colour with every channel 0, `solid` is BorderStyle.solid, and `none` on a
+ * `*Style` property is BorderStyle.none. An `inset-ring` is read as three values, `<prop>.shape`,
+ * `<prop>.width` and `<prop>.color`. Any other value fails, unless the manifest marks the property
+ * not applicable.
  *
  * DETERMINISM. Manifests are found by a sorted walk, cells keep their contract order, and nothing
  * machine-specific is written. Names come from /ds.config.json, so `pnpm init-ds` and this script
@@ -69,9 +75,15 @@ export class DartStyleTestError extends Error {
 }
 
 /** The `when` keys a generated test knows how to drive; any other key is not drivable. */
-const STATE_KEYS = new Set(['state', 'exceptState', 'pointerOnly']);
+const STATE_KEYS = new Set([
+  'state',
+  'exceptState',
+  'childState',
+  'exceptChildState',
+  'pointerOnly',
+]);
 /** The states a harness drives, by their contract names. */
-const DRIVABLE_STATES = new Set(['active', 'disabled', 'focus-visible', 'hover']);
+const DRIVABLE_STATES = new Set(['active', 'disabled', 'focus-visible', 'hover', 'invalid']);
 
 /** Keyword values, as the Dart literal a harness returns for them. */
 const KEYWORDS = {
@@ -79,6 +91,31 @@ const KEYWORDS = {
   transparent: 'const Color(0x00000000)',
   solid: 'BorderStyle.solid',
 };
+
+/** The Dart literal of a keyword for one property, or null. `none` is a style only on `*Style`. */
+function keywordLiteral(keyword, prop) {
+  if (keyword === 'none') return /Style$/.test(prop) ? 'BorderStyle.none' : null;
+  return Object.hasOwn(KEYWORDS, keyword) ? KEYWORDS[keyword] : null;
+}
+
+/**
+ * The states a cell needs and the states that switch it off, with the child part's states folded
+ * into the widget's (see STATES above). `unsupported` names a condition that cannot be folded.
+ */
+function stateSets(when = {}) {
+  const required = [...(when.state ?? []), ...(when.childState?.state ?? [])];
+  const excluded = [...(when.exceptState ?? []), ...(when.exceptChildState?.state ?? [])];
+  const unsupported = [];
+  if (when.childState?.exceptState) unsupported.push('childState.exceptState');
+  if (when.exceptChildState?.exceptState) unsupported.push('exceptChildState.exceptState');
+  return { required: [...new Set(required)], excluded: [...new Set(excluded)], unsupported };
+}
+
+/** A child-state condition in a cell identity: `input:invalid`, `input:!disabled`, `*:hover`. */
+function childStateId(v) {
+  const states = [...(v.state ?? []), ...(v.exceptState ?? []).map((s) => `!${s}`)];
+  return `${v.part ?? '*'}:${states.join('+')}`;
+}
 
 /**
  * A cell's identity in a manifest: part, slot and conditions, which together say what the CSS
@@ -93,6 +130,8 @@ export function cellIds(cells) {
       const v = c.when[k];
       if (v === true) return k;
       if (Array.isArray(v)) return `${k}=${v.join('+')}`;
+      if (v && typeof v === 'object' && ('state' in v || 'exceptState' in v))
+        return `${k}=${childStateId(v)}`;
       if (v && typeof v === 'object') return `${k}=${JSON.stringify(v)}`;
       return `${k}=${v}`;
     });
@@ -130,8 +169,9 @@ function matches(cell, part, slot, config) {
     if (!(k in config.axes)) return false; // a condition the test cannot set never matches
     if (config.axes[k] !== v) return false;
   }
-  if ((when.state ?? []).some((s) => !config.states.includes(s))) return false;
-  if ((when.exceptState ?? []).some((s) => config.states.includes(s))) return false;
+  const { required, excluded } = stateSets(when);
+  if (required.some((s) => !config.states.includes(s))) return false;
+  if (excluded.some((s) => config.states.includes(s))) return false;
   return true;
 }
 
@@ -222,17 +262,29 @@ export function generateFor(manifestPath, { name, symbols, reactSrc = REACT_SRC 
 
   // Color and BorderStyle, for keyword literals, come from Flutter's painting library.
   let usesPainting = false;
+  // A list of `{ read, expr, themed }`, one per value the harness reads, or null.
   const valueOf = (value, id, prop) => {
     if ('token' in value) {
       const key = value.token;
-      if (key in symbols.roles) return { expr: `colors.${symbols.roles[key]}`, themed: true };
-      if (key in symbols.constants) return { expr: symbols.constants[key], themed: false };
+      if (key in symbols.roles)
+        return [{ read: prop, expr: `colors.${symbols.roles[key]}`, themed: true }];
+      if (key in symbols.constants)
+        return [{ read: prop, expr: symbols.constants[key], themed: false }];
       problems.push(`${where}: ${id}: ${prop}: token ${key} has no public Dart name`);
       return null;
     }
-    if ('keyword' in value && value.keyword in KEYWORDS) {
-      if (value.keyword !== '0') usesPainting = true;
-      return { expr: KEYWORDS[value.keyword], themed: false };
+    if ('keyword' in value) {
+      const literal = keywordLiteral(value.keyword, prop);
+      if (literal !== null) {
+        if (value.keyword !== '0') usesPainting = true;
+        return [{ read: prop, expr: literal, themed: false }];
+      }
+    }
+    if (value.shape === 'inset-ring') {
+      const width = valueOf(value.width, id, `${prop}.width`);
+      const color = valueOf(value.color, id, `${prop}.color`);
+      if (!width || !color) return null;
+      return [{ read: `${prop}.shape`, expr: "'inset-ring'", themed: false }, ...width, ...color];
     }
     problems.push(
       `${where}: ${id}: ${prop}: ${JSON.stringify(value)} has no Dart equivalent here; ` +
@@ -259,8 +311,11 @@ export function generateFor(manifestPath, { name, symbols, reactSrc = REACT_SRC 
       if (!STATE_KEYS.has(k) && !axisSet.has(k))
         problems.push(`${where}: ${id}: the condition ${k} cannot be driven by a test`);
     }
-    const states = [...(when.state ?? [])].sort(cmp);
-    const except = [...(when.exceptState ?? [])].sort(cmp);
+    const sets = stateSets(when);
+    for (const u of sets.unsupported)
+      problems.push(`${where}: ${id}: the condition ${u} cannot be driven by a test`);
+    const states = [...sets.required].sort(cmp);
+    const except = [...sets.excluded].sort(cmp);
     for (const s of [...states, ...except]) {
       if (!DRIVABLE_STATES.has(s))
         problems.push(`${where}: ${id}: the state ${s} cannot be driven`);
@@ -283,11 +338,16 @@ export function generateFor(manifestPath, { name, symbols, reactSrc = REACT_SRC 
         const w = winner(cells, cell.part, cell.slot, prop, config);
         const expected = assertFor(w);
         if (!expected) continue;
-        const v = valueOf(expected.props[prop], id, prop);
-        if (!v) continue;
+        const values = valueOf(expected.props[prop], id, prop);
+        if (!values) continue;
         if (expected === cell) won.add(prop);
-        const slot = cell.slot ? `, slot: '${cell.slot}'` : '';
-        expects.push({ line: `expect(h.read('${prop}'${slot}), styleValue(${v.expr}));`, ...v });
+        // `root` is the widget itself; any other part is named.
+        const partArg = cell.part === 'root' ? '' : `, part: '${cell.part}'`;
+        const slotArg = cell.slot ? `, slot: '${cell.slot}'` : '';
+        for (const v of values) {
+          const args = [`h.read('${v.read}'${partArg}${slotArg})`, `styleValue(${v.expr})`];
+          expects.push({ args, ...v });
+        }
       }
       if (expects.length) blocks.push({ axesValues, states: configStates, expects });
     };
@@ -312,9 +372,22 @@ export function generateFor(manifestPath, { name, symbols, reactSrc = REACT_SRC 
 
   // ---- print ----
   // Laid out as `dart format` lays it out at 80 columns, without running Dart: this check runs
-  // where only Node is installed. Only the test head is laid out by width, and it holds a cell's
-  // identity and no brand name, so renaming the brand never changes the layout.
+  // where only Node is installed. Only the test head and each expectation are laid out by
+  // width. The head holds a cell's identity and no brand name; an expectation is measured as if the
+  // brand were the template's, so renaming the brand never changes the layout.
   const WIDTH = 80;
+  const brand = new RegExp(`(?<![A-Za-z0-9])${prefix}(?=[A-Z])`, 'g');
+  const measured = (line) => line.replace(brand, 'Ds').length;
+  const expectLines = (n, [read, value]) => {
+    const one = `expect(${read}, ${value});`;
+    if (n + measured(one) <= WIDTH) return [one];
+    return ['expect(', `  ${read},`, `  ${value},`, ');'];
+  };
+  const pumpLines = (n, args) => {
+    const one = `final h = await ${harness}.pump(${args.join(', ')});`;
+    if (n + measured(one) <= WIDTH) return [one];
+    return [`final h = await ${harness}.pump(`, ...args.map((a) => `  ${a},`), ');'];
+  };
   const out = [];
   out.push(
     `// GENERATED by scripts/dart-style-tests.mjs from ${rel(stylePath)}`,
@@ -322,7 +395,8 @@ export function generateFor(manifestPath, { name, symbols, reactSrc = REACT_SRC 
     '// Change the CSS Module or the manifest and run `pnpm dart-style-tests`.',
     '',
     `import 'package:${tokensPkg}/${tokensPkg}.dart';`,
-    `import 'package:${uiPkg}/${uiPkg}.dart';`,
+    // The widget's library is needed only for its axis enums; the harness imports the widget.
+    ...(axes.length ? [`import 'package:${uiPkg}/${uiPkg}.dart';`] : []),
     ...(usesPainting ? ["import 'package:flutter/painting.dart';"] : []),
     "import 'package:flutter_test/flutter_test.dart';",
     '',
@@ -350,25 +424,28 @@ export function generateFor(manifestPath, { name, symbols, reactSrc = REACT_SRC 
         ...axes.map(([axis]) => `${axis}: ${enumOf(axis)}.${b.axesValues[axis]}`),
       ];
       if (b.states.length) args.push(`states: const {${b.states.map((s) => `'${s}'`).join(', ')}}`);
-      body.push(`  final h = await ${harness}.pump(`);
-      for (const a of args) body.push(`    ${a},`);
-      body.push('  );');
-      for (const e of b.expects) body.push(`  ${e.line}`);
+      body.push({ pump: args });
+      for (const e of b.expects) body.push({ expect: e.args });
       body.push('  await h.dispose();', '}');
     });
     if (ti > 0) out.push('');
     out.push(`  // ${component}.style.json, the cell at order ${t.order}.`);
     const head = `  testWidgets('${t.id}', (tester) async {`;
-    const indent = (n) => (l) => (l ? ' '.repeat(n) + l : l);
+    // A pump and an expectation sit two columns inside their block.
+    const indent = (n) => (l) => {
+      if (typeof l === 'string') return [l ? ' '.repeat(n) + l : l];
+      const lines = l.pump ? pumpLines(n + 2, l.pump) : expectLines(n + 2, l.expect);
+      return lines.map((x) => ' '.repeat(n + 2) + x);
+    };
     if (head.length <= WIDTH) {
-      out.push(head, ...body.map(indent(4)), '  });');
+      out.push(head, ...body.flatMap(indent(4)), '  });');
     } else if (`  testWidgets('${t.id}', (`.length <= WIDTH) {
       // The formatter splits the parameter list before it splits the arguments.
       out.push(`  testWidgets('${t.id}', (`, '    tester,', '  ) async {');
-      out.push(...body.map(indent(4)), '  });');
+      out.push(...body.flatMap(indent(4)), '  });');
     } else {
       out.push('  testWidgets(', `    '${t.id}',`, '    (tester) async {');
-      out.push(...body.map(indent(6)), '    },', '  );');
+      out.push(...body.flatMap(indent(6)), '    },', '  );');
     }
   });
   out.push('}', '');
