@@ -1,5 +1,6 @@
 // PostToolUse hook (Bash): after `gh pr create` succeeds, tell Claude to start the
-// ds-change PR watch (step 5 of .claude/skills/ds-change/SKILL.md) right away.
+// PR watch right away: the ds-change watch (step 5 of .claude/skills/ds-change/SKILL.md) and, for a
+// ds_ui widget, the ds-connect-app run after the merge (.claude/skills/ds-connect-app/SKILL.md).
 // Prints nothing for any other command.
 
 let raw = '';
@@ -28,7 +29,10 @@ const context =
   `start the PR watch NOW, before ending this turn (ds-change step 5): a background Monitor ` +
   `with an until-loop polling \`gh pr view ${pr} --json state -q .state\` every 60 s, exiting on ` +
   `MERGED or CLOSED. On MERGED run ds-change step 6 (bridge check, pull main, sync Figma) and ` +
-  `step 7 (parity). Never merge it yourself. If the PR carries no ds-change, ignore this.`;
+  `step 7 (parity). If it adds or changes a widget in packages/ui_dart, start the same watch, and ` +
+  `on MERGED run the ds-connect-app skill (wire the widget into each consumer app where its ` +
+  `adoption table says, on a new app branch, without committing). Never merge it yourself. If the ` +
+  `PR carries neither, ignore this.`;
 
 process.stdout.write(
   JSON.stringify({

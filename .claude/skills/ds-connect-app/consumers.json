@@ -1,0 +1,10 @@
+{
+  "_doc": "Apps that consume ds_ui by path, relative to this repository's root, and where each keeps the table that says which piece uses which widget. Read by the ds-connect-app skill.",
+  "apps": [
+    {
+      "name": "Ciudad de habitos",
+      "path": "../Ciudad de habitos",
+      "adoptionTable": "context/design-system.md#adopción-de-ds_ui"
+    }
+  ]
+}

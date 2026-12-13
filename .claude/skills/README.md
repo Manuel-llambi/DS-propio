@@ -24,15 +24,16 @@ does not have is still a decision first.
 
 ## Index
 
-| Skill                                         | What it does                                                                                                              | Writes to                            |
-| --------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- | ------------------------------------ |
-| [`ds-change`](./ds-change/)                   | Runs the change cycle for a token or component: route, implement, PR to `main`, sync Figma after the merge, parity check. | `packages/`, Figma, `.figma/maps/`   |
-| [`ds-screen-report`](./ds-screen-report/)     | Mocks an app screen image with DS component instances in Figma, marks every gap, and routes the gaps to `ds-change`.      | Figma (`Reportes de pantallas`)      |
-| [`ds-decide`](./ds-decide/)                   | Turns a research report's open questions into Architecture Decision Records. Writes records, never code.                  | `docs/ADR/`                          |
-| [`ds-style-to-css`](./ds-style-to-css/)       | Before a style JSON becomes CSS, flags axes that need a prop Base UI does not have, and reports them in Figma in Spanish. | Figma, `packages/react/`             |
-| [`ds-figma-component`](./ds-figma-component/) | Generates a Figma component set from a component contract. **Not adapted yet.**                                           | Figma, `.figma/maps/components.json` |
-| [`ds-figma-document`](./ds-figma-document/)   | Lays out the page around a component set: title, description, labelled cell grid, extension tables. **Not adapted yet.**  | Figma, `.figma/maps/components.json` |
-| [`ds-figma-explain`](./ds-figma-explain/)     | Builds explanatory boards: node graphs, spec tables, annotated anatomy, flows. **Not adapted yet.**                       | Figma                                |
+| Skill                                         | What it does                                                                                                                   | Writes to                            |
+| --------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------ |
+| [`ds-change`](./ds-change/)                   | Runs the change cycle for a token or component: route, implement, PR to `main`, sync Figma after the merge, parity check.      | `packages/`, Figma, `.figma/maps/`   |
+| [`ds-connect-app`](./ds-connect-app/)         | After a `ds_ui` widget PR merges, wires the widget into each consumer app where that app's adoption table says. Never commits. | consumer apps (a new branch)         |
+| [`ds-screen-report`](./ds-screen-report/)     | Mocks an app screen image with DS component instances in Figma, marks every gap, and routes the gaps to `ds-change`.           | Figma (`Reportes de pantallas`)      |
+| [`ds-decide`](./ds-decide/)                   | Turns a research report's open questions into Architecture Decision Records. Writes records, never code.                       | `docs/ADR/`                          |
+| [`ds-style-to-css`](./ds-style-to-css/)       | Before a style JSON becomes CSS, flags axes that need a prop Base UI does not have, and reports them in Figma in Spanish.      | Figma, `packages/react/`             |
+| [`ds-figma-component`](./ds-figma-component/) | Generates a Figma component set from a component contract. **Not adapted yet.**                                                | Figma, `.figma/maps/components.json` |
+| [`ds-figma-document`](./ds-figma-document/)   | Lays out the page around a component set: title, description, labelled cell grid, extension tables. **Not adapted yet.**       | Figma, `.figma/maps/components.json` |
+| [`ds-figma-explain`](./ds-figma-explain/)     | Builds explanatory boards: node graphs, spec tables, annotated anatomy, flows. **Not adapted yet.**                            | Figma                                |
 
 ## The Figma skills are imported, not adapted
 
