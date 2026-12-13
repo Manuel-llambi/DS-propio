@@ -59,6 +59,11 @@ Widget _input(
         label: 'invalid',
         initialValue: invalid || defaults.invalid,
       ),
+      // Behaviour, not look: empty means no limit, as the widget's default.
+      maxLength: knobs.intOrNull.input(
+        label: 'max length',
+        initialValue: defaults.maxLength,
+      ),
     ),
   );
 }

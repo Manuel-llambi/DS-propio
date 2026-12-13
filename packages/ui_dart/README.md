@@ -29,12 +29,18 @@ One folder per widget, named after the React module it mirrors (`button/` for
 the input from a Field. The widget has no Field, so the state the contract styles
 (`root[childState=input:invalid]`) arrives as a prop, as `enabled` stands for `data-disabled`.
 
+`DsInput`'s `maxLength` mirrors the native `maxlength` attribute, which `Input`, a native `<input>`,
+accepts on the web. It is not in `Input.props.json` because the prop catalogue lists only the
+module's own props. Typing past it is blocked (Flutter counts grapheme clusters), and, as on the web,
+no counter is drawn and no space is kept for one. It is behaviour, not style: the style contract and
+the manifest do not mention it.
+
 ## The widgets
 
-| Widget     | Mirrors                                                  | Own props                                                                       |
-| ---------- | -------------------------------------------------------- | ------------------------------------------------------------------------------- |
-| `DsButton` | [`Button`](../react/src/button/Button.ts) of `@ds/react` | `variant`, `size`; plus `child`, `onPressed` (null disables it) and `icon`      |
-| `DsInput`  | [`Input`](../react/src/input/Input.ts) of `@ds/react`    | `leadingIcon`; plus `controller`, `hintText`, `onChanged`, `enabled`, `invalid` |
+| Widget     | Mirrors                                                  | Own props                                                                                    |
+| ---------- | -------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| `DsButton` | [`Button`](../react/src/button/Button.ts) of `@ds/react` | `variant`, `size`; plus `child`, `onPressed` (null disables it) and `icon`                   |
+| `DsInput`  | [`Input`](../react/src/input/Input.ts) of `@ds/react`    | `leadingIcon`; plus `controller`, `hintText`, `onChanged`, `enabled`, `invalid`, `maxLength` |
 
 A widget is added **only when a screen report needs it** (ADR 0015, rule 5), not to match the React
 library one for one. A component that exists in React and not here is expected, not a gap to fill

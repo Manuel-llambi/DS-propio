@@ -21,6 +21,7 @@ class DsInput extends StatefulWidget {
     this.onChanged,
     this.enabled = true,
     this.invalid = false,
+    this.maxLength,
   });
 
   /// Controls the text being edited; one is created when null.
@@ -44,6 +45,12 @@ class DsInput extends StatefulWidget {
   /// `data-invalid`, which a Field sets on the web.
   final bool invalid;
 
+  /// The most characters the value may hold, the native `maxlength`
+  /// attribute that React's `Input`, a native `<input>`, accepts. Typing past
+  /// it is blocked, counting grapheme clusters as Flutter does. No counter is
+  /// drawn and no space is kept for one. Null means no limit.
+  final int? maxLength;
+
   /// The box that draws the border and the background; tests read it.
   @visibleForTesting
   static const Key boxKey = ValueKey<String>('DsInput.box');
@@ -55,6 +62,13 @@ class DsInput extends StatefulWidget {
   @override
   State<DsInput> createState() => _DsInputState();
 }
+
+Widget? _noCounter(
+  BuildContext context, {
+  required int currentLength,
+  required int? maxLength,
+  required bool isFocused,
+}) => null;
 
 class _DsInputState extends State<DsInput> {
   bool _focused = false;
@@ -121,6 +135,10 @@ class _DsInputState extends State<DsInput> {
               controller: widget.controller,
               onChanged: widget.onChanged,
               enabled: enabled,
+              maxLength: widget.maxLength,
+              // `maxlength` draws nothing on the web: no counter, and no
+              // space below the field for one.
+              buildCounter: _noCounter,
               style: textStyle,
               // The caret is CSS's default, `currentColor`: the value's colour.
               cursorColor: colors.textDefault,
