@@ -106,4 +106,45 @@ void main() {
     await tester.pump();
     expect(ring(), isA<ShapeDecoration>());
   });
+
+  testWidgets('maxLength keeps at most that many characters', (tester) async {
+    final TextEditingController controller = TextEditingController();
+    addTearDown(controller.dispose);
+    await tester.pumpWidget(
+      _app(DsInput(controller: controller, maxLength: 5)),
+    );
+    await tester.tap(find.byType(TextField));
+    await tester.pump();
+    tester.testTextInput.enterText('hello world');
+    await tester.pump();
+    expect(controller.text, 'hello');
+    expect(controller.text.length, 5);
+  });
+
+  testWidgets('maxLength draws no counter and keeps the height', (
+    tester,
+  ) async {
+    await tester.pumpWidget(_app(const DsInput()));
+    final double fieldHeight = tester.getSize(find.byType(TextField)).height;
+
+    await tester.pumpWidget(_app(const DsInput(maxLength: 5)));
+    await tester.enterText(find.byType(TextField), 'abc');
+    await tester.pump();
+    expect(find.textContaining('/5'), findsNothing);
+    expect(tester.getSize(find.byType(TextField)).height, fieldHeight);
+    expect(tester.getSize(find.byKey(DsInput.boxKey)).height, DsSize.s36);
+  });
+
+  testWidgets('without maxLength the value has no limit', (tester) async {
+    final TextEditingController controller = TextEditingController();
+    addTearDown(controller.dispose);
+    await tester.pumpWidget(_app(DsInput(controller: controller)));
+    expect(const DsInput().maxLength, isNull);
+    final String long = 'a' * 500;
+    await tester.tap(find.byType(TextField));
+    await tester.pump();
+    tester.testTextInput.enterText(long);
+    await tester.pump();
+    expect(controller.text, long);
+  });
 }
