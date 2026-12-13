@@ -26,14 +26,15 @@ The app is never published (ADR 0016, rule 7); it runs locally.
 
 ## What lives where
 
-| Path            | What it is                                                                              |
-| --------------- | --------------------------------------------------------------------------------------- |
-| `lib/main.dart` | The Widgetbook: the directory of widgets, the theme addon and the alignment addon       |
-| `lib/button/`   | The use cases of `DsButton`                                                             |
-| `lib/input/`    | The use cases of `DsInput`                                                              |
-| `web/`          | The web entry `flutter create --platforms=web` wrote; the only platform the app targets |
-| `pubspec.yaml`  | `ds_ui` and `ds_tokens` by path, and `widgetbook`                                       |
-| `dev.mjs`       | The `pnpm dev:widgetbook` launcher                                                      |
+| Path             | What it is                                                                              |
+| ---------------- | --------------------------------------------------------------------------------------- |
+| `lib/main.dart`  | The Widgetbook: the directory of widgets, the theme addon and the alignment addon       |
+| `lib/button/`    | The use cases of `DsButton`                                                             |
+| `lib/input/`     | The use cases of `DsInput`                                                              |
+| `lib/text_area/` | The use cases of `DsTextArea`                                                           |
+| `web/`           | The web entry `flutter create --platforms=web` wrote; the only platform the app targets |
+| `pubspec.yaml`   | `ds_ui` and `ds_tokens` by path, and `widgetbook`                                       |
+| `dev.mjs`        | The `pnpm dev:widgetbook` launcher                                                      |
 
 Use cases live **here**, one folder per widget, never beside the widget: `packages/ui_dart/` must not
 depend on Widgetbook, because the app that consumes the widgets would inherit it (ADR 0016, rule 2).
@@ -44,11 +45,13 @@ A new widget arrives with its use cases in the same PR (rule 5).
 - **One use case per value of each axis** of its React props (rule 3). `DsButton` has
   `variant: primary` … `variant: danger` and `size: sm` … `size: lg`. `DsInput` has no axis: it
   has `default`, and one use case for each prop or state that changes its look, `leading icon`,
-  `disabled` and `invalid`.
+  `disabled` and `invalid`. `DsTextArea` has no axis and no own prop: `default`, `disabled` and
+  `invalid`.
 - **Knobs for every prop.** Each use case starts at its own value and the widget's defaults for the
   rest; the knobs change any of them. `DsButton` has `variant`, `size`, `label`, `disabled` (which
   sets `onPressed` to null) and `leading icon`; `DsInput` has `placeholder`, `leading icon`,
-  `disabled`, `invalid` and `width`, because it fills the width it is given.
+  `disabled`, `invalid`, `max length` and `width`, because it fills the width it is given; `DsTextArea`
+  has the same without `leading icon`.
 - **The theme addon** switches between the instances of `DsColors`, `light` and `dark` (rule 4). It
   registers the chosen one in `ThemeData.extensions`, as an app does, and paints the page in that
   theme's `bgDefault`.
