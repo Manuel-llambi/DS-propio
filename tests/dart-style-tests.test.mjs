@@ -18,6 +18,10 @@ const INPUT_MANIFEST = join(
   REPO_ROOT,
   `packages/ui_dart/lib/src/input/${name}_input.contract.json`,
 );
+const TEXT_AREA_MANIFEST = join(
+  REPO_ROOT,
+  `packages/ui_dart/lib/src/text_area/${name}_text_area.contract.json`,
+);
 const { symbols } = buildTokensDart({ resolverPath: DEFAULTS.resolver, name });
 const committed = () => JSON.parse(readFileSync(BUTTON_MANIFEST, 'utf8'));
 
@@ -241,12 +245,32 @@ describe('a widget whose cells read a child part (Input)', () => {
       t
         .replace(new RegExp(`(?<![A-Za-z0-9_])${name}_(?=[a-z])`, 'g'), `${other}_`)
         .replace(new RegExp(`(?<![A-Za-z0-9])${P}(?=[A-Z])`, 'g'), pascal([other]));
-    for (const manifest of [BUTTON_MANIFEST, INPUT_MANIFEST]) {
+    for (const manifest of [BUTTON_MANIFEST, INPUT_MANIFEST, TEXT_AREA_MANIFEST]) {
       const mine = generateFor(manifest, { name, symbols }).text;
       const theirs = generateFor(manifest, { name: other, symbols: otherSymbols }).text;
       // The header names the manifest's path, which only `pnpm init-ds` moves; the rest must match.
       const body = (t) => t.split('\n').slice(2).join('\n');
       expect(body(theirs)).toBe(body(rename(mine)));
     }
+  });
+});
+
+describe('a widget whose React module is kebab-case (TextArea)', () => {
+  const file = () => generateFor(TEXT_AREA_MANIFEST, { name, symbols });
+
+  it('write the test to the module folder in snake_case, as Dart names directories', () => {
+    const path = file().path.split(String.fromCharCode(92)).join('/');
+    expect(path).toMatch(
+      new RegExp(`/packages/ui_dart/test/text_area/${name}_text_area_style_generated_test\\.dart$`),
+    );
+    expect(file().text).toContain(`import '${name}_text_area_style_harness.dart';`);
+  });
+
+  it('name its only part, which is not root, in every read', () => {
+    const text = file().text;
+    expect(text).toContain(
+      `expect(h.read('minHeight', part: 'textarea'), styleValue(${P}Size.s80));`,
+    );
+    expect(text).not.toMatch(/h\.read\('[A-Za-z.]+'\)/);
   });
 });

@@ -18,7 +18,8 @@
  * failure: a widget can no longer ignore a cell by not mentioning it.
  *
  * WHAT IT WRITES
- *   packages/ui_dart/test/<module>/<widget>_style_generated_test.dart   one per manifest
+ *   packages/ui_dart/test/<module>/<widget>_style_generated_test.dart   one per manifest, with
+ *   the module's folder in snake_case (`text-area` -> `text_area`), as Dart names directories
  * Each test pumps the widget through a hand-written harness beside it, `<widget>_style_harness.dart`,
  * which drives a state and reads a CSS property from the rendered tree. This script decides WHICH
  * value each cell expects; the harness decides HOW a property is observed.
@@ -450,7 +451,8 @@ export function generateFor(manifestPath, { name, symbols, reactSrc = REACT_SRC 
   });
   out.push('}', '');
 
-  const path = join(UI_DIR, 'test', module, `${fileStem}${TEST_SUFFIX}`);
+  // Dart names directories in snake_case: the React module `text-area` is the folder `text_area`.
+  const path = join(UI_DIR, 'test', module.replace(/-/g, '_'), `${fileStem}${TEST_SUFFIX}`);
   return { path, text: out.join('\n'), tests: tests.length };
 }
 

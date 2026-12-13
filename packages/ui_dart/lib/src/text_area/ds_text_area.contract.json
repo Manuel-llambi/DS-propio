@@ -1,0 +1,19 @@
+{
+  "_doc": "Hand-written. Sorts every cell of TextArea.style.json for DsTextArea (ADR 0015, rule 6): implemented cells get a generated test, notApplicable cells a written reason. Cell identities are part, >slot and [conditions], as scripts/dart-style-tests.mjs prints them. `pnpm dart-style-tests:check` fails when a cell is missing here or no longer exists.",
+  "module": "text-area",
+  "component": "TextArea",
+  "implemented": {
+    "textarea": {
+      "notApplicable": {
+        "margin": "Resets the margin a browser gives a <textarea>. A Flutter widget has no margin of its own, so there is nothing to reset and nothing to observe.",
+        "width": "`100%` is a percentage of the container, not a token, and has no Dart literal to compare with. ds_text_area_test.dart checks that the box fills the width its parent gives it (ADR 0012, rule 9)."
+      }
+    },
+    "textarea>placeholder": {},
+    "textarea[exceptState=disabled,pointerOnly,state=hover]": {},
+    "textarea[state=invalid]": {},
+    "textarea[state=focus-visible]": {},
+    "textarea[state=disabled]": {}
+  },
+  "notApplicable": {}
+}

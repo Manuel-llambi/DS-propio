@@ -15,15 +15,15 @@ The widgets are reviewed in the Widgetbook app, [`apps/widgetbook/`](../../apps/
 | Path                                        | Written by                              | What it is                                                                     |
 | ------------------------------------------- | --------------------------------------- | ------------------------------------------------------------------------------ |
 | `lib/ds_ui.dart`                            | hand                                    | The entry library, named after the package; it exports every widget            |
-| `lib/src/<module>/`                         | hand                                    | One widget, `DsButton` or `DsInput`, and its manifest `<widget>.contract.json` |
+| `lib/src/<module>/`                         | hand                                    | One widget, such as `DsButton`, and its manifest `<widget>.contract.json`      |
 | `test/<module>/<widget>_test.dart`          | hand                                    | The API and behaviour: props and defaults, input, keyboard, semantics, focus   |
 | `test/<module>/<widget>_style_harness.dart` | hand                                    | How the style tests drive a state and read a CSS property from the widget tree |
 | `test/<module>/*_style_generated_test.dart` | `pnpm dart-style-tests` — **generated** | One test per implemented cell of the module's `<Name>.style.json`              |
 | `pubspec.yaml`                              | hand                                    | Package name, SDK constraint, dependencies                                     |
 
-One folder per widget, named after the React module it mirrors (`button/` for
-`packages/react/src/button/`, `input/` for `packages/react/src/input/`), in `lib/src/` and in
-`test/`.
+One folder per widget, named after the React module it mirrors in snake_case, as Dart names
+directories (`button/` for `packages/react/src/button/`, `text_area/` for
+`packages/react/src/text-area/`), in `lib/src/` and in `test/`.
 
 `DsInput`'s `invalid` is not a prop of `Input.props.json`: on the web, Base UI sets `data-invalid` on
 the input from a Field. The widget has no Field, so the state the contract styles
@@ -35,12 +35,21 @@ module's own props. Typing past it is blocked (Flutter counts grapheme clusters)
 no counter is drawn and no space is kept for one. It is behaviour, not style: the style contract and
 the manifest do not mention it.
 
+`DsTextArea` takes the same props as `DsInput` but `leadingIcon`: `TextArea` has no own prop (ADR
+0012, rule 6), so `invalid`, `enabled` and `maxLength` stand for Base UI's `data-invalid`,
+`data-disabled` and the native `maxlength`, as for `DsInput`. Its box is `size.80` tall: CSS gives
+a minimum height (rule 5), and without `rows`, which the widget does not take, the box sits at that
+minimum and does not grow; longer text scrolls inside it (rule 8). It fills the width it is given
+(rule 9) and cannot be resized by the user (rule 7). `width: 100%` is checked by the hand-written
+test, not a generated one: a percentage has no Dart literal to compare with.
+
 ## The widgets
 
-| Widget     | Mirrors                                                  | Own props                                                                                    |
-| ---------- | -------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
-| `DsButton` | [`Button`](../react/src/button/Button.ts) of `@ds/react` | `variant`, `size`; plus `child`, `onPressed` (null disables it) and `icon`                   |
-| `DsInput`  | [`Input`](../react/src/input/Input.ts) of `@ds/react`    | `leadingIcon`; plus `controller`, `hintText`, `onChanged`, `enabled`, `invalid`, `maxLength` |
+| Widget       | Mirrors                                                         | Own props                                                                                    |
+| ------------ | --------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| `DsButton`   | [`Button`](../react/src/button/Button.ts) of `@ds/react`        | `variant`, `size`; plus `child`, `onPressed` (null disables it) and `icon`                   |
+| `DsInput`    | [`Input`](../react/src/input/Input.ts) of `@ds/react`           | `leadingIcon`; plus `controller`, `hintText`, `onChanged`, `enabled`, `invalid`, `maxLength` |
+| `DsTextArea` | [`TextArea`](../react/src/text-area/TextArea.ts) of `@ds/react` | none; plus `controller`, `hintText`, `onChanged`, `enabled`, `invalid`, `maxLength`          |
 
 A widget is added **only when a screen report needs it** (ADR 0015, rule 5), not to match the React
 library one for one. A component that exists in React and not here is expected, not a gap to fill
