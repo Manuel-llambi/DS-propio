@@ -1,0 +1,22 @@
+{
+  "_doc": "Hand-written. Sorts every cell of Input.style.json for DsInput (ADR 0015, rule 6): implemented cells get a generated test, notApplicable cells a written reason. Cell identities are part, >slot and [conditions], as scripts/dart-style-tests.mjs prints them. `pnpm dart-style-tests:check` fails when a cell is missing here or no longer exists.",
+  "module": "input",
+  "component": "Input",
+  "implemented": {
+    "root": {},
+    "input": {
+      "notApplicable": {
+        "margin": "Resets the margin a browser gives an <input>. A Flutter TextField has no margin of its own, so there is nothing to reset and nothing to observe.",
+        "minWidth": "Resets the automatic minimum width of a flex item, so the <input> can shrink below its content. The TextField sits in an Expanded, which already gives it the remaining width and nothing more; there is no minimum to observe."
+      }
+    },
+    "input>placeholder": {},
+    "icon": {},
+    "icon>icon": {},
+    "root[exceptChildState=input:disabled,pointerOnly,state=hover]": {},
+    "root[childState=input:invalid]": {},
+    "root[childState=input:focus-visible]": {},
+    "root[childState=input:disabled]": {}
+  },
+  "notApplicable": {}
+}

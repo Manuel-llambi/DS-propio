@@ -25,7 +25,7 @@ have props of our own (`Button`'s `variant` and `size`, ADR 0011; `Input`'s `lea
 in `packages/react/README.md`). The tokens are **DTCG source files built to one stylesheet of CSS custom
 properties**, and to a committed Dart package for Flutter UI components (ADR 0013). Flutter widgets
 that mirror the React components live in their own Dart package, added one by one as screens need
-them (only `DsButton` so far, ADR 0015), and are reviewed in a Widgetbook app (ADR 0016).
+them (`DsButton` and `DsInput` so far, ADR 0015), and are reviewed in a Widgetbook app (ADR 0016).
 
 ```
 packages/react/    @ds/react  — React component library. Base UI re-exported, one folder each; Button styled
