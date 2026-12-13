@@ -139,6 +139,7 @@ Working against an accepted ADR without updating it is a defect, not a shortcut.
 | Working on tokens                                      | `packages/tokens/README.md`                                                                        |
 | Mapping an app screen image to the DS and its gaps     | the `ds-screen-report` skill — mockup with DS instances, gaps marked, writes only the report page  |
 | Changing or creating a token or a component            | the `ds-change` skill — the Figma ⇄ code cycle, Figma synced only after the merge                  |
+| Connecting a merged `ds_ui` widget to an app           | the `ds-connect-app` skill — the app's adoption table says where it goes                           |
 | Adding or changing a story, or the preview app         | `apps/storybook/README.md`                                                                         |
 | Authoring or changing a Flutter widget                 | `packages/ui_dart/README.md`, and `apps/widgetbook/README.md` for its use cases                    |
 | Translating a style JSON into a component's CSS        | the `ds-style-to-css` skill                                                                        |
