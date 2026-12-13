@@ -8,9 +8,11 @@
     "node": ">=20"
   },
   "scripts": {
+    "prepare": "node scripts/install-git-hooks.mjs",
     "init-ds": "node scripts/init-ds.mjs",
     "dev:storybook": "pnpm --filter storybook-web dev",
     "dev:widgetbook": "node apps/widgetbook/dev.mjs",
+    "dev:tokens": "node scripts/watch-tokens.mjs",
     "build": "pnpm --filter \"./packages/*\" run --if-present build",
     "build:storybook": "pnpm --filter storybook-web build",
     "adr-index": "node scripts/adr-index.mjs",

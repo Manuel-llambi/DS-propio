@@ -41,6 +41,7 @@ docs/documentation/ plain-language explanations for designers
 .figma/            which design file we read, and what has been reconciled
 .claude/skills/    agent skills for this repo
 scripts/           repo-wide gates, generators and the branding codemod
+.githooks/         versioned git hooks; `pnpm install` points core.hooksPath here (ADR 0017)
 ```
 
 Most of `@ds/react` has no styles **on purpose**, and `@ds/tokens` builds one stylesheet and one Dart
@@ -93,6 +94,7 @@ anywhere else.
 ```bash
 pnpm dev:storybook       # Storybook; STORYBOOK_PORT overrides the default 6006
 pnpm dev:widgetbook      # Widgetbook in Chrome via flutter run; WIDGETBOOK_DEVICE picks another device
+pnpm dev:tokens          # rebuild tokens.css and the Dart package on every token source change
 pnpm build               # runs `build` in every package that defines one: tokens.css and the Dart package
 pnpm verify              # the full local gate — run this before pushing
 
@@ -105,6 +107,10 @@ pnpm tokens-dart:check   # the committed Dart token package matches what `pnpm b
 pnpm verify:docs         # every link, path and command in the docs resolves
 pnpm verify:figma        # .figma/maps validate against their schemas
 ```
+
+`pnpm install` also installs a pre-commit hook that stops a commit whose generated Dart token package
+is stale, regenerates it and asks you to review and add it
+([ADR 0017](./docs/ADR/0017-a-pre-commit-hook-stops-a-commit-whose-generated-token-package-is-stale.md)).
 
 `pnpm verify` chains: `format:check → lint → typecheck → prop-catalogue:check → style-contract:check →
 dart-style-tests:check → adr-index:check → design-index:check → tokens-dart:check → verify:docs →

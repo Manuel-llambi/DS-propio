@@ -38,7 +38,9 @@ Installs Flutter (stable), then, in order:
 
 It is its own job because it needs the Flutter SDK and nothing from Node. Whether the committed Dart
 is up to date is a pair of separate gates in `verify`: `pnpm tokens-dart:check` for the token
-package and `pnpm dart-style-tests:check` for the generated widget tests.
+package and `pnpm dart-style-tests:check` for the generated widget tests. A local pre-commit hook
+catches a stale token package earlier (ADR 0017), but it can be skipped; `tokens-dart:check` here is
+the final barrier.
 
 ### `init-ds`
 
