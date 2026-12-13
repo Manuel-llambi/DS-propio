@@ -14,7 +14,7 @@
   display: inline-flex;
   align-items: center;
   gap: var(--ds-spacing-8);
-  height: var(--ds-size-36);
+  height: var(--ds-size-44);
   padding: 0 var(--ds-spacing-12);
   border: var(--ds-border-width-1) solid var(--ds-color-border-default);
   border-radius: var(--ds-radius-12);

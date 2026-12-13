@@ -199,7 +199,7 @@ class _DsInputState extends State<DsInput> {
     result = MouseRegion(
       onEnter: (_) => _onHover(true),
       onExit: (_) => _onHover(false),
-      child: SizedBox(height: DsSize.s36, child: result),
+      child: SizedBox(height: DsSize.s44, child: result),
     );
 
     if (!enabled) result = Opacity(opacity: DsOpacity.o40, child: result);

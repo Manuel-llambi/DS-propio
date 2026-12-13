@@ -132,7 +132,7 @@ void main() {
     await tester.pump();
     expect(find.textContaining('/5'), findsNothing);
     expect(tester.getSize(find.byType(TextField)).height, fieldHeight);
-    expect(tester.getSize(find.byKey(DsInput.boxKey)).height, DsSize.s36);
+    expect(tester.getSize(find.byKey(DsInput.boxKey)).height, DsSize.s44);
   });
 
   testWidgets('without maxLength the value has no limit', (tester) async {
