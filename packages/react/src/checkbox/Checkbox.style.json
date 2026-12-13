@@ -11,7 +11,7 @@
       "props": {
         "backgroundColor": { "token": "color.bg.default" },
         "borderColor": { "token": "color.border.strong" },
-        "borderRadius": { "token": "radius.8" },
+        "borderRadius": { "token": "radius.4" },
         "borderStyle": { "keyword": "solid" },
         "borderWidth": { "token": "border-width.1" },
         "color": { "token": "color.brand.on" },
