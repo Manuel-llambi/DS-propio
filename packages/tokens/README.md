@@ -72,6 +72,7 @@ A reference is written `{color.primary.700}`. The correspondence to Figma variab
 ```bash
 pnpm build                          # at the repo root: runs this package's build, among others
 pnpm --filter @ds/tokens build      # this package only
+pnpm dev:tokens                     # at the repo root: rebuild on every source change
 ```
 
 [`scripts/build.mjs`](./scripts/build.mjs) is a hand-written Node script with no dependencies. It
@@ -109,7 +110,11 @@ The tests are in [`tests/tokens-build.test.mjs`](../../tests/tokens-build.test.m
 The same `pnpm build` writes `lib/` of [`packages/tokens_dart/`](../tokens_dart/README.md), from the
 same resolved token set, and writes neither output if either fails. The generated Dart is committed;
 `pnpm tokens-dart:check` regenerates it in memory and fails if the committed files differ, or if
-`pubspec.yaml` names another package. What it emits, and why, is decided in
+`pubspec.yaml` names another package. Before that, a pre-commit hook installed by `pnpm install` stops
+a commit that touches the tokens while the Dart package is stale, regenerates it and asks you to
+review and add it
+([ADR 0017](../../docs/ADR/0017-a-pre-commit-hook-stops-a-commit-whose-generated-token-package-is-stale.md));
+the check in CI stays the final barrier. What it emits, and why, is decided in
 [ADR 0013](../../docs/ADR/0013-tokens-also-build-to-a-dart-package-for-ui-components.md):
 
 - The package is `<name>_tokens` and every class carries the prefix `<Name>`, both from `name` in
