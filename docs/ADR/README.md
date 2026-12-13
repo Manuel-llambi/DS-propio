@@ -61,6 +61,7 @@ system start at **0007**.
 | [0014](./0014-each-component-style-is-extracted-from-its-css-module-to-a-generated-contract.md)         | El estilo de cada componente se extrae de su CSS Module a un contrato generado, uno por componente                        | Accepted |
 | [0015](./0015-flutter-widgets-live-in-this-repo-as-a-dart-package-beside-the-tokens.md)                 | Los widgets de Flutter viven en este repositorio, como un paquete Dart junto al de tokens                                 | Draft    |
 | [0016](./0016-flutter-widgets-are-reviewed-in-a-widgetbook-app.md)                                      | Los widgets de Flutter se revisan en una app de Widgetbook                                                                | Draft    |
+| [0017](./0017-a-pre-commit-hook-stops-a-commit-whose-generated-token-package-is-stale.md)               | Un hook pre-commit frena el commit cuyo paquete de tokens generado quedó desactualizado                                   | Accepted |
 
 <!-- adr-index:end -->
 
