@@ -15,7 +15,7 @@
         "borderStyle": { "keyword": "solid" },
         "borderWidth": { "token": "border-width.1" },
         "gap": { "token": "spacing.8" },
-        "height": { "token": "size.36" },
+        "height": { "token": "size.44" },
         "paddingBottom": { "keyword": "0" },
         "paddingLeft": { "token": "spacing.12" },
         "paddingRight": { "token": "spacing.12" },

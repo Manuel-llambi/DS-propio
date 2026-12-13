@@ -25,7 +25,7 @@ void main() {
       expect(h.read('borderStyle'), styleValue(BorderStyle.solid));
       expect(h.read('borderWidth'), styleValue(DsBorderWidth.b1));
       expect(h.read('gap'), styleValue(DsSpacing.s8));
-      expect(h.read('height'), styleValue(DsSize.s36));
+      expect(h.read('height'), styleValue(DsSize.s44));
       expect(h.read('paddingBottom'), styleValue(0.0));
       expect(h.read('paddingLeft'), styleValue(DsSpacing.s12));
       expect(h.read('paddingRight'), styleValue(DsSpacing.s12));

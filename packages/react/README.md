@@ -264,8 +264,9 @@ token; the gaps are values Figma does not bind and states it does not draw.
   stylesheet lets Invalid override Hover and Focus override Invalid; that order is an inference.
 - **Disabled is opacity and `bg.muted`.** The text keeps its colour; `text.disabled` is not used.
 - **Icon stroke width.** Unbound in Figma (1.5 at 16px), so not set, as on `Button`.
-- **No transition**, **the typeface is not loaded**, and **`size.36` is below the 44-point touch
-  target**: the same gaps as `Button`.
+- **No transition** and **the typeface is not loaded**: the same gaps as `Button`. Unlike `Button`
+  md and sm, the height is `size.44`, which meets the 44-point touch target in
+  [`form-and-layering`](../../docs/design/form-and-layering.md) (DR5).
 
 ### The TextArea
 
