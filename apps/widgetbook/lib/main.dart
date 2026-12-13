@@ -7,6 +7,7 @@ import 'package:widgetbook/widgetbook.dart';
 
 import 'button/button_use_cases.dart';
 import 'input/input_use_cases.dart';
+import 'text_area/text_area_use_cases.dart';
 
 void main() => runApp(const WidgetbookApp());
 
@@ -17,7 +18,11 @@ class WidgetbookApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return Widgetbook(
       appBuilder: _appBuilder,
-      directories: <WidgetbookNode>[buttonComponent, inputComponent],
+      directories: <WidgetbookNode>[
+        buttonComponent,
+        inputComponent,
+        textAreaComponent,
+      ],
       addons: <WidgetbookAddon>[
         // ADR 0016, rule 4: every instance of the colours class.
         ThemeAddon<DsColors>(
