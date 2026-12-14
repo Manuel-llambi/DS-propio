@@ -54,7 +54,7 @@ El registro sigue en **Draft** porque solo la regla 6 está mecanizada en CI. La
 las reglas 1 a 4 (dependencias `path:`, casos de uso fuera del paquete, controles para cada prop, un
 caso de uso por valor de `variant` y de `size` de `DsButton`, y la elección entre `DsColors.light` y
 `DsColors.dark`; `DsInput` y `DsTextArea` no tienen ejes, así que tienen un caso de uso por defecto y uno por cada
-prop o estado que cambia su aspecto), pero ningún check lo verifica: que `packages/ui_dart/` no dependa de Widgetbook,
+prop o estado que cambia su aspecto; `DsToast` tiene un caso de uso por valor de `appearance`), pero ningún check lo verifica: que `packages/ui_dart/` no dependa de Widgetbook,
 que haya un caso de uso por valor de eje y que un widget nuevo llegue con los suyos (regla 5) dependen
 de la revisión del PR. La regla 7 se cumple porque ningún workflow publica la app.
 

@@ -2,7 +2,7 @@
 
 - **Status:** Draft
 - **Owns:** when things animate and how — timing, easing, weight, sequence, grouping in motion, staging, and the reduced-motion fallback
-- **Carried by:** nothing yet — no component or token exists in this repo
+- **Carried by:** the `duration` token group in [`packages/tokens/tokens/`](../../packages/tokens/tokens/) and `Progress`'s indeterminate animation in [`@ds/react`](../../packages/react/README.md)
 
 ## Intent
 
@@ -57,10 +57,10 @@ Movement of the eye through a still layout is not this record; it is
 
 ## In this system
 
-| Principle               | Carried by                                                                                                |
-| ----------------------- | --------------------------------------------------------------------------------------------------------- |
-| DR1, DR3, DR4, DR6, DR7 | Nothing yet. No animated component exists                                                                 |
-| DR2, DR5, DR8, DR9      | Nothing yet. No reduced-motion fallback or easing is declared anywhere, and no motion tokens are authored |
+| Principle               | Carried by                                                                                                 |
+| ----------------------- | ---------------------------------------------------------------------------------------------------------- |
+| DR1, DR3, DR4, DR6, DR7 | `Progress`'s indeterminate animation is the only animated component; the others have no transition         |
+| DR2, DR5, DR8, DR9      | `duration` tokens exist; no easing token is authored. `Progress` declares the only reduced-motion fallback |
 
 ## Don't
 
@@ -74,10 +74,10 @@ Movement of the eye through a still layout is not this record; it is
 
 ## Open questions
 
-- **OQ1 — Motion tokens.** Durations and easings need a motion token group before DR4 and DR5 can
-  be carried.
-- **OQ2 — Where the reduced-motion fallback is declared.** Whether it lives in the tokens, in each
-  component's CSS, or in one global rule is undecided.
+- **OQ1 — Motion tokens.** Durations are a token group (`duration`); easings are not, so DR5
+  cannot be carried yet.
+- **OQ2 — Where the reduced-motion fallback is declared.** `Progress` declares its own in its CSS
+  Module; whether that is the rule, or it lives in the tokens or one global rule, is undecided.
 
 ## Boundary
 

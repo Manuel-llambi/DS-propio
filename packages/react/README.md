@@ -1,8 +1,9 @@
 # @ds/react
 
-The React component library. Every Base UI component is re-exported here **with no API of our own**,
-except two styled modules, each with props of our own: `Button` (`variant` and `size`) and `Input`
-(`leadingIcon`). Every other module under `src/` is still a pass-through with no styles. One module,
+The React component library. Every Base UI component is re-exported here, and every component module
+is styled with a CSS Module (39 of them; the four utilities have no styles). The API is Base UI's
+except for the props of our own listed under [Props of our own](#props-of-our-own) — `Button`'s
+`variant` and `size`, `Input`'s `leadingIcon`, `Toast.Root`'s `appearance` among them. One module,
 `TextArea`, is not a Base UI re-export at all: Base UI has no multi-line component, so it is a native
 `<textarea>` wired to `Field`
 ([ADR 0012](../../docs/ADR/0012-textarea-is-its-own-module-over-a-native-textarea-not-an-input-axis.md)).
@@ -32,7 +33,7 @@ src/<entry>/<Name>.ts            re-exports @base-ui/react/<entry>
 src/<entry>/<Name>.parts.ts      STYLED MODULES ONLY, when the export is a namespace of parts
 src/<entry>/<Name>.module.css    STYLED MODULES ONLY: the stylesheet
 src/<entry>/<Name>.stories.tsx   the component assembled with placeholder content
-src/<entry>/<Name>.test.tsx      ONLY Button, Input and TextArea so far: what the component writes onto the element
+src/<entry>/<Name>.test.tsx      ONLY modules with props of our own, and TextArea: what the component writes onto the element
 src/internal/withClassName.tsx   gives a Base UI part a class and changes nothing else about it
 src/css-modules.d.ts             the type of a `*.module.css` import
 src/<entry>/<Name>.props.json    GENERATED: every component and part of the module, with its props
@@ -143,17 +144,13 @@ gain its styles, and a direct import bypasses it.
 
 ## Working on a component
 
-Styling a component, or narrowing what it exposes, happens in its module and its folder. In an
-unstyled module several parts have no visible area yet (slider track and thumb, progress and meter
-indicators, separator, scroll-area scrollbar). That is the expected state, not a bug in the story.
+Styling a component, or narrowing what it exposes, happens in its module and its folder.
 
 ### How a module is styled
 
-`button/` is the shape to copy for a single component. No namespace of parts is styled yet, and no
-single component is styled without a prop of our own, so the first and last shapes below have not
-been exercised.
+`button/` is the shape to copy for a single component with props of our own.
 
-- **A single component**: the module redeclares the export as `withClassName(Base, styles.root)`,
+- **A single component** (`Separator`, `Form`): the module redeclares the export as `withClassName(Base, styles.root)`,
   restates the type namespace Base UI merges onto it, and re-exports the entry point's other names
   (its prop and state types, its `…DataAttributes`).
 - **A single component with props of our own** (`Button`): the same, but the export is a
@@ -297,7 +294,7 @@ Each of these is open. Decide it when a component forces the question, and write
 - How a consumer restyles a part
 - Build tooling and the published entry points — `package.json` → `exports` points at source for
   now, which is enough for the workspace and Storybook but not for publishing
-- Component testing beyond static markup. `Button.test.tsx`, `Input.test.tsx` and `TextArea.test.tsx` render with
+- Component testing beyond static markup. The `<Name>.test.tsx` files render with
   `react-dom/server`, so they check attributes and classes but not events or computed styles; there
   is no DOM environment in the test setup. `Input.test.tsx` checks its ref on the element tree the
   component returns, not on a mounted element

@@ -7,8 +7,7 @@ Written for designers. No knowledge of the code assumed.
 | 1   | [From Figma to a component](./01-from-figma-to-component.md) | Why your variants don't survive the trip |
 
 More pages get added as the system gets built — how tokens work, how a component is put together.
-They are not written yet because those things are not decided yet, and an explanation of a system
-that does not exist reads exactly like an explanation of one that does.
+They are not written yet; until they are, the technical docs in the table below are the reference.
 
 ## These pages explain. They don't decide.
 

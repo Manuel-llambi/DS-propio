@@ -62,5 +62,5 @@ saying what it catches.
 
 ## What is deliberately absent
 
-No deploy, no release, no publish workflow. There are no components to release yet, and an unused
+No deploy, no release, no publish workflow. Nothing is released yet — `@ds/react` has no build step for publishing — and an unused
 publish pipeline is a thing that breaks quietly and is discovered on the day it is first needed.

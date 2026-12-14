@@ -4,7 +4,7 @@ The preview app for `@ds/react`. Workspace package name: `storybook-web`.
 
 `.storybook/` holds the whole configuration; this app contains no stories of its own. The library
 has at least one story per component, each showing the component assembled with placeholder content.
-Only `Button`, `Input` and `TextArea` are styled; every other story renders with no styles of its own.
+Every component with a story is styled; the four utilities have no story.
 
 ## Running it
 

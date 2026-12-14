@@ -2,7 +2,7 @@
 
 - **Status:** Draft
 - **Owns:** what a person sees first, second and last — contrast, emphasis, proportion, balance, symmetry and the path of the eye
-- **Carried by:** nothing yet — no component or token exists in this repo
+- **Carried by:** `Button`, `Switch` and `Dialog` in [`@ds/react`](../../packages/react/README.md) and the colour and `size` token groups in [`packages/tokens/tokens/`](../../packages/tokens/tokens/)
 
 ## Intent
 
@@ -50,11 +50,11 @@ is a ranking decided before styling; this record is how that ranking becomes vis
 
 ## In this system
 
-| Principle     | Carried by                                                                                    |
-| ------------- | --------------------------------------------------------------------------------------------- |
-| DR2, DR3      | Nothing yet. No button, switch or dialog component exists                                     |
-| DR4, DR5      | Nothing yet. Contrast and size ratios need the colour and size tokens, which are not authored |
-| DR1, DR6, DR7 | Nothing mechanical. Composition review                                                        |
+| Principle     | Carried by                                                                                        |
+| ------------- | ------------------------------------------------------------------------------------------------- |
+| DR2, DR3      | `Button`, `Switch` and `Dialog` in `packages/react`; nothing checks them against these principles |
+| DR4, DR5      | The colour and `size` token groups; no check computes contrast or size ratios                     |
+| DR1, DR6, DR7 | Nothing mechanical. Composition review                                                            |
 
 ## Don't
 
@@ -67,10 +67,10 @@ is a ranking decided before styling; this record is how that ranking becomes vis
 
 ## Open questions
 
-- **OQ1 — Contrast pairs cannot be computed yet.** DR4 needs the colour roles the components paint
-  with. Until the colour tokens exist, contrast is checked by hand on the Figma source.
+- **OQ1 — Contrast pairs are not computed.** DR4 needs the colour roles the components paint
+  with. The colour tokens exist, but no check computes their contrast; it is checked by hand.
 - **OQ2 — One primary action per what.** This record says "a view". A dialog over a page is a view
-  with its own primary action. Which unit applies needs a decision before the first button is
+  with its own primary action. Which unit applies is not decided, although `Button` is already
   built.
 
 ## Boundary

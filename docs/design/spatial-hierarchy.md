@@ -2,7 +2,7 @@
 
 - **Status:** Draft
 - **Owns:** grouping through space — white space, proximity, rhythm, common region, continuity and connecting lines
-- **Carried by:** nothing yet — no component or token exists in this repo
+- **Carried by:** the `spacing` token group in [`packages/tokens/tokens/`](../../packages/tokens/tokens/) and the field, tab and collection components of [`@ds/react`](../../packages/react/README.md)
 
 ## Intent
 
@@ -48,11 +48,11 @@ the design — and it does not have to be white.
 
 ## In this system
 
-| Principle     | Carried by                                                           |
-| ------------- | -------------------------------------------------------------------- |
-| DR1, DR4, DR6 | Nothing yet. No field, tab or collection component exists            |
-| DR2, DR3      | Nothing yet. The spacing scale is a token group that is not authored |
-| DR5, DR7      | Nothing mechanical. Composition review                               |
+| Principle     | Carried by                                                                                                                 |
+| ------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| DR1, DR4, DR6 | The `Field`, `Fieldset`, `Tabs` and list-like components in `packages/react`; nothing checks them against these principles |
+| DR2, DR3      | The `spacing` token group in `packages/tokens/tokens/`                                                                     |
+| DR5, DR7      | Nothing mechanical. Composition review                                                                                     |
 
 ## Don't
 
@@ -65,8 +65,8 @@ the design — and it does not have to be white.
 
 ## Open questions
 
-- **OQ1 — The spacing scale does not exist.** DR2 and DR3 need one. It is decided with the
-  token system, not invented in this record.
+- **OQ1 — The spacing scale is a token group.** DR2 and DR3 apply to it; whether it meets them
+  is not measured here. Its values belong to the tokens, not to this record.
 - **OQ2 — Who owns the gap.** No component in this repo is a layout primitive (a stack or a row), so
   the gap between components belongs to whatever the consumer composes them in. Whether the system
   should ship a layout component that owns spacing — so a gap is set once, on the container — is
