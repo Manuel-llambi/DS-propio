@@ -2,7 +2,7 @@
 
 - **Status:** Draft
 - **Owns:** which layer is in front (figure and ground), how simple a shape can be and still read (closure, Prägnanz), and the minimum size of a target
-- **Carried by:** nothing yet — no component or token exists in this repo
+- **Carried by:** the overlay components of [`@ds/react`](../../packages/react/README.md) (`Dialog`, `Popover`, `Menu` and others), the Lucide icons ([ADR 0010](../ADR/0010-icons-come-from-lucide.md)), and the `size`, `radius`, `shadow` and `z-index` token groups in [`packages/tokens/tokens/`](../../packages/tokens/tokens/)
 
 ## Intent
 
@@ -37,10 +37,10 @@ be pressed is big enough to press.
 
 ## In this system
 
-| Principle          | Carried by                                                                             |
-| ------------------ | -------------------------------------------------------------------------------------- |
-| DR1, DR2, DR3, DR5 | Nothing yet. No overlay, disclosure or icon component exists, and no size token exists |
-| DR4                | Nothing mechanical. Design review                                                      |
+| Principle          | Carried by                                                                                                                                      |
+| ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| DR1, DR2, DR3, DR5 | The overlay and disclosure components in `packages/react`, the Lucide icons and the `size` tokens; nothing checks them against these principles |
+| DR4                | Nothing mechanical. Design review                                                                                                               |
 
 ## Don't
 
@@ -52,11 +52,13 @@ be pressed is big enough to press.
 
 ## Open questions
 
-- **OQ1 — Overlay backdrops are not specified.** No dialog component exists yet. When one is
-  built, how the page behind it reads (DR2) has to be decided with it.
+- **OQ1 — Overlay backdrops are not specified here.** `Dialog` and other overlays are styled in
+  `packages/react`; this record does not yet say how the page behind them reads (DR2).
 - **OQ2 — Target size has no home.** DR5 needs either a size token every interactive component
-  uses, or a check that measures targets. Neither exists.
-- **OQ3 — No icon set.** DR3 and DR4 have nothing to apply to until the system has icons.
+  uses, or a check that measures targets. `size` tokens exist, but not every interactive component
+  reaches 44 (see the gaps in `packages/react/README.md`), and no check measures targets.
+- **OQ3 — Icons are Lucide** ([ADR 0010](../ADR/0010-icons-come-from-lucide.md)). DR3 and DR4
+  are not checked against them.
 
 ## Boundary
 

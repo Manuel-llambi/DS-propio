@@ -2,7 +2,7 @@
 
 - **Status:** Draft
 - **Owns:** the brief every design starts from, the order principles yield in when they conflict, and the create and review procedures
-- **Carried by:** nothing yet — no component or token exists in this repo
+- **Carried by:** the components of [`@ds/react`](../../packages/react/README.md) and the token groups in [`packages/tokens/tokens/`](../../packages/tokens/tokens/)
 
 ## Intent
 
@@ -125,11 +125,11 @@ choice (consequence). Use one size, or make the difference at least one step on 
 
 ## In this system
 
-| Principle               | Carried by                                                                                                                                                                 |
-| ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| DR2.1, DR4              | Nothing yet. No component exists; accessibility behaviour and variants will live in `packages/react`                                                                       |
-| DR5                     | Storybook (`pnpm dev:storybook`) renders components at real size once stories exist; the Figma source is read as described in [`.figma/README.md`](../../.figma/README.md) |
-| DR1, DR3, DR6, DR7, DR8 | Nothing mechanical. These are review practice                                                                                                                              |
+| Principle               | Carried by                                                                                                                                                   |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| DR2.1, DR4              | The components in `packages/react`: accessibility behaviour from Base UI, variants from our CSS Modules and props of our own                                 |
+| DR5                     | Storybook (`pnpm dev:storybook`) renders every component at real size; the Figma source is read as described in [`.figma/README.md`](../../.figma/README.md) |
+| DR1, DR3, DR6, DR7, DR8 | Nothing mechanical. These are review practice                                                                                                                |
 
 ## Don't
 
@@ -142,7 +142,7 @@ choice (consequence). Use one size, or make the difference at least one step on 
 ## Open questions
 
 - **OQ1 — Which checks become gates.** Contrast, distinct text sizes, line height and duration
-  ranges are computable once tokens exist; grouping, focal point and eye path stay human review.
+  ranges are computable from the tokens; grouping, focal point and eye path stay human review.
   Nothing is gated until a clean baseline exists — see the enforcement rules in
   [`AGENTS.md`](../../AGENTS.md).
 - **OQ2 — Where "use the components as they ship" sits in DR2.** Some systems rank "compose with

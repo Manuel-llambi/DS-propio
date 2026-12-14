@@ -25,6 +25,12 @@ earns a place in `pnpm verify`.
 `style-contract.mjs` has its file shape beside it, [`style-contract.schema.json`](./style-contract.schema.json),
 which the tests validate every generated contract against.
 
+`dart-style-tests.mjs` reads a manifest per widget; its format — including the optional `props`
+entry of a compound module, valued states such as `type=success`, per-axis `notApplicable` such as
+`borderColor[appearance=card]`, and the axis-name suffix on an enum value that is a Dart reserved
+word — is documented in [`packages/ui_dart/README.md`](../packages/ui_dart/README.md), under
+`DsToast` and "How the style tests are generated".
+
 A script that belongs to one package lives in that package. The token build, for one, is
 [`packages/tokens/scripts/build.mjs`](../packages/tokens/scripts/build.mjs), run by `pnpm build`;
 with `--check` it is also the **gate** `pnpm tokens-dart:check`, which fails when the committed Dart

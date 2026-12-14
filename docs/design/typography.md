@@ -2,7 +2,7 @@
 
 - **Status:** Draft
 - **Owns:** how text is set to be easy to read and scan — scale, weight, typeface, case, line length, line height, alignment, tracking and pairing
-- **Carried by:** nothing yet — no component or token exists in this repo
+- **Carried by:** the `font-family`, `font-size`, `font-weight` and `line-height` token groups in [`packages/tokens/tokens/`](../../packages/tokens/tokens/)
 
 ## Intent
 
@@ -56,10 +56,11 @@ second.
 
 ## In this system
 
-| Principle                         | Carried by                                                                                                                                   |
-| --------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
-| DR1, DR2, DR3, DR4, DR6, DR8, DR9 | Nothing yet. The scale, weights, families and line heights are a type token group that is not authored, and no text-bearing component exists |
-| DR5, DR7                          | Nothing mechanical. Composition review                                                                                                       |
+| Principle               | Carried by                                                                                                                     |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| DR1, DR2, DR3, DR6, DR9 | The `font-size`, `font-weight`, `font-family` and `line-height` token groups; nothing checks a screen against these principles |
+| DR4, DR8                | Nothing yet. No component carries a case or tracking rule, and no letter-spacing token is authored                             |
+| DR5, DR7                | Nothing mechanical. Composition review                                                                                         |
 
 ## Don't
 
@@ -73,12 +74,15 @@ second.
 
 ## Open questions
 
-- **OQ1 — The type scale and families are not decided.** DR1, DR2 and DR9 need them.
+- **OQ1 — The type scale is not measured against DR1.** The sizes, weights and families are
+  tokens; whether the scale follows one ratio (DR1) has not been checked.
 - **OQ2 — Which size each job gets.** A page title, section title, body, helper text and caption
-  each need one style. Nothing carries that mapping, because no text component exists here yet.
+  each need one style. Nothing carries that mapping, because no text component exists here.
   Whether the system ships a text or heading component, or leaves this to tokens, is undecided.
-- **OQ3 — Weight as a state signal.** DR2 allows a weight change on state if space is reserved. No
-  component here uses one today; if Tabs or another component does, its documentation should say so.
+- **OQ3 — Weight as a state signal.** DR2 allows a weight change on state if space is reserved.
+  `Combobox` and `Select` items switch to `font-weight.500` when selected (`[data-selected]`);
+  whether they reserve the space is not recorded. A component that does this should say so in its
+  documentation.
 
 ## Boundary
 

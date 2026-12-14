@@ -2,7 +2,7 @@
 
 - **Status:** Draft
 - **Owns:** what makes the product read as one system — repetition, pattern, similarity, unity, and the variety that keeps it from monotony
-- **Carried by:** nothing yet — no component or token exists in this repo
+- **Carried by:** the components of [`@ds/react`](../../packages/react/README.md) and the token groups in [`packages/tokens/tokens/`](../../packages/tokens/tokens/)
 
 ## Intent
 
@@ -41,11 +41,11 @@ used, but deliberately, to mark something that really is different.
 
 ## In this system
 
-| Principle     | Carried by                                                                                                            |
-| ------------- | --------------------------------------------------------------------------------------------------------------------- |
-| DR1, DR2, DR3 | Nothing yet. No component exists; once one does, its variants and prop names in `packages/react` are what carry these |
-| DR4           | Nothing yet. Counts of radii, colours and shadows need the token groups, which are not authored                       |
-| DR5           | Nothing mechanical. Composition review                                                                                |
+| Principle     | Carried by                                                                                                      |
+| ------------- | --------------------------------------------------------------------------------------------------------------- |
+| DR1, DR2, DR3 | The variants and prop names of the components in `packages/react`; nothing checks them against these principles |
+| DR4           | The `radius`, colour and `shadow` token groups in `packages/tokens/tokens/`; nothing counts their use           |
+| DR5           | Nothing mechanical. Composition review                                                                          |
 
 ## Don't
 
@@ -57,8 +57,8 @@ used, but deliberately, to mark something that really is different.
 
 ## Open questions
 
-- **OQ1 — How many is too many.** DR4's counts depend on the scope of the design and need the
-  token set before they can be stated for this system.
+- **OQ1 — How many is too many.** DR4's counts depend on the scope of the design. The token set
+  exists, but the counts have not been stated for this system.
 - **OQ2 — Pattern-level components.** Repeated groups such as a card with image, title and metadata
   are composition, not components here; nothing fixes their part order. Whether patterns become
   components of their own is undecided.
