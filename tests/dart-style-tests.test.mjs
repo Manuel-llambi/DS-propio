@@ -3,7 +3,7 @@ import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSy
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { cellIds, generateAll, generateFor } from '../scripts/dart-style-tests.mjs';
+import { cellIds, dartEnumValue, generateAll, generateFor } from '../scripts/dart-style-tests.mjs';
 import { DEFAULTS, buildTokensDart, pascal } from '../packages/tokens/scripts/build.mjs';
 
 const REPO_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -21,6 +21,10 @@ const INPUT_MANIFEST = join(
 const TEXT_AREA_MANIFEST = join(
   REPO_ROOT,
   `packages/ui_dart/lib/src/text_area/${name}_text_area.contract.json`,
+);
+const TOAST_MANIFEST = join(
+  REPO_ROOT,
+  `packages/ui_dart/lib/src/toast/${name}_toast.contract.json`,
 );
 const { symbols } = buildTokensDart({ resolverPath: DEFAULTS.resolver, name });
 const committed = () => JSON.parse(readFileSync(BUTTON_MANIFEST, 'utf8'));
@@ -245,7 +249,7 @@ describe('a widget whose cells read a child part (Input)', () => {
       t
         .replace(new RegExp(`(?<![A-Za-z0-9_])${name}_(?=[a-z])`, 'g'), `${other}_`)
         .replace(new RegExp(`(?<![A-Za-z0-9])${P}(?=[A-Z])`, 'g'), pascal([other]));
-    for (const manifest of [BUTTON_MANIFEST, INPUT_MANIFEST, TEXT_AREA_MANIFEST]) {
+    for (const manifest of [BUTTON_MANIFEST, INPUT_MANIFEST, TEXT_AREA_MANIFEST, TOAST_MANIFEST]) {
       const mine = generateFor(manifest, { name, symbols }).text;
       const theirs = generateFor(manifest, { name: other, symbols: otherSymbols }).text;
       // The header names the manifest's path, which only `pnpm init-ds` moves; the rest must match.
@@ -272,5 +276,57 @@ describe('a widget whose React module is kebab-case (TextArea)', () => {
       `expect(h.read('minHeight', part: 'textarea'), styleValue(${P}Size.s80));`,
     );
     expect(text).not.toMatch(/h\.read\('[A-Za-z.]+'\)/);
+  });
+});
+
+describe('a widget that mirrors one part of a compound module (Toast)', () => {
+  const file = () => generateFor(TOAST_MANIFEST, { name, symbols });
+  const testOf = (id) => file().text.split(`testWidgets('${id}'`)[1].split('testWidgets(')[0];
+  const toastProblemsWith = (edit) => {
+    const manifest = JSON.parse(readFileSync(TOAST_MANIFEST, 'utf8'));
+    edit(manifest);
+    const path = join(dir, 'toast.contract.json');
+    writeFileSync(path, JSON.stringify(manifest));
+    try {
+      generateFor(path, { name, symbols });
+      return [];
+    } catch (error) {
+      if (!error.problems) throw error;
+      return error.problems;
+    }
+  };
+
+  it('read the axes from the entry the manifest names in `props`', () => {
+    expect(file().text).toContain(`appearance: ${P}ToastAppearance.card,`);
+    const problems = toastProblemsWith((m) => delete m.props);
+    expect(problems.join('\n')).toContain(
+      'Toast is not in packages/react/src/toast/Toast.props.json',
+    );
+  });
+
+  it('suffix an axis value that is a reserved word in Dart with the axis name', () => {
+    expect(dartEnumValue('appearance', 'default')).toBe('defaultAppearance');
+    expect(dartEnumValue('variant', 'primary')).toBe('primary');
+    expect(file().text).toContain(`appearance: ${P}ToastAppearance.defaultAppearance,`);
+    expect(file().text).not.toMatch(/Appearance\.default,/);
+  });
+
+  it('pass a state with a value to the harness as written', () => {
+    expect(testOf('root>icon[state=type=success]')).toContain("states: const {'type=success'},");
+  });
+
+  it('skip a property marked notApplicable for one axis value, and check it for the others', () => {
+    const root = testOf('root');
+    const [byDefault, card] = root.split(`appearance: ${P}ToastAppearance.card,`);
+    expect(byDefault).toContain("h.read('borderColor')");
+    expect(card).not.toContain("h.read('borderColor')");
+    expect(card).toContain("h.read('backgroundColor')");
+  });
+
+  it('fail a conditional property whose axis value does not exist', () => {
+    const problems = toastProblemsWith((m) => {
+      m.implemented.root.notApplicable['borderColor[appearance=huge]'] = 'A reason.';
+    });
+    expect(problems.join('\n')).toContain('appearance=huge is not a value of an axis');
   });
 });

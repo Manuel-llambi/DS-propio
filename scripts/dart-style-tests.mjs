@@ -9,7 +9,8 @@
  *   implemented     the widget draws this cell; one `testWidgets` is generated for it
  *   notApplicable   the widget does not, and a written reason says why
  * An implemented cell may also mark single properties not applicable, each with a reason, when the
- * property cannot be observed in a widget test.
+ * property cannot be observed in a widget test. A key `<prop>[<axis>=<value>]` marks it not
+ * applicable only where that axis has that value, and checks it everywhere else.
  *
  * WHAT THIS CATCHES THAT NOTHING ELSE WOULD.
  * A CSS change regenerates the contract, and the widget keeps building. Here it becomes a red
@@ -26,7 +27,16 @@
  *
  * STATES. A widget is driven as one unit, so a state of a child part (`childState`, the CSS
  * `:has(> .input:focus-visible)`) is a state of the widget, and `exceptChildState` is `exceptState`.
- * A cell of a part other than `root` is read with `part:`; `root` is the widget itself.
+ * A cell of a part other than `root` is read with `part:`; `root` is the widget itself. Besides the
+ * named states, a state with a value, `<attribute>=<value>` (Base UI's `data-type='success'` on a
+ * Toast is `type=success`), is passed to the harness as written; the harness drives it through the
+ * widget's props, and throws on one it does not know.
+ *
+ * AXES. An axis is a prop of the component whose type is a union of strings. A compound module
+ * reads them from the component the widget mirrors: the manifest's optional `props` names its entry
+ * in the prop catalogue (`Toast.Root`), and defaults to `component`. Each value is the Dart enum
+ * value of the same name; a value that is a reserved word in Dart takes the axis name as a suffix
+ * (`default` of `appearance` is `defaultAppearance`).
  *
  * WHICH VALUE A CELL EXPECTS. A cell does not hold the final value of its properties: a later or
  * more specific cell can override one (the cascade, which `order` and `specificity` record). For
@@ -85,6 +95,56 @@ const STATE_KEYS = new Set([
 ]);
 /** The states a harness drives, by their contract names. */
 const DRIVABLE_STATES = new Set(['active', 'disabled', 'focus-visible', 'hover', 'invalid']);
+/** A state with a value, Base UI's `data-<attribute>='<value>'`: `type=success`. */
+const VALUED_STATE = /^[a-z][a-z-]*=[a-z][a-z0-9-]*$/;
+const drivable = (s) => DRIVABLE_STATES.has(s) || VALUED_STATE.test(s);
+
+/** Dart's reserved words, which cannot name an enum value. */
+const DART_RESERVED = new Set([
+  'assert',
+  'break',
+  'case',
+  'catch',
+  'class',
+  'const',
+  'continue',
+  'default',
+  'do',
+  'else',
+  'enum',
+  'extends',
+  'false',
+  'final',
+  'finally',
+  'for',
+  'if',
+  'in',
+  'is',
+  'new',
+  'null',
+  'rethrow',
+  'return',
+  'super',
+  'switch',
+  'this',
+  'throw',
+  'true',
+  'try',
+  'var',
+  'void',
+  'while',
+  'with',
+]);
+
+/** The Dart enum value of an axis value: itself, or `<value><Axis>` when it is a reserved word. */
+export const dartEnumValue = (axis, value) =>
+  DART_RESERVED.has(value) ? `${value}${pascal([axis])}` : value;
+
+/** `borderColor[appearance=card]` -> { prop, axis, value }, or null for a plain property name. */
+function conditionalProp(key) {
+  const m = /^([A-Za-z.]+)\[([A-Za-z]+)=([A-Za-z0-9_-]+)\]$/.exec(key);
+  return m ? { prop: m[1], axis: m[2], value: m[3] } : null;
+}
 
 /** Keyword values, as the Dart literal a harness returns for them. */
 const KEYWORDS = {
@@ -205,6 +265,7 @@ export function generateFor(manifestPath, { name, symbols, reactSrc = REACT_SRC 
   const where = rel(manifestPath);
   const manifest = JSON.parse(readFileSync(manifestPath, 'utf8'));
   const { module, component } = manifest;
+  const propsOf = manifest.props ?? component;
   if (typeof module !== 'string' || typeof component !== 'string') {
     throw new DartStyleTestError([`${where}: needs "module" and "component"`]);
   }
@@ -215,8 +276,8 @@ export function generateFor(manifestPath, { name, symbols, reactSrc = REACT_SRC 
   }
   if (problems.length) throw new DartStyleTestError(problems);
   const contract = JSON.parse(readFileSync(stylePath, 'utf8'));
-  const props = JSON.parse(readFileSync(propsPath, 'utf8')).components?.[component]?.props;
-  if (!props) throw new DartStyleTestError([`${where}: ${component} is not in ${rel(propsPath)}`]);
+  const props = JSON.parse(readFileSync(propsPath, 'utf8')).components?.[propsOf]?.props;
+  if (!props) throw new DartStyleTestError([`${where}: ${propsOf} is not in ${rel(propsPath)}`]);
 
   const cells = contract.cells;
   const ids = cellIds(cells);
@@ -300,12 +361,22 @@ export function generateFor(manifestPath, { name, symbols, reactSrc = REACT_SRC 
     const id = ids[i];
     const entry = implemented[id];
     if (entry === undefined) return;
-    const naProps = entry?.notApplicable ?? {};
-    for (const [prop, reason] of Object.entries(naProps)) {
+    const naProps = {};
+    // Properties not applicable only where an axis has a value: `prop[axis=value]`.
+    const naWhen = [];
+    for (const [key, reason] of Object.entries(entry?.notApplicable ?? {})) {
+      const cond = conditionalProp(key);
+      const prop = cond ? cond.prop : key;
+      if (cond) naWhen.push(cond);
+      else naProps[key] = reason;
       if (!(prop in cell.props))
         problems.push(`${where}: ${id}: ${prop} is not a property of the cell`);
+      if (cond && !axes.some(([a, vs]) => a === cond.axis && vs.includes(cond.value)))
+        problems.push(
+          `${where}: ${id}: ${key}: ${cond.axis}=${cond.value} is not a value of an axis`,
+        );
       if (typeof reason !== 'string' || !reason.trim())
-        problems.push(`${where}: ${id}: notApplicable ${prop} needs a written reason`);
+        problems.push(`${where}: ${id}: notApplicable ${key} needs a written reason`);
     }
     const when = cell.when ?? {};
     for (const k of Object.keys(when)) {
@@ -318,8 +389,7 @@ export function generateFor(manifestPath, { name, symbols, reactSrc = REACT_SRC 
     const states = [...sets.required].sort(cmp);
     const except = [...sets.excluded].sort(cmp);
     for (const s of [...states, ...except]) {
-      if (!DRIVABLE_STATES.has(s))
-        problems.push(`${where}: ${id}: the state ${s} cannot be driven`);
+      if (!drivable(s)) problems.push(`${where}: ${id}: the state ${s} cannot be driven`);
     }
     const checked = Object.keys(cell.props)
       .filter((p) => !(p in naProps))
@@ -336,6 +406,7 @@ export function generateFor(manifestPath, { name, symbols, reactSrc = REACT_SRC 
       const config = { axes: axesValues, states: configStates };
       const expects = [];
       for (const prop of checked) {
+        if (naWhen.some((n) => n.prop === prop && axesValues[n.axis] === n.value)) continue;
         const w = winner(cells, cell.part, cell.slot, prop, config);
         const expected = assertFor(w);
         if (!expected) continue;
@@ -422,7 +493,9 @@ export function generateFor(manifestPath, { name, symbols, reactSrc = REACT_SRC 
       const args = [
         'tester',
         `colors: ${themed ? 'colors' : `${colorsClass}.fallback`}`,
-        ...axes.map(([axis]) => `${axis}: ${enumOf(axis)}.${b.axesValues[axis]}`),
+        ...axes.map(
+          ([axis]) => `${axis}: ${enumOf(axis)}.${dartEnumValue(axis, b.axesValues[axis])}`,
+        ),
       ];
       if (b.states.length) args.push(`states: const {${b.states.map((s) => `'${s}'`).join(', ')}}`);
       body.push({ pump: args });

@@ -43,6 +43,25 @@ minimum and does not grow; longer text scrolls inside it (rule 8). It fills the 
 (rule 9) and cannot be resized by the user (rule 7). `width: 100%` is checked by the hand-written
 test, not a generated one: a percentage has no Dart literal to compare with.
 
+`DsToast` mirrors `Toast.Root` and the parts inside it: the leading icon, `Toast.Title`,
+`Toast.Description` and the buttons. Its own prop is `appearance`, whose React values are
+`'default'` and `'card'`. `default` is a reserved word in Dart, so that value is
+`DsToastAppearance.defaultAppearance`: a value keeps its React name, as `DsButton`'s do, unless the
+name is reserved, and then it takes the axis name as a suffix. The generator names it the same way.
+`type` (`neutral`, `success`, `warning`, `danger`) stands for Base UI's `data-type`, which the web's
+toast manager sets; no type on the web is `neutral` here, and it changes only the icon's colour.
+`icon` is the app's own icon, as React's consumer `<svg>`; the toast sizes and colours it and hides
+it from assistive technology. `actions` are the buttons: in the default appearance at most one,
+below the description (`Toast.Action`), and in the card a second row of equal parts. The surface
+fills the width it is given, and the toast is a live region (`Semantics(liveRegion: true)`), so a
+screen reader announces it when it appears.
+
+`DsToast` is only the toast. It has no viewport, no manager, no stack, no timeout and no swipe: the
+app decides where it is placed and when it goes away, so the contract's `viewport` cell is
+`notApplicable`. Close has no prop: React leaves Close unstyled for the consumer to render as a
+button, and here such a button is one of the `actions`. The card draws no border at all, because a
+Flutter side of width 0 draws a hairline where CSS `border: 0` draws nothing.
+
 ## The widgets
 
 | Widget       | Mirrors                                                         | Own props                                                                                    |
@@ -50,6 +69,7 @@ test, not a generated one: a percentage has no Dart literal to compare with.
 | `DsButton`   | [`Button`](../react/src/button/Button.ts) of `@ds/react`        | `variant`, `size`; plus `child`, `onPressed` (null disables it) and `icon`                   |
 | `DsInput`    | [`Input`](../react/src/input/Input.ts) of `@ds/react`           | `leadingIcon`; plus `controller`, `hintText`, `onChanged`, `enabled`, `invalid`, `maxLength` |
 | `DsTextArea` | [`TextArea`](../react/src/text-area/TextArea.ts) of `@ds/react` | none; plus `controller`, `hintText`, `onChanged`, `enabled`, `invalid`, `maxLength`          |
+| `DsToast`    | [`Toast.Root`](../react/src/toast/Toast.ts) of `@ds/react`      | `appearance`; plus `type`, `icon`, `title`, `description`, `actions`                         |
 
 A widget is added **only when a screen report needs it** (ADR 0015, rule 5), not to match the React
 library one for one. A component that exists in React and not here is expected, not a gap to fill
@@ -73,6 +93,12 @@ against the token's Dart name; a colour is checked under every theme. A state of
 (`childState`, the CSS `:has()`) is driven as a state of the widget, and a cell of a part other
 than `root` is read with that part's name. Where a later or more specific cell
 overrides a property, the test asserts it only where this cell wins, as the CSS cascade does.
+
+A compound module, such as Toast, names in the manifest's `props` the entry of `<Name>.props.json`
+the widget mirrors (`Toast.Root`), where its axes are read. A state with a value, such as Base UI's
+`type=success`, is passed to the harness as written, and the harness drives it through the widget's
+props. A property may be marked `notApplicable` for one axis value only, as
+`borderColor[appearance=card]`; it is still asserted for the other values.
 
 `pnpm dart-style-tests:check` fails, locally and in CI, when a committed test differs from what the
 script would generate, when a cell of the contract is in neither list, or when the manifest names a

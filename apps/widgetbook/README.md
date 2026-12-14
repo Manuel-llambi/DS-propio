@@ -32,6 +32,7 @@ The app is never published (ADR 0016, rule 7); it runs locally.
 | `lib/button/`    | The use cases of `DsButton`                                                             |
 | `lib/input/`     | The use cases of `DsInput`                                                              |
 | `lib/text_area/` | The use cases of `DsTextArea`                                                           |
+| `lib/toast/`     | The use cases of `DsToast`                                                              |
 | `web/`           | The web entry `flutter create --platforms=web` wrote; the only platform the app targets |
 | `pubspec.yaml`   | `ds_ui` and `ds_tokens` by path, and `widgetbook`                                       |
 | `dev.mjs`        | The `pnpm dev:widgetbook` launcher                                                      |
@@ -46,12 +47,15 @@ A new widget arrives with its use cases in the same PR (rule 5).
   `variant: primary` … `variant: danger` and `size: sm` … `size: lg`. `DsInput` has no axis: it
   has `default`, and one use case for each prop or state that changes its look, `leading icon`,
   `disabled` and `invalid`. `DsTextArea` has no axis and no own prop: `default`, `disabled` and
-  `invalid`.
+  `invalid`. `DsToast` has `appearance: default` and `appearance: card`, and `plot selection`, the
+  neutral card with two buttons that the app's plot screen shows.
 - **Knobs for every prop.** Each use case starts at its own value and the widget's defaults for the
   rest; the knobs change any of them. `DsButton` has `variant`, `size`, `label`, `disabled` (which
   sets `onPressed` to null) and `leading icon`; `DsInput` has `placeholder`, `leading icon`,
   `disabled`, `invalid`, `max length` and `width`, because it fills the width it is given; `DsTextArea`
-  has the same without `leading icon`.
+  has the same without `leading icon`. `DsToast` has `appearance`, `type`, `title`, `description`
+  (empty for none), `icon`, `actions` (one button in the default appearance, two in the card) and
+  `width`.
 - **The theme addon** switches between the instances of `DsColors`, `light` and `dark` (rule 4). It
   registers the chosen one in `ThemeData.extensions`, as an app does, and paints the page in that
   theme's `bgDefault`.
