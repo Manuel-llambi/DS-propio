@@ -5,3 +5,4 @@ library;
 export 'src/button/ds_button.dart';
 export 'src/input/ds_input.dart';
 export 'src/text_area/ds_text_area.dart';
+export 'src/toast/ds_toast.dart';

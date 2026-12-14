@@ -1,0 +1,50 @@
+{
+  "_doc": "Hand-written. Sorts every cell of Toast.style.json for DsToast (ADR 0015, rule 6): implemented cells get a generated test, notApplicable cells a written reason. Cell identities are part, >slot and [conditions], as scripts/dart-style-tests.mjs prints them. `pnpm dart-style-tests:check` fails when a cell is missing here or no longer exists. DsToast mirrors Toast.Root, so its axes are read from that entry of Toast.props.json (`props`).",
+  "module": "toast",
+  "component": "Toast",
+  "props": "Toast.Root",
+  "implemented": {
+    "root": {
+      "notApplicable": {
+        "outlineStyle": "Removes the focus outline a browser draws on the root, which Base UI makes focusable. The widget takes no focus of its own and draws no outline, so there is nothing to remove and nothing to observe.",
+        "borderColor[appearance=card]": "The card has `border: 0`, and the widget draws no border at all (BorderSide.none), because a Flutter side of width 0 draws a one-pixel hairline. With no border drawn there is no colour to observe; the card cell's own `borderWidth` 0 is checked.",
+        "borderStyle[appearance=card]": "The card has `border: 0`, and the widget draws no border at all (BorderSide.none), because a Flutter side of width 0 draws a one-pixel hairline. With no border drawn its style is `none`, which is also what the CSS shorthand `border: 0` computes; the contract records only its width."
+      }
+    },
+    "root>icon": {},
+    "root>icon[state=type=success]": {},
+    "root>icon[state=type=warning]": {},
+    "root>icon[state=type=danger]": {},
+    "content": {
+      "notApplicable": {
+        "minWidth": "Resets the automatic minimum width of a flex item, so the text can shrink below its content. The content sits in an Expanded, which gives it the remaining width and nothing more; there is no minimum to observe."
+      }
+    },
+    "title": {
+      "notApplicable": {
+        "margin": "Resets the margin a browser gives a heading. A Flutter Text has no margin of its own, so there is nothing to reset and nothing to observe."
+      }
+    },
+    "description": {
+      "notApplicable": {
+        "margin": "Resets the margin a browser gives a paragraph. A Flutter Text has no margin of its own, so there is nothing to reset and nothing to observe."
+      }
+    },
+    "action": {
+      "notApplicable": {
+        "marginTop[appearance=card]": "In the card the actions are direct children of Root, where `root>children[appearance=card]` (specificity 0,3,0) sets their margin-top to 0 over this cell's `spacing.8`; that cell checks the 0. The generator compares the cells of one part and slot, so it cannot see that override across them."
+      }
+    },
+    "root[appearance=card]": {},
+    "root>icon[appearance=card]": {},
+    "root>children[appearance=card]": {
+      "notApplicable": {
+        "minWidth": "Resets the automatic minimum width of a flex item, so two buttons share the row in equal halves whatever their labels. Each action sits in an Expanded, which gives it its share and nothing more; there is no minimum to observe."
+      }
+    },
+    "title[appearance=card]": {}
+  },
+  "notApplicable": {
+    "viewport": "The viewport places and stacks toasts on the screen (fixed to a corner, z-index, the gap between toasts). DsToast is only the toast: the app places it, and there is no viewport, manager or stack in the widget."
+  }
+}

@@ -41,12 +41,12 @@ uso dentro de `packages/ui_dart/` haría que el paquete que consume la app depen
 
 ## Contrato
 
-| Aspecto                  | Ubicación                                                                                                                                                                                                                          |
-| ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| La app (reglas 1 a 4)    | [`apps/widgetbook/`](../../apps/widgetbook/README.md); los casos de uso de `DsButton` en `apps/widgetbook/lib/button/`, los de `DsInput` en `apps/widgetbook/lib/input/` y los de `DsTextArea` en `apps/widgetbook/lib/text_area/` |
-| Cómo se corre            | `pnpm dev:widgetbook`, en el `package.json` raíz, que ejecuta `flutter run -d chrome` con [`apps/widgetbook/dev.mjs`](../../apps/widgetbook/dev.mjs)                                                                               |
-| Aplicación de la regla 6 | El job `dart` de [`.github/workflows/verify.yml`](../../.github/workflows/verify.yml): `flutter analyze` y `flutter build web` sobre la app                                                                                        |
-| El equivalente web       | [`apps/storybook/README.md`](../../apps/storybook/README.md)                                                                                                                                                                       |
+| Aspecto                  | Ubicación                                                                                                                                                                                                                                                                            |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| La app (reglas 1 a 4)    | [`apps/widgetbook/`](../../apps/widgetbook/README.md); los casos de uso de `DsButton` en `apps/widgetbook/lib/button/`, los de `DsInput` en `apps/widgetbook/lib/input/`, los de `DsTextArea` en `apps/widgetbook/lib/text_area/` y los de `DsToast` en `apps/widgetbook/lib/toast/` |
+| Cómo se corre            | `pnpm dev:widgetbook`, en el `package.json` raíz, que ejecuta `flutter run -d chrome` con [`apps/widgetbook/dev.mjs`](../../apps/widgetbook/dev.mjs)                                                                                                                                 |
+| Aplicación de la regla 6 | El job `dart` de [`.github/workflows/verify.yml`](../../.github/workflows/verify.yml): `flutter analyze` y `flutter build web` sobre la app                                                                                                                                          |
+| El equivalente web       | [`apps/storybook/README.md`](../../apps/storybook/README.md)                                                                                                                                                                                                                         |
 
 ### Estado de la implementación
 
