@@ -4,7 +4,7 @@
 - **Fecha:** 2026-11-14
 - **Responsables:** cris
 - **Etiquetas:** components, governance
-- **Relacionados:** [ADR 0003 — `@ds/react` depende de `@base-ui/react` y reexporta sin cambios cada punto de entrada de componente](./0003-the-library-re-exports-base-ui-entry-points-unchanged.md), [ADR 0005 — Una carpeta por componente, con el nombre de su punto de entrada de Base UI](./0005-one-folder-per-component-named-after-its-base-ui-entry-point.md), [ADR 0014 — El estilo de cada componente se extrae de su CSS Module a un contrato generado, uno por componente](./0014-each-component-style-is-extracted-from-its-css-module-to-a-generated-contract.md), [ADR 0015 — Los widgets de Flutter viven en este repositorio, como un paquete Dart junto al de tokens](./0015-flutter-widgets-live-in-this-repo-as-a-dart-package-beside-the-tokens.md)
+- **Relacionados:** [ADR 0003 — `@ds/react` depende de `@base-ui/react` y reexporta sin cambios cada punto de entrada de componente](./0003-the-library-re-exports-base-ui-entry-points-unchanged.md), [ADR 0005 — Una carpeta por componente, con el nombre de su punto de entrada de Base UI](./0005-one-folder-per-component-named-after-its-base-ui-entry-point.md), [ADR 0014 — El estilo de cada componente se extrae de su CSS Module a un contrato generado, uno por componente](./0014-each-component-style-is-extracted-from-its-css-module-to-a-generated-contract.md), [ADR 0015 — Los widgets de Flutter viven en este repositorio, como un paquete Dart junto al de tokens](./0015-flutter-widgets-live-in-this-repo-as-a-dart-package-beside-the-tokens.md), [ADR 0018 — Un servidor MCP de solo lectura en `packages/mcp` sirve a los agentes los artefactos que este repositorio ya genera y verifica](./0018-a-read-only-mcp-server-in-packages-mcp-serves-the-artifacts-the-repo-already-checks.md)
 
 ## Contexto
 
@@ -38,6 +38,10 @@ clasifica nada. No nombra ejes, ni valores canónicos, ni desviaciones.
    `null`.
 5. Un catálogo que no coincide con los tipos hace fallar `pnpm verify` y CI. Un cambio en la
    superficie de props se integra junto con el catálogo regenerado.
+6. Cada prop registra su `origin`: `"ds"` si la declara esta biblioteca y `"base-ui"` si la declara
+   `@base-ui/react`. Se deriva del archivo de origen de la declaración, no de una lista escrita a
+   mano. El campo sube la versión del esquema del catálogo de 1.0 a 1.1
+   ([ADR 0018](./0018-a-read-only-mcp-server-in-packages-mcp-serves-the-artifacts-the-repo-already-checks.md)).
 
 ## Contrato
 
@@ -76,6 +80,8 @@ clasifica nada. No nombra ejes, ni valores canónicos, ni desviaciones.
   exportado con otra convención de mayúsculas se omitiría, sin error en ninguno de los dos casos.
 - **Fallo silencioso:** un valor por defecto es lo que diga la etiqueta `@default`. Una etiqueta
   incorrecta upstream se copia fielmente.
+- **Fallo silencioso:** `origin` sigue a la declaración, no a la intención. Una prop propia que se
+  declara reutilizando un tipo de Base UI se registra como `"base-ui"`.
 
 ## Alternativas consideradas
 
