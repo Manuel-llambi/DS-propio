@@ -101,8 +101,9 @@ the documentation bundled with the dependency, under `docs/react/components/` in
 ### The prop catalogue
 
 `<Name>.props.json` and `prop-catalogue.json` are written by `pnpm prop-catalogue` from the types
-the barrel exports: for each prop its type, its documented default (`null` when none is documented)
-and whether it is required. Start at the index to find where a prop is used, then open one
+the barrel exports: for each prop its type, its documented default (`null` when none is documented),
+whether it is required, and its `origin` — `"ds"` when a file of this package declares it,
+`"base-ui"` when `@base-ui/react` does (ADR 0006, rule 6). Start at the index to find where a prop is used, then open one
 module's file. Never edit them by hand.
 
 `pnpm prop-catalogue:check` fails when they no longer match the types — after an upgrade of
