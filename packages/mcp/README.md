@@ -5,6 +5,18 @@ A read-only MCP server that serves the design system's checked artifacts to agen
 The tool contract is the
 [MCP server design spec](../../docs/superpowers/specs/2026-12-15-ds-mcp-design.md).
 
+## Layout
+
+```
+src/index.ts         the Hono app and Vercel entry: POST /mcp, a landing page at /, /health; no auth
+src/mcp.ts           the MCP handler and the server instructions sent on initialize
+src/tools/           one file per tool, registered in tools/index.ts
+src/data/            typed accessors over the bundle: names, props, style, tokens, records, validation
+src/lib/             the ok() / err() result helpers
+src/generated/       ds-data.json, the bundle (see below)
+scripts/             bundle-data.mjs; dev.ts and check.ts, the local server and the handshake checker
+```
+
 ## The data bundle
 
 The server answers only from one generated file, `src/generated/ds-data.json`, so the deployed
