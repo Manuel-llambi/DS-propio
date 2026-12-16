@@ -81,19 +81,17 @@ nuevo pipeline de extracción que haya que mantener confiable por separado.
 
 ## Contrato
 
-Todavía no está construido; por eso el registro es **Draft**. El contrato de las herramientas existe
-como spec; el paquete, su script de empaquetado, el resolutor exportado, el campo `origin` y el test
-de handshake están planificados.
+Construido en `packages/mcp/`. El registro sigue en **Draft** hasta que el responsable lo acepte.
 
-| Aspecto                          | Ubicación                                                                                                           |
-| -------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
-| Las herramientas y sus schemas   | [`docs/superpowers/specs/2026-12-15-ds-mcp-design.md`](../superpowers/specs/2026-12-15-ds-mcp-design.md)            |
-| Los artefactos que sirve         | `packages/react/prop-catalogue.json`, los contratos de estilo (ADR 0014), `packages/tokens/tokens/`, `.figma/maps/` |
-| El paquete y sus datos generados | `packages/mcp/` (planificado), con su propio README como documento de entrada                                       |
-| El resolutor de alias (regla 8)  | `packages/tokens/scripts/` (planificado: extraído de `build.mjs` y exportado)                                       |
-| El campo `origin` (regla 9)      | [`scripts/prop-catalogue.mjs`](../../scripts/prop-catalogue.mjs) (planificado)                                      |
-| El redespliegue (regla 10)       | el `ignoreCommand` del `vercel.json` del paquete (planificado); detalle en la spec                                  |
-| Aplicación                       | `pnpm verify` y el job `verify` de CI: typecheck, check de los datos empaquetados y handshake                       |
+| Aspecto                          | Ubicación                                                                                                                                                                                     |
+| -------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Las herramientas y sus schemas   | [`docs/superpowers/specs/2026-12-15-ds-mcp-design.md`](../superpowers/specs/2026-12-15-ds-mcp-design.md), implementadas en [`packages/mcp/src/tools/`](../../packages/mcp/src/tools/index.ts) |
+| Los artefactos que sirve         | `packages/react/prop-catalogue.json`, los contratos de estilo (ADR 0014), `packages/tokens/tokens/`, `.figma/maps/`                                                                           |
+| El paquete y sus datos generados | [`packages/mcp/`](../../packages/mcp/README.md); el paquete de datos lo escribe [`packages/mcp/scripts/bundle-data.mjs`](../../packages/mcp/scripts/bundle-data.mjs) (`pnpm mcp-data`)        |
+| El resolutor de alias (regla 8)  | [`packages/tokens/scripts/resolve.mjs`](../../packages/tokens/scripts/resolve.mjs), exportado como `@ds/tokens/resolve`                                                                       |
+| El campo `origin` (regla 9)      | [`scripts/prop-catalogue.mjs`](../../scripts/prop-catalogue.mjs)                                                                                                                              |
+| El redespliegue (regla 10)       | el `ignoreCommand` de [`packages/mcp/vercel.json`](../../packages/mcp/vercel.json)                                                                                                            |
+| Aplicación                       | `pnpm verify` y el job `verify` de CI: `pnpm typecheck`, `pnpm mcp-data:check` y el test de handshake en `pnpm test`                                                                          |
 
 ## Consecuencias
 

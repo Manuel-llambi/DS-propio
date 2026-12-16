@@ -32,6 +32,7 @@ packages/react/    @ds/react  — React component library. Base UI re-exported, 
 packages/tokens/   @ds/tokens — design tokens as DTCG JSON, one file per collection, built to tokens.css
 packages/tokens_dart/ ds_tokens — the same tokens as a Flutter package; lib/ is generated and committed
 packages/ui_dart/  ds_ui — Flutter widgets mirroring @ds/react, styled from ds_tokens; style tests generated
+packages/mcp/      @ds/mcp — read-only MCP server serving the props, tokens and records to agents (ADR 0018)
 apps/storybook/    storybook-web — preview app, globs the stories beside each component in packages/react
 apps/widgetbook/   Widgetbook app reviewing the widgets of packages/ui_dart, one folder of use cases each
 docs/research/     pre-decision: what is measurably true
@@ -138,6 +139,7 @@ Working against an accepted ADR without updating it is a defect, not a shortcut.
 | Explaining any of this to a designer                   | `docs/documentation/` — plain language. Explanation, not spec: where they disagree, the spec wins. |
 | Authoring or changing a component                      | `packages/react/README.md`                                                                         |
 | Working on tokens                                      | `packages/tokens/README.md`                                                                        |
+| Working on the MCP server or its data bundle           | `packages/mcp/README.md`                                                                           |
 | Mapping an app screen image to the DS and its gaps     | the `ds-screen-report` skill — mockup with DS instances, gaps marked, writes only the report page  |
 | Changing or creating a token or a component            | the `ds-change` skill — the Figma ⇄ code cycle, Figma synced only after the merge                  |
 | Connecting a merged `ds_ui` widget to an app           | the `ds-connect-app` skill — the app's adoption table says where it goes                           |
