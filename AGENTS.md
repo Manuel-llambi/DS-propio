@@ -32,6 +32,7 @@ packages/react/    @ds/react  — React component library. Base UI re-exported, 
 packages/tokens/   @ds/tokens — design tokens as DTCG JSON, one file per collection, built to tokens.css
 packages/tokens_dart/ ds_tokens — the same tokens as a Flutter package; lib/ is generated and committed
 packages/ui_dart/  ds_ui — Flutter widgets mirroring @ds/react, styled from ds_tokens; style tests generated
+packages/mcp/      @ds/mcp — read-only MCP server serving the props, tokens and records to agents (ADR 0018)
 apps/storybook/    storybook-web — preview app, globs the stories beside each component in packages/react
 apps/widgetbook/   Widgetbook app reviewing the widgets of packages/ui_dart, one folder of use cases each
 docs/research/     pre-decision: what is measurably true
@@ -104,6 +105,7 @@ pnpm prop-catalogue      # regenerate the prop catalogue from the library's type
 pnpm style-contract      # regenerate each component's style contract from its CSS Module — never edit it by hand
 pnpm dart-style-tests    # regenerate each Flutter widget's style tests from its manifest — never edit them by hand
 pnpm tokens-dart:check   # the committed Dart token package matches what `pnpm build` would generate
+pnpm mcp-data           # regenerate the MCP server's data bundle from the artifacts — never edit it by hand
 pnpm verify:docs         # every link, path and command in the docs resolves
 pnpm verify:figma        # .figma/maps validate against their schemas
 ```
@@ -113,8 +115,8 @@ is stale, regenerates it and asks you to review and add it
 ([ADR 0017](./docs/ADR/0017-a-pre-commit-hook-stops-a-commit-whose-generated-token-package-is-stale.md)).
 
 `pnpm verify` chains: `format:check → lint → typecheck → prop-catalogue:check → style-contract:check →
-dart-style-tests:check → adr-index:check → design-index:check → tokens-dart:check → verify:docs →
-verify:figma → build → test`. Flutter's own checks (`flutter analyze`, `flutter test`, `flutter build web`)
+dart-style-tests:check → adr-index:check → design-index:check → tokens-dart:check → mcp-data:check →
+verify:docs → verify:figma → build → test`. Flutter's own checks (`flutter analyze`, `flutter test`, `flutter build web`)
 need the Flutter SDK and run in CI's `dart` job; see each Dart package's README to run them locally.
 
 ## Governance lives in the ADRs — consult the one your task touches
@@ -137,6 +139,7 @@ Working against an accepted ADR without updating it is a defect, not a shortcut.
 | Explaining any of this to a designer                   | `docs/documentation/` — plain language. Explanation, not spec: where they disagree, the spec wins. |
 | Authoring or changing a component                      | `packages/react/README.md`                                                                         |
 | Working on tokens                                      | `packages/tokens/README.md`                                                                        |
+| Working on the MCP server or its data bundle           | `packages/mcp/README.md`                                                                           |
 | Mapping an app screen image to the DS and its gaps     | the `ds-screen-report` skill — mockup with DS instances, gaps marked, writes only the report page  |
 | Changing or creating a token or a component            | the `ds-change` skill — the Figma ⇄ code cycle, Figma synced only after the merge                  |
 | Connecting a merged `ds_ui` widget to an app           | the `ds-connect-app` skill — the app's adoption table says where it goes                           |

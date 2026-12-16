@@ -101,8 +101,9 @@ the documentation bundled with the dependency, under `docs/react/components/` in
 ### The prop catalogue
 
 `<Name>.props.json` and `prop-catalogue.json` are written by `pnpm prop-catalogue` from the types
-the barrel exports: for each prop its type, its documented default (`null` when none is documented)
-and whether it is required. Start at the index to find where a prop is used, then open one
+the barrel exports: for each prop its type, its documented default (`null` when none is documented),
+whether it is required, and its `origin` — `"ds"` when a file of this package declares it,
+`"base-ui"` when `@base-ui/react` does (ADR 0006, rule 6). Start at the index to find where a prop is used, then open one
 module's file. Never edit them by hand.
 
 `pnpm prop-catalogue:check` fails when they no longer match the types — after an upgrade of
@@ -271,9 +272,11 @@ token; the gaps are values Figma does not bind and states it does not draw.
 it, names it, validates it and sets `data-invalid`, `data-disabled`, `data-focused` and `data-filled`
 on it, as it does for `Input`
 ([ADR 0012](../../docs/ADR/0012-textarea-is-its-own-module-over-a-native-textarea-not-an-input-axis.md)).
-It has no props of our own: it takes the native `<textarea>` attributes (`rows` included), plus
-`className` and `style` as a string or a function of the state, and `onValueChange`. `render` is not
-accepted; the element is always a `<textarea>`.
+It adds no design props: there is no variant or size axis. It takes the native `<textarea>`
+attributes (`rows` included), plus `className` and `style` as a string or a function of the state,
+and `onValueChange`. Those three are declared by hand in `TextAreaProps`, because Base UI types its
+control over `<input>`, so the prop catalogue records their `origin` as `"ds"`: a Base UI change to
+the same props does not reach them. `render` is not accepted; the element is always a `<textarea>`.
 
 - **The types are adapted by hand.** `Field.Control` is typed over `<input>`; the module casts the
   props and the ref. A Base UI release that makes `Field.Control` depend on `<input>` would not be a

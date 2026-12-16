@@ -36,6 +36,11 @@ A script that belongs to one package lives in that package. The token build, for
 with `--check` it is also the **gate** `pnpm tokens-dart:check`, which fails when the committed Dart
 package differs from what the build would generate.
 
+So is the MCP server's data bundle,
+[`packages/mcp/scripts/bundle-data.mjs`](../packages/mcp/scripts/bundle-data.mjs): `pnpm mcp-data`
+writes it, and `pnpm mcp-data:check` is the **gate** that fails when the committed bundle differs from
+what the props, style contracts, tokens, Figma maps and records would produce (ADR 0018).
+
 ## The rule these follow
 
 A gate belongs here when its breach **produces no error anywhere else**. A malformed `.figma` map

@@ -1,0 +1,22 @@
+{
+  "name": "@ds/mcp",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Read-only MCP server that serves the design system's checked artifacts to agents (ADR 0018).",
+  "scripts": {
+    "dev": "tsx watch scripts/dev.ts",
+    "check": "tsx scripts/check.ts"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.26.0",
+    "hono": "^4.7.11",
+    "mcp-handler": "1.1.0",
+    "zod": "^3.25.11"
+  },
+  "devDependencies": {
+    "@ds/tokens": "workspace:*",
+    "@hono/node-server": "^1.14.0",
+    "tsx": "^4.19.0"
+  }
+}

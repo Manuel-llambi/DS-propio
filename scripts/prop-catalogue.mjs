@@ -22,6 +22,9 @@
  * TypeScript lib — that is, when the library or its behaviour layer declared it. Attributes that
  * exist only because the part renders an HTML element (`onClick`, `aria-*`, `ref`) are not listed.
  *
+ * `origin` is `"ds"` or `"base-ui"`: who declared the prop, from the source file of its
+ * declaration (see `originOf`).
+ *
  * `default` is the prop's `@default` JSDoc tag, verbatim. `null` means none is documented, which
  * is not the same as "has no default" — it records what the source states and nothing more.
  *
@@ -44,7 +47,8 @@ const BARREL = join(SRC_DIR, 'index.ts');
 const TSCONFIG = join(PKG_DIR, 'tsconfig.json');
 const INDEX_FILE = join(PKG_DIR, 'prop-catalogue.json');
 const PROPS_SUFFIX = '.props.json';
-const SCHEMA_VERSION = '1.0';
+// 1.1 adds `origin` to every prop (ADR 0006, rule 6).
+const SCHEMA_VERSION = '1.1';
 
 const check = process.argv.includes('--check');
 
@@ -130,6 +134,44 @@ const isExternalDeclaration = (declaration) => {
   return file.includes('/node_modules/@types/') || file.includes('/node_modules/typescript/');
 };
 
+/**
+ * Who declared a prop (ADR 0006, rule 6): `"ds"` when this library does, `"base-ui"` when
+ * `@base-ui/react` does. Read from the source file of each of the prop's declarations, never from a
+ * list of names.
+ *
+ *   - A declaration under `packages/react/` (outside node_modules) is the library's: `"ds"`.
+ *   - A declaration under `node_modules/@base-ui/react/` is Base UI's: `"base-ui"`.
+ *   - Declarations in `@types/*` and the TypeScript lib (React's own types, for `ref` or `id`) never
+ *     decide the origin. A prop declared only there is not listed at all (see `readProps`); a prop
+ *     Base UI also declares is Base UI's.
+ *   - When the library and Base UI both declare a prop (an own declaration that narrows or replaces
+ *     Base UI's), it is `"ds"`: the library declared it, which is what rule 6 asks.
+ *   - A declaration anywhere else (another package in node_modules, another folder of the repo) fails
+ *     the run, naming the prop and the file. A new source is a decision to make, not a guess to emit.
+ *
+ * `origin` follows the declaration, not the intent: an own prop whose declaration reuses a Base UI
+ * type is recorded as `"base-ui"` (ADR 0006, the silent failure about `origin`).
+ */
+const DS_DIR = `${posix(PKG_DIR)}/`;
+function originOf(declarations, where) {
+  const origins = new Set();
+  for (const declaration of declarations) {
+    if (isExternalDeclaration(declaration)) continue;
+    const file = posix(declaration.getSourceFile().fileName);
+    if (file.includes('/node_modules/@base-ui/react/')) origins.add('base-ui');
+    else if (file.startsWith(DS_DIR) && !file.includes('/node_modules/')) origins.add('ds');
+    else {
+      const at = file.lastIndexOf('/node_modules/');
+      fail(
+        `${where}: declared in ${at === -1 ? rel(file) : file.slice(at + 1)}, which is neither ` +
+          '`packages/react/` nor `@base-ui/react`. Decide its origin in `originOf` before listing it.',
+      );
+    }
+  }
+  if (!origins.size) fail(`${where}: has no declaration to read its origin from.`);
+  return origins.has('ds') ? 'ds' : 'base-ui';
+}
+
 /** The props a consumer can pass to a callable export, or `null` when it is not a component. */
 function readProps(checker, symbol, name, at, where) {
   if (!/^[A-Z]/.test(name)) return null;
@@ -168,8 +210,14 @@ function readProps(checker, symbol, name, at, where) {
       const tag = prop.getJsDocTags(checker).find((t) => t.name === 'default');
       const def = tag ? ts.displayPartsToString(tag.text).trim() : null;
 
-      const entry = merged.get(prop.name) ?? { types: new Set(), defaults: new Set(), seen: 0 };
+      const entry = merged.get(prop.name) ?? {
+        types: new Set(),
+        defaults: new Set(),
+        origins: new Set(),
+        seen: 0,
+      };
       entry.types.add((kept.length ? kept : members).join(' | '));
+      entry.origins.add(originOf(declarations, `${where}.${prop.name}`));
       if (def !== null && def !== '') entry.defaults.add(def);
       entry.required = (entry.required ?? true) && !optional;
       entry.seen++;
@@ -186,6 +234,8 @@ function readProps(checker, symbol, name, at, where) {
       default: defaults.length ? defaults.join(' | ') : null,
       // Required only when every shape of the props has it and none marks it optional.
       required: entry.required && entry.seen === shapes.length,
+      // Across shapes, as within one: if the library declares it in any shape, it is its own.
+      origin: entry.origins.has('ds') ? 'ds' : 'base-ui',
     };
   }
   return props;
@@ -409,7 +459,7 @@ function describeDrift(file, before, after) {
         if (!pa[prop]) lines.push(`+ ${name} · ${prop}`);
         else if (!pb[prop]) lines.push(`- ${name} · ${prop}`);
         else
-          for (const field of ['type', 'default', 'required'])
+          for (const field of ['type', 'default', 'required', 'origin'])
             if (pa[prop][field] !== pb[prop][field])
               lines.push(
                 `~ ${name} · ${prop} · ${field}: ${JSON.stringify(pa[prop][field])} -> ${JSON.stringify(pb[prop][field])}`,
