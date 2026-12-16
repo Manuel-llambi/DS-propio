@@ -272,9 +272,11 @@ token; the gaps are values Figma does not bind and states it does not draw.
 it, names it, validates it and sets `data-invalid`, `data-disabled`, `data-focused` and `data-filled`
 on it, as it does for `Input`
 ([ADR 0012](../../docs/ADR/0012-textarea-is-its-own-module-over-a-native-textarea-not-an-input-axis.md)).
-It has no props of our own: it takes the native `<textarea>` attributes (`rows` included), plus
-`className` and `style` as a string or a function of the state, and `onValueChange`. `render` is not
-accepted; the element is always a `<textarea>`.
+It adds no design props: there is no variant or size axis. It takes the native `<textarea>`
+attributes (`rows` included), plus `className` and `style` as a string or a function of the state,
+and `onValueChange`. Those three are declared by hand in `TextAreaProps`, because Base UI types its
+control over `<input>`, so the prop catalogue records their `origin` as `"ds"`: a Base UI change to
+the same props does not reach them. `render` is not accepted; the element is always a `<textarea>`.
 
 - **The types are adapted by hand.** `Field.Control` is typed over `<input>`; the module casts the
   props and the ref. A Base UI release that makes `Field.Control` depend on `<input>` would not be a
