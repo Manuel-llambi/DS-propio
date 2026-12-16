@@ -74,6 +74,12 @@ jobs:
       # regenerated for Dart leaves the app on old values, and every other step stays green.
       - run: pnpm tokens-dart:check
 
+      # The MCP server answers from a committed bundle of the props, style contracts, tokens, Figma
+      # maps and records (ADR 0018). A change to any of them that is not re-bundled builds fine, and
+      # Vercel redeploys only when packages/mcp/ changes, so the server would keep serving the old
+      # answer with full authority. Runs after the catalogue and contract checks it reads from.
+      - run: pnpm mcp-data:check
+
       # This repo points instead of restating, so its characteristic defect is a pointer that
       # resolves to nothing: a moved file, a deleted skill, a `pnpm` script that was never
       # added. Docs still render, the build still passes, the reader lands on nothing.
@@ -170,6 +176,11 @@ jobs:
       # The scope moved, so the workspace links have to be re-resolved. No --frozen-lockfile:
       # the lockfile legitimately changes here, and that is the point of the step.
       - run: pnpm install --no-frozen-lockfile
+
+      # The MCP data bundle holds the identity and the records as data, and the rename rules cannot
+      # reproduce in it what they do to each source (the class prefix moves in .md files only), so
+      # it is regenerated from the renamed sources, the way the lockfile is.
+      - run: pnpm mcp-data
 
       - name: the renamed repo must still be green
         run: pnpm verify

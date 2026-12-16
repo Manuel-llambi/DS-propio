@@ -47,7 +47,7 @@ function countDefined(text, prefix) {
 }
 
 /** Every record, in file-name order. `README.md` and `_template.md` are not records. */
-function readRecords() {
+export function readRecords() {
   const errors = [];
   const records = readdirSync(DESIGN_DIR)
     .filter((f) => f.endsWith('.md') && f !== 'README.md' && !f.startsWith('_'))
@@ -131,57 +131,62 @@ function parseTable(region) {
     });
 }
 
-const readme = readFileSync(README, 'utf8');
-const startAt = readme.indexOf(START);
-const endAt = readme.indexOf(END);
-if (startAt === -1 || endAt === -1) {
-  console.error(
-    `design-index failed — docs/design/README.md has no generated region.\n` +
-      `Add these two markers around the index table:\n  ${START}\n  ${END}`,
-  );
-  process.exit(1);
-}
+// Run only as a script: the bundle script of packages/mcp imports readRecords from here (OQ10).
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) main();
 
-let records;
-try {
-  records = readRecords();
-} catch (e) {
-  console.error(`design-index failed — a record is malformed:\n  ${e.message}`);
-  process.exit(1);
-}
-
-const table = renderTable(records);
-
-if (check) {
-  const key = (r) => [r.file, r.title, r.owns, r.principles, r.questions, r.status].join('|');
-  const current = parseTable(readme.slice(startAt + START.length, endAt));
-  const expected = parseTable(table);
-  const cur = current.map(key);
-  const exp = expected.map(key);
-
-  const missing = expected.filter((r) => !cur.includes(key(r)));
-  const extra = current.filter((r) => !exp.includes(key(r)));
-
-  if (missing.length || extra.length) {
-    console.error('design-index:check failed — the index does not match the records.\n');
-    for (const r of missing)
-      console.error(`  missing or stale:  ${r.file} — ${r.title} (${r.status})`);
-    for (const r of extra)
-      console.error(`  not a record:      ${r.file} — ${r.title} (${r.status})`);
-    console.error('\nRun `pnpm design-index` to regenerate, then commit the result.');
+function main() {
+  const readme = readFileSync(README, 'utf8');
+  const startAt = readme.indexOf(START);
+  const endAt = readme.indexOf(END);
+  if (startAt === -1 || endAt === -1) {
+    console.error(
+      `design-index failed — docs/design/README.md has no generated region.\n` +
+        `Add these two markers around the index table:\n  ${START}\n  ${END}`,
+    );
     process.exit(1);
   }
-  console.log(`design-index:check OK — ${records.length} record(s) indexed.`);
-} else {
-  const next =
-    readme.slice(0, startAt + START.length) + '\n\n' + table + '\n\n' + readme.slice(endAt);
-  if (next === readme) {
-    console.log(`design-index — already current (${records.length} record(s)).`);
+
+  let records;
+  try {
+    records = readRecords();
+  } catch (e) {
+    console.error(`design-index failed — a record is malformed:\n  ${e.message}`);
+    process.exit(1);
+  }
+
+  const table = renderTable(records);
+
+  if (check) {
+    const key = (r) => [r.file, r.title, r.owns, r.principles, r.questions, r.status].join('|');
+    const current = parseTable(readme.slice(startAt + START.length, endAt));
+    const expected = parseTable(table);
+    const cur = current.map(key);
+    const exp = expected.map(key);
+
+    const missing = expected.filter((r) => !cur.includes(key(r)));
+    const extra = current.filter((r) => !exp.includes(key(r)));
+
+    if (missing.length || extra.length) {
+      console.error('design-index:check failed — the index does not match the records.\n');
+      for (const r of missing)
+        console.error(`  missing or stale:  ${r.file} — ${r.title} (${r.status})`);
+      for (const r of extra)
+        console.error(`  not a record:      ${r.file} — ${r.title} (${r.status})`);
+      console.error('\nRun `pnpm design-index` to regenerate, then commit the result.');
+      process.exit(1);
+    }
+    console.log(`design-index:check OK — ${records.length} record(s) indexed.`);
   } else {
-    writeFileSync(README, next);
-    console.log(
-      `design-index — wrote ${records.length} record(s) into docs/design/README.md.\n` +
-        `Run \`pnpm format\` to let Prettier align the table.`,
-    );
+    const next =
+      readme.slice(0, startAt + START.length) + '\n\n' + table + '\n\n' + readme.slice(endAt);
+    if (next === readme) {
+      console.log(`design-index — already current (${records.length} record(s)).`);
+    } else {
+      writeFileSync(README, next);
+      console.log(
+        `design-index — wrote ${records.length} record(s) into docs/design/README.md.\n` +
+          `Run \`pnpm format\` to let Prettier align the table.`,
+      );
+    }
   }
 }

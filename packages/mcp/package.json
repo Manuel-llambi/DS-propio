@@ -1,0 +1,10 @@
+{
+  "name": "@ds/mcp",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Read-only MCP server that serves the design system's checked artifacts to agents (ADR 0018).",
+  "devDependencies": {
+    "@ds/tokens": "workspace:*"
+  }
+}

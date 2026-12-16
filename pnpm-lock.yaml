@@ -67,6 +67,12 @@ importers:
         specifier: ^7.0.0
         version: 7.3.8(@types/node@24.19.2)
 
+  packages/mcp:
+    devDependencies:
+      '@ds/tokens':
+        specifier: workspace:*
+        version: link:../tokens
+
   packages/react:
     dependencies:
       '@base-ui/react':

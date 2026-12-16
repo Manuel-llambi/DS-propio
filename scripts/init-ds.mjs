@@ -236,5 +236,8 @@ if (dry) {
 } else {
   console.log('\nDone. Next:');
   console.log('  pnpm install        # the workspace links move with the scope');
+  console.log(
+    '  pnpm mcp-data       # the MCP data bundle is regenerated from the renamed sources',
+  );
   console.log('  pnpm verify         # should be green on an empty repo');
 }
