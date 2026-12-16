@@ -5,10 +5,12 @@
   "type": "module",
   "description": "Design tokens authored as DTCG 2025.10 JSON, built to one stylesheet of CSS custom properties.",
   "files": [
-    "build"
+    "build",
+    "scripts/resolve.mjs"
   ],
   "exports": {
-    "./tokens.css": "./build/tokens.css"
+    "./tokens.css": "./build/tokens.css",
+    "./resolve": "./scripts/resolve.mjs"
   },
   "scripts": {
     "build": "node scripts/build.mjs"

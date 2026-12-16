@@ -23,7 +23,8 @@ const BUILD_SCRIPT = resolve(TOKENS_PACKAGE, 'scripts', 'build.mjs');
 /** A staged path that can change what the build generates, or what is committed from it. */
 const isTokenPath = (path) =>
   path.startsWith('packages/tokens/tokens/') ||
-  path === 'packages/tokens/scripts/build.mjs' ||
+  // The build and the resolver it imports (scripts/resolve.mjs): both shape the generated output.
+  path.startsWith('packages/tokens/scripts/') ||
   path === 'ds.config.json' ||
   path.startsWith('packages/tokens_dart/');
 

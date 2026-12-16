@@ -103,7 +103,14 @@ type, a value shape it cannot print, a path declared twice, theme files that dec
 paths, and two paths that would print the same property name. It never skips a token. Output is
 deterministic: names in code-point order, LF endings, no timestamps or paths.
 
-The tests are in [`tests/tokens-build.test.mjs`](../../tests/tokens-build.test.mjs).
+Loading the resolver, the reference checks and the CSS value printing are in
+[`scripts/resolve.mjs`](./scripts/resolve.mjs), which `build.mjs` imports. It is exported as
+`@ds/tokens/resolve` so another workspace package resolves tokens with the same code instead of its
+own: `resolveTokens(resolverPath)` returns the merged sets and one namespace per theme, and
+`cssSerializers`, `typeOf` and `printAll` print a value the way `tokens.css` does.
+
+The tests are in [`tests/tokens-build.test.mjs`](../../tests/tokens-build.test.mjs) and
+[`tests/tokens-resolve.test.mjs`](../../tests/tokens-resolve.test.mjs).
 
 ## The Dart package
 
