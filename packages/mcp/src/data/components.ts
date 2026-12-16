@@ -12,7 +12,7 @@ import {
   type StyleCell,
   type StyleValue,
 } from './bundle.js';
-import { byCodePoint, closest, ToolInputError } from './errors.js';
+import { byCodePoint, closest, echo, ToolInputError } from './errors.js';
 import { cssVar, figmaUrl, importLine } from './naming.js';
 
 export const INCLUDE = ['props', 'summary', 'style', 'figma'] as const;
@@ -21,6 +21,8 @@ export const DEFAULT_INCLUDE: Include[] = ['props', 'summary', 'figma'];
 
 const modules = bundle.catalogue.modules;
 const moduleNames = Object.keys(modules).sort(byCodePoint);
+/** Own keys only: `constructor` or `__proto__` must not resolve to an Object.prototype member. */
+const isModule = (name: string) => Object.hasOwn(modules, name);
 
 /** The component names of a module, in code-point order. */
 function componentsOf(mod: CatalogueModule): string[] {
@@ -56,7 +58,7 @@ export function listComponents(query: string | undefined, limit: number) {
       module: name,
       components: componentsOf(mod),
       import: importLine(exportsOf(mod)),
-      styled: name in bundle.styles,
+      styled: Object.hasOwn(bundle.styles, name),
       inFigma: figmaEntry(mod) !== null,
     };
   });
@@ -66,7 +68,7 @@ export function listComponents(query: string | undefined, limit: number) {
     modules: shown,
   };
   if (!matched.length) {
-    result.hint = `No module or component matches "${query}". Call list_components without query to see all ${moduleNames.length} modules.`;
+    result.hint = `No module or component matches "${echo(query ?? '')}". Call list_components without query to see all ${moduleNames.length} modules.`;
   } else if (matched.length > shown.length) {
     result.hint = `${matched.length} modules match; raise limit to see the other ${matched.length - shown.length}.`;
   }
@@ -89,7 +91,7 @@ interface Resolved {
 export function resolveComponent(name: string): Resolved {
   const n = name.trim();
   const lower = n.toLowerCase();
-  if (modules[lower]) return { module: lower, component: null };
+  if (isModule(lower)) return { module: lower, component: null };
 
   const [head, ...rest] = n.split('.');
   const headLower = head!.toLowerCase();
@@ -103,16 +105,16 @@ export function resolveComponent(name: string): Resolved {
     const component = componentsOf(mod).find((c) => c.toLowerCase() === lower);
     if (component) return { module: owner, component };
     throw new ToolInputError(
-      `Module "${owner}" has no component "${n}". Its components: ${componentsOf(mod).join(', ')}.`,
+      `Module "${owner}" has no component "${echo(n)}". Its components: ${componentsOf(mod).join(', ')}.`,
     );
   }
 
   const candidates = moduleNames.flatMap((m) => [m, ...exportsOf(modules[m]!)]);
   const suggestions = [
-    ...new Set(closest(n, candidates, 10).map((c) => (modules[c] ? c : moduleOfExport(c)))),
+    ...new Set(closest(n, candidates, 10).map((c) => (isModule(c) ? c : moduleOfExport(c)))),
   ].slice(0, 5);
   throw new ToolInputError(
-    `No module or component is named "${n}". Closest modules: ${suggestions.join(', ')}. ` +
+    `No module or component is named "${echo(n)}". Closest modules: ${suggestions.join(', ')}. ` +
       'Call list_components to see every module.',
   );
 }
@@ -190,7 +192,7 @@ export function filterCells(
     const wanted = parts.find((p) => p.toLowerCase() === part.trim().toLowerCase());
     if (!wanted)
       throw new ToolInputError(
-        `Module "${module}" has no part "${part}". Its parts: ${parts.join(', ')}.`,
+        `Module "${module}" has no part "${echo(part)}". Its parts: ${parts.join(', ')}.`,
       );
     selected = selected.filter((c) => c.part === wanted);
   }
@@ -230,7 +232,7 @@ export function getComponent(args: {
 
   const { module, component } = resolveComponent(args.name);
   const mod = modules[module]!;
-  const contract = bundle.styles[module] ?? null;
+  const contract = Object.hasOwn(bundle.styles, module) ? bundle.styles[module]! : null;
   const figma = figmaEntry(mod);
   const source: string[] = [];
   const result: Record<string, unknown> = { module, import: importLine(exportsOf(mod)) };
@@ -250,7 +252,7 @@ export function getComponent(args: {
       const cells = filterCells(module, contract.cells, args.part, args.state);
       const style: Record<string, unknown> = { cells };
       if (!cells.length && args.state !== undefined)
-        style.hint = `No cell of "${module}" matches state "${args.state}". Its states: ${statesOf(contract.cells).join(', ') || 'none'}; "default" selects the cells with no state.`;
+        style.hint = `No cell of "${module}" matches state "${echo(args.state)}". Its states: ${statesOf(contract.cells).join(', ') || 'none'}; "default" selects the cells with no state.`;
       result.style = style;
     } else result.style = null;
   }

@@ -51,4 +51,15 @@ describe('search_tokens', () => {
     expect(r.nearest.map((t: any) => t.path).slice(0, 2)).toEqual(['spacing.16', 'spacing.12']);
     expect(r.nearest.every((t: any) => t.exact === false)).toBe(true);
   });
+
+  it('rejects a blank query instead of matching every token (REL-003)', () => {
+    expect(() => search({ query: '   ' })).toThrow(/query is empty/);
+  });
+
+  it('cuts a long query when the hint repeats it (RISK-003)', () => {
+    const r = search({ query: 'q'.repeat(200) });
+    expect(r.count).toBe(0);
+    expect(r.hint).toContain(`"${'q'.repeat(60)}…"`);
+    expect(r.hint).not.toContain('q'.repeat(61));
+  });
 });

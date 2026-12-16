@@ -77,4 +77,27 @@ describe('MCP handshake', () => {
     const result = await client.callTool('validate_usage', { code: 'a'.repeat(50_001) });
     expect(result.isError).toBe(true);
   });
+
+  it.each([
+    ['get_component', { name: 'n'.repeat(201) }],
+    ['get_component', { name: 'dialog', include: ['style'], part: 'p'.repeat(201) }],
+    ['get_component', { name: 'dialog', include: ['style'], state: 's'.repeat(201) }],
+    ['get_guideline', { topic: 't'.repeat(201) }],
+    ['search_tokens', { query: 'q'.repeat(201) }],
+    ['list_components', { query: 'q'.repeat(201) }],
+  ])('rejects an over-long input to %s by schema (RISK-003)', async (name, args) => {
+    const result = await client.callTool(name, args);
+    expect(result.isError).toBe(true);
+  });
+
+  it('rejects a blank search_tokens query by schema (REL-003)', async () => {
+    const result = await client.callTool('search_tokens', { query: '  \t ' });
+    expect(result.isError).toBe(true);
+  });
+
+  it('answers get_component "constructor" with the unknown-name error (REL-002)', async () => {
+    const result = await client.callTool('get_component', { name: 'constructor' });
+    expect(result.isError).toBe(true);
+    expect(result.content[0]!.text).toMatch(/No module or component is named "constructor"/);
+  });
 });

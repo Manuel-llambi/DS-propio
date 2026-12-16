@@ -3,7 +3,7 @@
  * custom property, its Figma variable and, for semantic colour, its alias and value per theme.
  */
 import { bundle, FIGMA_TOKENS_MAP, type Token } from './bundle.js';
-import { byCodePoint } from './errors.js';
+import { byCodePoint, echo, ToolInputError } from './errors.js';
 import { cssUse, cssVar } from './naming.js';
 import { normalizeText, parseValue, sameValue, valueDistance, type Parsed } from './values.js';
 
@@ -151,6 +151,10 @@ export function searchTokens(args: {
   limit: number;
 }) {
   const query = args.query.trim();
+  if (!query)
+    throw new ToolInputError(
+      'query is empty. Pass part of a token path (brand, spacing) or a value (#ff8a2b, 16px).',
+    );
   let pool = tokens;
   if (args.category) pool = pool.filter((t) => t.category === args.category);
   if (args.tier) pool = pool.filter((t) => t.tier === args.tier);
@@ -184,12 +188,12 @@ export function searchTokens(args: {
       const near = nearest(kindPool, parsed, args.theme, Math.min(args.limit, 5));
       result.nearest = near.map((t) => ({ ...present(t, args.theme), exact: false }));
       result.hint =
-        `No token holds ${query}${args.category ? ` in ${args.category}` : ''}. ` +
+        `No token holds ${echo(query)}${args.category ? ` in ${args.category}` : ''}. ` +
         'The nearest tokens are listed under nearest; none of them is a match.';
       result.source = sourcesOf(near);
       return result;
     }
-    result.hint = `No token path contains "${query}". Search a shorter part of the path (brand, spacing), or a value (#ff8a2b, 16px).`;
+    result.hint = `No token path contains "${echo(query)}". Search a shorter part of the path (brand, spacing), or a value (#ff8a2b, 16px).`;
   }
   result.source = sourcesOf(shown);
   return result;

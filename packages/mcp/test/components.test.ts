@@ -135,4 +135,23 @@ describe('get_component', () => {
       /Its parts: .*popup/,
     );
   });
+
+  it.each(['constructor', '__proto__', 'toString', 'valueOf', 'hasOwnProperty'])(
+    'fails %s as an unknown name, not with a TypeError (REL-002)',
+    (name) => {
+      expect(() => getComponent({ name })).toThrow(/^No module or component is named/);
+    },
+  );
+
+  it('cuts a long name when the error repeats it (RISK-003)', () => {
+    expect(() => getComponent({ name: 'x'.repeat(200) })).toThrow(
+      new RegExp(`named "${'x'.repeat(60)}…"`),
+    );
+  });
+
+  it('reads a blank list_components query as no query (REL-003)', () => {
+    const all = listComponents(undefined, 100) as any;
+    expect(listComponents('   ', 100)).toEqual(all);
+    expect(listComponents('', 100)).toEqual(all);
+  });
 });

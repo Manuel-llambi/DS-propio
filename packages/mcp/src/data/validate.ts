@@ -69,6 +69,8 @@ function locator(code: string) {
 
 // ---- CSS ------------------------------------------------------------------------------------------
 
+const IMPORTANT = '!important';
+
 /** Blank out comments, keeping every offset. Returns whether a comment was left open. */
 function stripComments(code: string): { text: string; open: boolean } {
   let open = false;
@@ -98,7 +100,11 @@ function cssDeclarations(code: string): { declarations: Declaration[]; partial: 
     if (m && !m[4]!.trim().startsWith(':')) {
       const raw = m[4]!;
       const lead = raw.length - raw.trimStart().length;
-      const value = raw.trim().replace(/\s*!important$/i, '');
+      // Trim, then strip a trailing `!important`: an unanchored `\s*!important$` regex rescans a
+      // long whitespace run from every position (quadratic).
+      let value = raw.trim();
+      if (value.slice(-IMPORTANT.length).toLowerCase() === IMPORTANT)
+        value = value.slice(0, -IMPORTANT.length).trimEnd();
       if (value) {
         declarations.push({
           property: m[2]!,
@@ -235,7 +241,25 @@ function entries(body: string, base: number): { text: string; offset: number }[]
   return out;
 }
 
-const STRING_LITERAL = /^(['"])((?:\\.|(?!\1).)*)\1$|^`([^`$]*)`$/s;
+/**
+ * The content of a whole string literal: `'…'` or `"…"` in which every inner quote of its kind is
+ * escaped, or a template literal with no `${`. `null` when the value is anything else. A loop, not
+ * a regex: a regex whose escape and plain-character branches both take a backslash backtracks
+ * exponentially on a run of backslashes.
+ */
+function stringLiteral(raw: string): string | null {
+  const q = raw[0];
+  if (raw.length < 2 || raw[raw.length - 1] !== q) return null;
+  const content = raw.slice(1, -1);
+  if (q === '`') return /[`$]/.test(content) ? null : content;
+  if (q !== "'" && q !== '"') return null;
+  for (let i = 0; i < content.length; i++)
+    if (content[i] === q && content[i - 1] !== '\\') return null;
+  return content;
+}
+
+/** An object key and the `:` after it; the value is the rest of the entry. */
+const KEY = /^(\s*)(?:(['"])([^'"]+)\2|([A-Za-z_$][\w$]*))(\s*):(\s*)/;
 const NUMBER_LITERAL = /^-?(?:\d+\.?\d*|\.\d+)$/;
 
 /** The literal values of every `style={{ … }}` object. Other expressions are not evaluated. */
@@ -250,12 +274,11 @@ function tsxDeclarations(code: string): { declarations: Declaration[]; partial: 
       continue;
     }
     for (const entry of entries(code.slice(open + 1, close), open + 1)) {
-      const kv = /^(\s*)(?:(['"])([^'"]+)\2|([A-Za-z_$][\w$]*))(\s*):(\s*)([\s\S]*?)\s*$/.exec(
-        entry.text,
-      );
+      const kv = KEY.exec(entry.text);
       if (!kv) continue; // a spread or a shorthand property: not a literal
       const property = kv[3] ?? kv[4]!;
-      const rawValue = kv[7]!;
+      // trimEnd, not a lazy `([\s\S]*?)\s*$`, which is quadratic on a long whitespace run.
+      const rawValue = entry.text.slice(kv[0].length).trimEnd();
       const valueOffset =
         entry.offset +
         kv[1]!.length +
@@ -263,9 +286,8 @@ function tsxDeclarations(code: string): { declarations: Declaration[]; partial: 
         kv[5]!.length +
         1 +
         kv[6]!.length;
-      const str = STRING_LITERAL.exec(rawValue);
-      if (str) {
-        const value = str[2] ?? str[3] ?? '';
+      const value = stringLiteral(rawValue);
+      if (value !== null) {
         if (value.trim())
           declarations.push({
             property,
@@ -406,12 +428,7 @@ export function validateUsage(args: {
   theme: Theme;
 }) {
   const prefix = bundle.config.tokenPrefix;
-  const language =
-    args.language !== 'auto'
-      ? args.language
-      : /\bstyle\s*=\s*\{\s*\{|\bimport\s|\bexport\s|<[A-Za-z][\w.]*[\s/>]|=>/.test(args.code)
-        ? 'tsx'
-        : 'css';
+  const language = args.language !== 'auto' ? args.language : detectLanguage(args.code);
   const { declarations, partial } =
     language === 'tsx' ? tsxDeclarations(args.code) : cssDeclarations(args.code);
   const at = locator(args.code);
@@ -515,7 +532,25 @@ export function validateUsage(args: {
     findings,
   };
   if (partial) result.partial = true;
+  if (!declarations.length && args.code.trim())
+    result.hint =
+      language === 'tsx'
+        ? 'Nothing was checked: read as TSX, the code has no literal value in a style={{ … }} ' +
+          'object. If it is a stylesheet, call validate_usage again with language: "css".'
+        : 'Nothing was checked: read as CSS, the code has no property: value declaration. If it ' +
+          'is TSX, call validate_usage again with language: "tsx".';
   return result;
+}
+
+/**
+ * TSX or CSS, for `language: "auto"`. Comments are blanked first, so a comment that mentions
+ * `export` or `=>` does not decide it, and `@import` is a CSS at-rule, not a JS import.
+ */
+function detectLanguage(code: string): 'tsx' | 'css' {
+  const text = stripComments(code).text.replace(/(^|[\s;{}])\/\/[^\n]*/g, '$1');
+  return /\bstyle\s*=\s*\{\s*\{|(?<![@\w$])(?:import|export)\s|<[A-Za-z][\w.]*[\s/>]|=>/.test(text)
+    ? 'tsx'
+    : 'css';
 }
 
 /**

@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import type { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
+import { MAX_INPUT } from '../data/errors.js';
 import { CATEGORIES, searchTokens, THEMES } from '../data/tokens.js';
 import { guard } from '../lib/result.js';
 
@@ -14,10 +15,12 @@ export function registerSearchTokens(server: McpServer): void {
       inputSchema: {
         query: z
           .string()
+          .trim()
           .min(1)
+          .max(MAX_INPUT)
           .describe(
             'Substring of a token path (brand, spacing.1), or a value: a hex (#ff8a2b), a ' +
-              'length (16px, 1rem), a duration (150ms) or a number (700)',
+              `length (16px, 1rem), a duration (150ms) or a number (700); not blank, at most ${MAX_INPUT} characters`,
           ),
         category: z.enum(CATEGORIES).optional().describe('Only tokens of this top-level group'),
         tier: z

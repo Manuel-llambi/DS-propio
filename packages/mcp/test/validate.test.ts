@@ -131,4 +131,54 @@ describe('validate_usage', () => {
     expect(r.partial).toBe(true);
     expect(r.findings.length).toBe(2);
   });
+
+  it('reads a string literal with escapes in linear time (RISK-001)', () => {
+    const backslashes = '\\'.repeat(5000);
+    const start = performance.now();
+    const r = run(`<div style={{ k: '${backslashes}' + 'y' }} />`);
+    expect(performance.now() - start).toBeLessThan(200);
+    expect(r.checked).toBe(0);
+    // The accepted literals are unchanged: an escaped inner quote, double quotes, a template.
+    const ok = run(
+      `<div style={{ padding: '16px', margin: "16px", gap: \`16px\`, content: 'it\\'s', top: \`\${x}\` }} />`,
+    );
+    expect(ok.findings.map((f: any) => f.property)).toEqual(['padding', 'margin', 'gap']);
+    expect(ok.checked).toBe(4);
+    expect(run(`<div style={{ padding: 'a'b' }} />`).checked).toBe(0);
+  });
+
+  it('reads a long whitespace run in linear time, columns unchanged (RISK-002)', () => {
+    const spaces = ' '.repeat(49_000);
+    let start = performance.now();
+    run(`.a { padding: 16px${spaces}x; }`, 'css');
+    run(`<div style={{ padding: '16px'${spaces}x }} />`, 'tsx');
+    run(`<div style={{ padding${spaces}: 16${spaces}}} />`, 'tsx');
+    expect(performance.now() - start).toBeLessThan(200);
+    start = performance.now();
+    const css = run('.a { padding:  16px  !IMPORTANT ; }', 'css');
+    expect(css.findings[0]).toMatchObject({ found: '16px', column: 16 });
+    const tsx = run("<div style={{ padding :  16 , margin: ' 8px ' }} />", 'tsx');
+    expect(tsx.findings.map((f: any) => [f.found, f.column])).toEqual([
+      ['16', 26],
+      ['8px', 41],
+    ]);
+  });
+
+  it('reads CSS with @import or a comment that mentions export as CSS (REL-001)', () => {
+    const imported = run('@import url("base.css");\n.a { padding: 16px; }');
+    expect(imported.language).toBe('css');
+    expect(imported.findings[0]).toMatchObject({ found: '16px', rule: 'hardcoded-value' });
+    const commented = run('/* export default, () => x */\n.a { padding: 16px; }');
+    expect(commented.language).toBe('css');
+    expect(commented.checked).toBe(1);
+  });
+
+  it('says when it recognized nothing, never a silent clean (REL-001)', () => {
+    const r = run('<div className="card" />');
+    expect(r).toMatchObject({ ok: true, language: 'tsx', checked: 0 });
+    expect(r.hint).toMatch(/Nothing was checked.*language: "css"/);
+    expect(run('const a = 1', 'css').hint).toMatch(/language: "tsx"/);
+    expect(run('   ').hint).toBeUndefined();
+    expect(run('.a { padding: 16px; }').hint).toBeUndefined();
+  });
 });

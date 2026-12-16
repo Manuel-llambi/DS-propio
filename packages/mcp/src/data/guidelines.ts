@@ -3,7 +3,7 @@
  * committed, Spanish included (OQ10), each with the status its header line records.
  */
 import { bundle, type Guideline } from './bundle.js';
-import { closest, ToolInputError } from './errors.js';
+import { closest, echo, ToolInputError } from './errors.js';
 
 const records = bundle.guidelines;
 const byId = new Map(records.map((r) => [r.id, r]));
@@ -65,7 +65,7 @@ export function getGuideline(topic: string) {
   if (!record) {
     const ids = records.map((r) => r.id);
     throw new ToolInputError(
-      `No guideline topic "${topic}". Closest: ${closest(topic, ids).join(', ')}. ` +
+      `No guideline topic "${echo(topic)}". Closest: ${closest(topic, ids).join(', ')}. ` +
         'Call get_guideline without topic to list every topic.',
     );
   }
