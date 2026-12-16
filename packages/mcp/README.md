@@ -40,7 +40,7 @@ src/lib/             the ok() / err() result helpers
 src/generated/       ds-data.json, the bundle (see below)
 scripts/             bundle-data.mjs; dev.ts and check.ts, the local server and the handshake checker
 test/                one test file per data area, and the handshake test
-vercel.json          the rewrite to the Hono app and the Ignored Build Step
+vercel.json          the Ignored Build Step (Vercel routes every path to the Hono app itself)
 ```
 
 There is no auth and no environment variable: the repository is public, and so is the server (OQ3).
