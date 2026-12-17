@@ -63,6 +63,7 @@ system start at **0007**.
 | [0016](./0016-flutter-widgets-are-reviewed-in-a-widgetbook-app.md)                                      | Los widgets de Flutter se revisan en una app de Widgetbook                                                                     | Draft    |
 | [0017](./0017-a-pre-commit-hook-stops-a-commit-whose-generated-token-package-is-stale.md)               | Un hook pre-commit frena el commit cuyo paquete de tokens generado quedó desactualizado                                        | Accepted |
 | [0018](./0018-a-read-only-mcp-server-in-packages-mcp-serves-the-artifacts-the-repo-already-checks.md)   | Un servidor MCP de solo lectura en `packages/mcp` sirve a los agentes los artefactos que este repositorio ya genera y verifica | Draft    |
+| [0019](./0019-a-checkbox-inside-a-pill-is-its-own-module-composing-base-ui-checkbox-not-a-badge.md)     | La casilla dentro de un pill es un módulo propio que compone `Checkbox` de Base UI bajo una etiqueta envolvente, no un `Badge` | Draft    |
 
 <!-- adr-index:end -->
 

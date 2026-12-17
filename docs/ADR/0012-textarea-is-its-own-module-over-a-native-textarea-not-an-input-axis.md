@@ -4,7 +4,7 @@
 - **Fecha:** 2026-12-09
 - **Responsables:** Manuel Aguilar
 - **Etiquetas:** componentes, figma
-- **Relacionados:** [ADR 0003 — `@ds/react` depende de `@base-ui/react` y reexporta sin cambios cada punto de entrada de componente](./0003-the-library-re-exports-base-ui-entry-points-unchanged.md), [ADR 0005 — Una carpeta por componente, nombrada según su punto de entrada de Base UI](./0005-one-folder-per-component-named-after-its-base-ui-entry-point.md)
+- **Relacionados:** [ADR 0003 — `@ds/react` depende de `@base-ui/react` y reexporta sin cambios cada punto de entrada de componente](./0003-the-library-re-exports-base-ui-entry-points-unchanged.md), [ADR 0005 — Una carpeta por componente, nombrada según su punto de entrada de Base UI](./0005-one-folder-per-component-named-after-its-base-ui-entry-point.md), [ADR 0019 — La casilla dentro de un pill es un módulo propio que compone `Checkbox` de Base UI bajo una etiqueta envolvente, no un `Badge`](./0019-a-checkbox-inside-a-pill-is-its-own-module-composing-base-ui-checkbox-not-a-badge.md)
 
 ## Contexto
 
