@@ -4,7 +4,7 @@ A design-system monorepo with two consumers: a **React library** built on Base U
 widgets** for the mobile apps. Both read the same **design tokens**, authored once as DTCG JSON.
 Code is canonical; the Figma file is synced from `main` after each merge.
 
-- **React** (`@ds/react`) re-exports every Base UI component; 39 modules are styled from their Figma
+- **React** (`@ds/react`) re-exports every Base UI component; 40 modules are styled from their Figma
   component sets, each through a CSS Module that reads only tokens.
 - **Tokens** (`@ds/tokens`) build to one stylesheet of CSS custom properties and to a committed Dart
   package, `ds_tokens`.
@@ -30,21 +30,21 @@ then `pnpm init-ds <name>` and `pnpm install`.
 
 ## What is in the box
 
-|                        |                                                                                       |
-| ---------------------- | ------------------------------------------------------------------------------------- |
-| `packages/react`       | `@ds/react` — every Base UI component re-exported, plus `TextArea`; 39 modules styled |
-| `packages/tokens`      | `@ds/tokens` — DTCG JSON, one file per collection, built to tokens.css                |
-| `packages/tokens_dart` | `ds_tokens` — the same tokens for Flutter; generated and committed                    |
-| `packages/ui_dart`     | `ds_ui` — Flutter widgets mirroring `@ds/react`, styled from `ds_tokens`              |
-| `apps/storybook`       | `storybook-web` — stories beside each React component                                 |
-| `apps/widgetbook`      | Widgetbook app reviewing the Flutter widgets, one folder of use cases each            |
-| `docs/ADR`             | Decision records, with a generated index                                              |
-| `docs/research`        | Pre-decision space: what is measurably true, ending in open questions                 |
-| `docs/design`          | Design direction: one record per concern — principles, checks, open questions         |
-| `docs/documentation`   | Plain-language pages for designers                                                    |
-| `.figma`               | The linked design file and what has been reconciled: components, variables, icons     |
-| `.claude/skills`       | Agent skills for the Figma ⇄ code cycle (below)                                       |
-| `scripts`              | Gates, generators and the branding codemod                                            |
+|                        |                                                                                                          |
+| ---------------------- | -------------------------------------------------------------------------------------------------------- |
+| `packages/react`       | `@ds/react` — every Base UI component re-exported, plus `TextArea` and `CheckboxChip`; 40 modules styled |
+| `packages/tokens`      | `@ds/tokens` — DTCG JSON, one file per collection, built to tokens.css                                   |
+| `packages/tokens_dart` | `ds_tokens` — the same tokens for Flutter; generated and committed                                       |
+| `packages/ui_dart`     | `ds_ui` — Flutter widgets mirroring `@ds/react`, styled from `ds_tokens`                                 |
+| `apps/storybook`       | `storybook-web` — stories beside each React component                                                    |
+| `apps/widgetbook`      | Widgetbook app reviewing the Flutter widgets, one folder of use cases each                               |
+| `docs/ADR`             | Decision records, with a generated index                                                                 |
+| `docs/research`        | Pre-decision space: what is measurably true, ending in open questions                                    |
+| `docs/design`          | Design direction: one record per concern — principles, checks, open questions                            |
+| `docs/documentation`   | Plain-language pages for designers                                                                       |
+| `.figma`               | The linked design file and what has been reconciled: components, variables, icons                        |
+| `.claude/skills`       | Agent skills for the Figma ⇄ code cycle (below)                                                          |
+| `scripts`              | Gates, generators and the branding codemod                                                               |
 
 ## The working cycle
 

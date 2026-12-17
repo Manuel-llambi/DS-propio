@@ -1,0 +1,87 @@
+/*
+ * CheckboxChip — the Figma exploration `CheckboxChip / exploración` (page `↳ Checkbox Chip`), with
+ * the token table the owner approved on 2026-12-17 (ADR 0019, rule 9). Two states, Unchecked and
+ * Checked; hover and dark mode are not decided, so nothing is set for them.
+ * Token references and structure only (ADR 0009, rule 7).
+ *
+ * `.root` is the wrapping <label> that draws the pill and sets the label text; `.box` is Base UI's
+ * `Checkbox.Root`, which carries the state; `.indicator` is `Checkbox.Indicator`, mounted only when
+ * checked. The pill reads the state from the box with `:has()`, as `Input` does: Base UI's
+ * `data-checked` and `data-disabled`, and `:focus-visible`. `data-invalid` is not read (rule 5).
+ *
+ * The tokens are not `Checkbox.module.css`'s, and nothing keeps the two in step (ADR 0019, the quiet
+ * failure).
+ */
+
+.root {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ds-spacing-8);
+  min-height: var(--ds-size-44);
+  padding: var(--ds-spacing-10) var(--ds-spacing-16) var(--ds-spacing-10) var(--ds-spacing-10);
+  border: var(--ds-border-width-2) solid var(--ds-color-border-default);
+  border-radius: var(--ds-radius-full);
+  background-color: var(--ds-color-surface-raised);
+  color: var(--ds-color-text-default);
+  font-family: var(--ds-font-family-sans);
+  font-size: var(--ds-font-size-16);
+  font-weight: var(--ds-font-weight-700);
+  line-height: var(--ds-line-height-24);
+  cursor: pointer;
+}
+
+/* The pill draws the focus ring, so the box draws none of its own. */
+.box {
+  box-sizing: border-box;
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: var(--ds-size-24);
+  height: var(--ds-size-24);
+  margin: 0;
+  padding: 0;
+  border: var(--ds-border-width-2) solid var(--ds-color-border-strong);
+  border-radius: var(--ds-radius-6);
+  outline: none;
+  background-color: var(--ds-color-bg-default);
+}
+
+/* ADR 0010, rule 3: the part sets the icon's size from a size token; its stroke is `success.on`. */
+.indicator {
+  display: inline-flex;
+  color: var(--ds-color-success-on);
+}
+
+.indicator > svg {
+  width: var(--ds-size-16);
+  height: var(--ds-size-16);
+}
+
+/* ── States ────────────────────────────────────────────────────────────────── */
+
+/* Checked: a `success.default` fill and no stroke of its own, as `Checkbox` draws its checked box. */
+.box[data-checked] {
+  border-color: transparent;
+  background-color: var(--ds-color-success-default);
+}
+
+.root:has(> .box[data-checked]) {
+  border-color: var(--ds-color-success-border);
+}
+
+/*
+ * Focus lands on the box, inside the pill; the pill is the control, so it draws the ring. As on
+ * `Checkbox`, a `border.focus` outline of `border-width.2` outside the edge, with no gap.
+ */
+.root:has(> .box:focus-visible) {
+  outline: var(--ds-border-width-2) solid var(--ds-color-border-focus);
+  outline-offset: 0;
+}
+
+/* The whole pill, box and label, is lowered to `opacity.40`. */
+.root:has(> .box[data-disabled]) {
+  opacity: var(--ds-opacity-40);
+  cursor: not-allowed;
+}

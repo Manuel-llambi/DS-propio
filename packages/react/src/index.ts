@@ -5,6 +5,7 @@ export * from './autocomplete/Autocomplete';
 export * from './avatar/Avatar';
 export * from './button/Button';
 export * from './checkbox/Checkbox';
+export * from './checkbox-chip/CheckboxChip';
 export * from './checkbox-group/CheckboxGroup';
 export * from './collapsible/Collapsible';
 export * from './combobox/Combobox';

@@ -1,12 +1,15 @@
 # @ds/react
 
 The React component library. Every Base UI component is re-exported here, and every component module
-is styled with a CSS Module (39 of them; the four utilities have no styles). The API is Base UI's
+is styled with a CSS Module (40 of them; the four utilities have no styles). The API is Base UI's
 except for the props of our own listed under [Props of our own](#props-of-our-own) — `Button`'s
-`variant` and `size`, `Input`'s `leadingIcon`, `Toast.Root`'s `appearance` among them. One module,
-`TextArea`, is not a Base UI re-export at all: Base UI has no multi-line component, so it is a native
-`<textarea>` wired to `Field`
-([ADR 0012](../../docs/ADR/0012-textarea-is-its-own-module-over-a-native-textarea-not-an-input-axis.md)).
+`variant` and `size`, `Input`'s `leadingIcon`, `Toast.Root`'s `appearance` among them. Two modules
+are not a Base UI re-export at all: `TextArea`, because Base UI has no multi-line component, is a
+native `<textarea>` wired to `Field`
+([ADR 0012](../../docs/ADR/0012-textarea-is-its-own-module-over-a-native-textarea-not-an-input-axis.md)),
+and `CheckboxChip`, because Base UI has no chip, is Base UI's `Checkbox` inside a pill-shaped
+`<label>`
+([ADR 0019](../../docs/ADR/0019-a-checkbox-inside-a-pill-is-its-own-module-composing-base-ui-checkbox-not-a-badge.md)).
 
 ## What is decided
 
@@ -20,6 +23,7 @@ except for the props of our own listed under [Props of our own](#props-of-our-ow
 | Icons are Lucide, imported from `lucide-react`                       | [ADR 0010](../../docs/ADR/0010-icons-come-from-lucide.md)                                                                |
 | One folder per component, named after its Base UI entry point        | [ADR 0005](../../docs/ADR/0005-one-folder-per-component-named-after-its-base-ui-entry-point.md)                          |
 | `TextArea`: a native `<textarea>` over `Field.Control`, no own props | [ADR 0012](../../docs/ADR/0012-textarea-is-its-own-module-over-a-native-textarea-not-an-input-axis.md)                   |
+| `CheckboxChip`: Base UI `Checkbox` in a `<label>` pill, no own props | [ADR 0019](../../docs/ADR/0019-a-checkbox-inside-a-pill-is-its-own-module-composing-base-ui-checkbox-not-a-badge.md)     |
 | React 18 and 19 are supported as peers                               | `package.json` → `peerDependencies`                                                                                      |
 | The package scope and the CSS / data-attribute prefixes              | `/ds.config.json` — never hard-code                                                                                      |
 | Stories sit beside their component                                   | `apps/storybook/README.md`                                                                                               |
@@ -33,7 +37,7 @@ src/<entry>/<Name>.ts            re-exports @base-ui/react/<entry>
 src/<entry>/<Name>.parts.ts      STYLED MODULES ONLY, when the export is a namespace of parts
 src/<entry>/<Name>.module.css    STYLED MODULES ONLY: the stylesheet
 src/<entry>/<Name>.stories.tsx   the component assembled with placeholder content
-src/<entry>/<Name>.test.tsx      ONLY modules with props of our own, and TextArea: what the component writes onto the element
+src/<entry>/<Name>.test.tsx      ONLY modules with props of our own, TextArea and CheckboxChip: what the component writes onto the element
 src/internal/withClassName.tsx   gives a Base UI part a class and changes nothing else about it
 src/css-modules.d.ts             the type of a `*.module.css` import
 src/<entry>/<Name>.props.json    GENERATED: every component and part of the module, with its props
@@ -42,7 +46,7 @@ src/<entry>/<Name>.style.json    GENERATED: the style of the module's CSS Module
 src/index.ts                     the barrel: one line per module
 ```
 
-39 components and 4 utilities (`CSPProvider`, `DirectionProvider`, `mergeProps`, `useRender`). The
+40 components and 4 utilities (`CSPProvider`, `DirectionProvider`, `mergeProps`, `useRender`). The
 utilities have no story.
 
 ### Modules
@@ -55,6 +59,7 @@ utilities have no story.
 | `avatar/`             | `Avatar`            | yes   | yes    |
 | `button/`             | `Button`            | yes   | yes    |
 | `checkbox/`           | `Checkbox`          | yes   | yes    |
+| `checkbox-chip/`      | `CheckboxChip`      | yes   | yes    |
 | `checkbox-group/`     | `CheckboxGroup`     | yes   | yes    |
 | `collapsible/`        | `Collapsible`       | yes   | yes    |
 | `combobox/`           | `Combobox`          | yes   | yes    |
@@ -93,8 +98,8 @@ utilities have no story.
 | `tooltip/`            | `Tooltip`           | yes   | yes    |
 | `use-render/`         | `useRender`         | no    | no     |
 
-Usage, parts and props are Base UI's, except `text-area/`, which has no Base UI entry point: its
-folder is its main export in kebab-case (ADR 0012, rule 2). The reference for a module is the page of the same name in
+Usage, parts and props are Base UI's, except `text-area/` and `checkbox-chip/`, which have no Base UI
+entry point: each folder is its main export in kebab-case (ADR 0012, rule 2; ADR 0019, rule 1). The reference for a module is the page of the same name in
 the documentation bundled with the dependency, under `docs/react/components/` in the installed
 `@base-ui/react` package.
 
@@ -288,6 +293,33 @@ the same props does not reach them. `render` is not accepted; the element is alw
   text taller than the box scrolls inside it (ADR 0012, rules 7 to 9).
 - **The Input's other gaps apply.** Focus is `:focus-visible`, Invalid works only inside a Field,
   combined states are not drawn, and there is no transition.
+
+### The CheckboxChip
+
+`CheckboxChip` renders a `<label>` that draws the pill, holding Base UI's `Checkbox.Root` (the box),
+its `Checkbox.Indicator` with Lucide's check, and then its `children` as the label text, so a click
+anywhere on the pill toggles it
+([ADR 0019](../../docs/ADR/0019-a-checkbox-inside-a-pill-is-its-own-module-composing-base-ui-checkbox-not-a-badge.md)).
+It has no prop of its own: its props type is `Checkbox.Root`'s, and the prop catalogue records every
+prop with `origin` `"base-ui"`. As on `Input`, the ref and every Base UI prop — `className`, `style`
+and `render` included — go to `Checkbox.Root`. The tokens are the table of the Figma exploration
+`CheckboxChip / exploración`, approved by the owner on 2026-12-17.
+
+- **The pill reads the box's state with `:has()`.** Checked is `data-checked` on the box, so the
+  pill's `success.border` stroke is `.root:has(> .box[data-checked])`; Disabled and focus are read the
+  same way. `Input` already relies on `:has()`.
+- **Focus is drawn on the pill, not the box.** Focus lands on `Checkbox.Root` inside the label; the
+  pill draws `Checkbox`'s ring (a `border.focus` outline of `border-width.2`, offset `0`) through
+  `:has(> .box:focus-visible)`, and the box draws none.
+- **The checked box has no stroke of its own.** Its border is `transparent` over the
+  `success.default` fill, as `Checkbox` draws its checked box, so the box keeps its size.
+- **Only Checked and Unchecked are drawn.** `indeterminate` is still a prop, from Base UI; it is not
+  styled. `data-invalid` is not read (ADR 0019, rule 5).
+- **Hover and dark mode are not decided**, so nothing is set for them.
+- **The pill cannot be styled from outside.** `className` and `style` reach the box, as on `Input`.
+- **Nothing keeps it in step with `Checkbox`.** Its tokens are its own; a change to one is not a
+  change to the other. Nothing checks the 44 minimum height either.
+- **No transition** and **the typeface is not loaded**: the same gaps as `Button`.
 
 ## What is not decided
 

@@ -1572,6 +1572,109 @@
           }
         }
       },
+      "checkbox-chip": {
+        "file": "packages/react/src/checkbox-chip/CheckboxChip.props.json",
+        "dir": "packages/react/src/checkbox-chip",
+        "components": {
+          "CheckboxChip": {
+            "props": {
+              "checked": {
+                "type": "boolean",
+                "default": "undefined",
+                "required": false,
+                "origin": "base-ui"
+              },
+              "className": {
+                "type": "string | ((state: CheckboxRootState) => string | undefined)",
+                "default": null,
+                "required": false,
+                "origin": "base-ui"
+              },
+              "defaultChecked": {
+                "type": "boolean",
+                "default": "false",
+                "required": false,
+                "origin": "base-ui"
+              },
+              "disabled": {
+                "type": "boolean",
+                "default": "false",
+                "required": false,
+                "origin": "base-ui"
+              },
+              "form": { "type": "string", "default": null, "required": false, "origin": "base-ui" },
+              "id": { "type": "string", "default": null, "required": false, "origin": "base-ui" },
+              "indeterminate": {
+                "type": "boolean",
+                "default": "false",
+                "required": false,
+                "origin": "base-ui"
+              },
+              "inputRef": {
+                "type": "Ref<HTMLInputElement>",
+                "default": null,
+                "required": false,
+                "origin": "base-ui"
+              },
+              "name": {
+                "type": "string",
+                "default": "undefined",
+                "required": false,
+                "origin": "base-ui"
+              },
+              "nativeButton": {
+                "type": "boolean",
+                "default": "false",
+                "required": false,
+                "origin": "base-ui"
+              },
+              "onCheckedChange": {
+                "type": "((checked: boolean, eventDetails: { reason: \"none\"; event: Event; cancel: () => void; allowPropagation: () => void; isCanceled: boolean; isPropagationAllowed: boolean; trigger: Element | undefined; }) => void)",
+                "default": null,
+                "required": false,
+                "origin": "base-ui"
+              },
+              "parent": {
+                "type": "boolean",
+                "default": "false",
+                "required": false,
+                "origin": "base-ui"
+              },
+              "readOnly": {
+                "type": "boolean",
+                "default": "false",
+                "required": false,
+                "origin": "base-ui"
+              },
+              "render": {
+                "type": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, CheckboxRootState>",
+                "default": null,
+                "required": false,
+                "origin": "base-ui"
+              },
+              "required": {
+                "type": "boolean",
+                "default": "false",
+                "required": false,
+                "origin": "base-ui"
+              },
+              "style": {
+                "type": "CSSProperties | ((state: CheckboxRootState) => CSSProperties | undefined)",
+                "default": null,
+                "required": false,
+                "origin": "base-ui"
+              },
+              "uncheckedValue": {
+                "type": "string",
+                "default": null,
+                "required": false,
+                "origin": "base-ui"
+              },
+              "value": { "type": "string", "default": null, "required": false, "origin": "base-ui" }
+            }
+          }
+        }
+      },
       "checkbox-group": {
         "file": "packages/react/src/checkbox-group/CheckboxGroup.props.json",
         "dir": "packages/react/src/checkbox-group",
@@ -11316,6 +11419,84 @@
           "slot": "icon",
           "when": {},
           "props": { "height": { "token": "size.12" }, "width": { "token": "size.12" } }
+        }
+      ]
+    },
+    "checkbox-chip": {
+      "file": "packages/react/src/checkbox-chip/CheckboxChip.style.json",
+      "cells": [
+        {
+          "part": "root",
+          "when": {},
+          "props": {
+            "backgroundColor": { "token": "color.surface.raised" },
+            "borderColor": { "token": "color.border.default" },
+            "borderRadius": { "token": "radius.full" },
+            "borderStyle": { "keyword": "solid" },
+            "borderWidth": { "token": "border-width.2" },
+            "color": { "token": "color.text.default" },
+            "fontFamily": { "token": "font-family.sans" },
+            "fontSize": { "token": "font-size.16" },
+            "fontWeight": { "token": "font-weight.700" },
+            "gap": { "token": "spacing.8" },
+            "lineHeight": { "token": "line-height.24" },
+            "minHeight": { "token": "size.44" },
+            "paddingBottom": { "token": "spacing.10" },
+            "paddingLeft": { "token": "spacing.10" },
+            "paddingRight": { "token": "spacing.16" },
+            "paddingTop": { "token": "spacing.10" }
+          }
+        },
+        {
+          "part": "box",
+          "when": {},
+          "props": {
+            "backgroundColor": { "token": "color.bg.default" },
+            "borderColor": { "token": "color.border.strong" },
+            "borderRadius": { "token": "radius.6" },
+            "borderStyle": { "keyword": "solid" },
+            "borderWidth": { "token": "border-width.2" },
+            "height": { "token": "size.24" },
+            "margin": { "keyword": "0" },
+            "outlineStyle": { "keyword": "none" },
+            "padding": { "keyword": "0" },
+            "width": { "token": "size.24" }
+          }
+        },
+        { "part": "indicator", "when": {}, "props": { "color": { "token": "color.success.on" } } },
+        {
+          "part": "indicator",
+          "slot": "icon",
+          "when": {},
+          "props": { "height": { "token": "size.16" }, "width": { "token": "size.16" } }
+        },
+        {
+          "part": "box",
+          "when": { "state": ["checked"] },
+          "props": {
+            "backgroundColor": { "token": "color.success.default" },
+            "borderColor": { "keyword": "transparent" }
+          }
+        },
+        {
+          "part": "root",
+          "when": { "childState": { "part": "box", "state": ["checked"] } },
+          "props": { "borderColor": { "token": "color.success.border" } }
+        },
+        {
+          "part": "root",
+          "when": { "childState": { "part": "box", "state": ["focus-visible"] } },
+          "props": {
+            "outlineColor": { "token": "color.border.focus" },
+            "outlineOffset": { "keyword": "0" },
+            "outlineStyle": { "keyword": "solid" },
+            "outlineWidth": { "token": "border-width.2" }
+          }
+        },
+        {
+          "part": "root",
+          "when": { "childState": { "part": "box", "state": ["disabled"] } },
+          "props": { "opacity": { "token": "opacity.40" } }
         }
       ]
     },

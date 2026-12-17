@@ -6,7 +6,7 @@
     "@base-ui/react": "1.9.0",
     "typescript": "5.9.3"
   },
-  "counts": { "modules": 43, "components": 276, "distinctProps": 157, "propRows": 1611 },
+  "counts": { "modules": 44, "components": 277, "distinctProps": 157, "propRows": 1629 },
   "modules": {
     "accordion": {
       "file": "packages/react/src/accordion/Accordion.props.json",
@@ -66,6 +66,10 @@
     "checkbox": {
       "file": "packages/react/src/checkbox/Checkbox.props.json",
       "components": ["Checkbox.Indicator", "Checkbox.Root"]
+    },
+    "checkbox-chip": {
+      "file": "packages/react/src/checkbox-chip/CheckboxChip.props.json",
+      "components": ["CheckboxChip"]
     },
     "checkbox-group": {
       "file": "packages/react/src/checkbox-group/CheckboxGroup.props.json",
@@ -498,7 +502,13 @@
     "autoComplete": ["Combobox.Root", "OTPField.Root", "Select.Root"],
     "autoHighlight": ["Autocomplete.Root", "Combobox.Root", "Menu.FilterProvider"],
     "autoSubmit": ["OTPField.Root"],
-    "checked": ["Checkbox.Root", "ContextMenu.CheckboxItem", "Menu.CheckboxItem", "Switch.Root"],
+    "checked": [
+      "Checkbox.Root",
+      "CheckboxChip",
+      "ContextMenu.CheckboxItem",
+      "Menu.CheckboxItem",
+      "Switch.Root"
+    ],
     "children": [
       "AlertDialog.Root",
       "Autocomplete.Collection",
@@ -588,6 +598,7 @@
       "Button",
       "Checkbox.Indicator",
       "Checkbox.Root",
+      "CheckboxChip",
       "CheckboxGroup",
       "Collapsible.Panel",
       "Collapsible.Root",
@@ -884,6 +895,7 @@
     ],
     "defaultChecked": [
       "Checkbox.Root",
+      "CheckboxChip",
       "ContextMenu.CheckboxItem",
       "Menu.CheckboxItem",
       "Switch.Root"
@@ -973,6 +985,7 @@
       "Autocomplete.Root",
       "Autocomplete.Trigger",
       "Checkbox.Root",
+      "CheckboxChip",
       "CheckboxGroup",
       "Collapsible.Root",
       "Combobox.Clear",
@@ -1040,6 +1053,7 @@
     "form": [
       "Autocomplete.Root",
       "Checkbox.Root",
+      "CheckboxChip",
       "Combobox.Root",
       "NumberField.Root",
       "OTPField.Root",
@@ -1082,6 +1096,7 @@
       "AlertDialog.Trigger",
       "Autocomplete.Root",
       "Checkbox.Root",
+      "CheckboxChip",
       "Combobox.Root",
       "ContextMenu.CheckboxItem",
       "ContextMenu.Item",
@@ -1103,7 +1118,7 @@
       "Select.Root",
       "Switch.Root"
     ],
-    "indeterminate": ["Checkbox.Root"],
+    "indeterminate": ["Checkbox.Root", "CheckboxChip"],
     "index": ["Autocomplete.Item", "Combobox.Item", "Slider.Thumb"],
     "initialFocus": [
       "AlertDialog.Popup",
@@ -1118,6 +1133,7 @@
     "inputRef": [
       "Autocomplete.Root",
       "Checkbox.Root",
+      "CheckboxChip",
       "Combobox.Root",
       "NumberField.Root",
       "Radio.Root",
@@ -1232,6 +1248,7 @@
     "name": [
       "Autocomplete.Root",
       "Checkbox.Root",
+      "CheckboxChip",
       "Combobox.Root",
       "Field.Root",
       "NumberField.Root",
@@ -1250,6 +1267,7 @@
       "Autocomplete.Trigger",
       "Button",
       "Checkbox.Root",
+      "CheckboxChip",
       "Collapsible.Trigger",
       "Combobox.ChipRemove",
       "Combobox.Clear",
@@ -1290,6 +1308,7 @@
     "onBlur": ["Slider.Thumb"],
     "onCheckedChange": [
       "Checkbox.Root",
+      "CheckboxChip",
       "ContextMenu.CheckboxItem",
       "Menu.CheckboxItem",
       "Switch.Root"
@@ -1425,7 +1444,7 @@
       "Toolbar.Separator"
     ],
     "overflowEdgeThreshold": ["ScrollArea.Root"],
-    "parent": ["Checkbox.Root"],
+    "parent": ["Checkbox.Root", "CheckboxChip"],
     "payload": [
       "AlertDialog.Trigger",
       "Dialog.Trigger",
@@ -1453,6 +1472,7 @@
     "readOnly": [
       "Autocomplete.Root",
       "Checkbox.Root",
+      "CheckboxChip",
       "Combobox.Root",
       "NumberField.Root",
       "OTPField.Root",
@@ -1500,6 +1520,7 @@
       "Button",
       "Checkbox.Indicator",
       "Checkbox.Root",
+      "CheckboxChip",
       "CheckboxGroup",
       "Collapsible.Panel",
       "Collapsible.Root",
@@ -1718,6 +1739,7 @@
     "required": [
       "Autocomplete.Root",
       "Checkbox.Root",
+      "CheckboxChip",
       "Combobox.Root",
       "NumberField.Root",
       "OTPField.Root",
@@ -1807,6 +1829,7 @@
       "Button",
       "Checkbox.Indicator",
       "Checkbox.Root",
+      "CheckboxChip",
       "CheckboxGroup",
       "Collapsible.Panel",
       "Collapsible.Root",
@@ -2042,7 +2065,7 @@
       "PreviewCard.Root",
       "Tooltip.Root"
     ],
-    "uncheckedValue": ["Checkbox.Root", "Switch.Root"],
+    "uncheckedValue": ["Checkbox.Root", "CheckboxChip", "Switch.Root"],
     "validate": ["Field.Root"],
     "validationDebounceTime": ["Field.Root"],
     "validationMode": ["Field.Root", "Form"],
@@ -2053,6 +2076,7 @@
       "Autocomplete.Item",
       "Autocomplete.Root",
       "Checkbox.Root",
+      "CheckboxChip",
       "CheckboxGroup",
       "Combobox.Item",
       "Combobox.Root",
