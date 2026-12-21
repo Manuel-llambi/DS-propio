@@ -62,14 +62,25 @@ app decides where it is placed and when it goes away, so the contract's `viewpor
 button, and here such a button is one of the `actions`. The card draws no border at all, because a
 Flutter side of width 0 draws a hairline where CSS `border: 0` draws nothing.
 
+`DsCheckboxChip`, in `checkbox_chip/`, mirrors `CheckboxChip` (ADR 0019, rule 8), which has no own
+prop (rule 4): `value` and `onChanged` stand for Base UI's `checked` and `onCheckedChange`, and a
+null `onChanged` disables the chip, as a null `onPressed` disables `DsButton`; `child` is the label,
+React's children, as for `DsButton`. The pill is the one control: a tap anywhere on it, or Space or Enter while it has focus,
+toggles it, and it is announced as a checkbox with its checked state, named by the label. The pill
+draws the focus ring, and the check is drawn only while checked, as Base UI mounts
+`Checkbox.Indicator`. The check is Material's `Icons.check`, standing for the Lucide check the web
+draws, so the consuming app needs `uses-material-design: true`. Its style harness reads the check
+from a checked chip pumped beside the one under test when that one is unchecked.
+
 ## The widgets
 
-| Widget       | Mirrors                                                         | Own props                                                                                    |
-| ------------ | --------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
-| `DsButton`   | [`Button`](../react/src/button/Button.ts) of `@ds/react`        | `variant`, `size`; plus `child`, `onPressed` (null disables it) and `icon`                   |
-| `DsInput`    | [`Input`](../react/src/input/Input.ts) of `@ds/react`           | `leadingIcon`; plus `controller`, `hintText`, `onChanged`, `enabled`, `invalid`, `maxLength` |
-| `DsTextArea` | [`TextArea`](../react/src/text-area/TextArea.ts) of `@ds/react` | none; plus `controller`, `hintText`, `onChanged`, `enabled`, `invalid`, `maxLength`          |
-| `DsToast`    | [`Toast.Root`](../react/src/toast/Toast.ts) of `@ds/react`      | `appearance`; plus `type`, `icon`, `title`, `description`, `actions`                         |
+| Widget           | Mirrors                                                                     | Own props                                                                                    |
+| ---------------- | --------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| `DsButton`       | [`Button`](../react/src/button/Button.ts) of `@ds/react`                    | `variant`, `size`; plus `child`, `onPressed` (null disables it) and `icon`                   |
+| `DsCheckboxChip` | [`CheckboxChip`](../react/src/checkbox-chip/CheckboxChip.ts) of `@ds/react` | none; plus `value`, `onChanged` (null disables it) and `child`                               |
+| `DsInput`        | [`Input`](../react/src/input/Input.ts) of `@ds/react`                       | `leadingIcon`; plus `controller`, `hintText`, `onChanged`, `enabled`, `invalid`, `maxLength` |
+| `DsTextArea`     | [`TextArea`](../react/src/text-area/TextArea.ts) of `@ds/react`             | none; plus `controller`, `hintText`, `onChanged`, `enabled`, `invalid`, `maxLength`          |
+| `DsToast`        | [`Toast.Root`](../react/src/toast/Toast.ts) of `@ds/react`                  | `appearance`; plus `type`, `icon`, `title`, `description`, `actions`                         |
 
 A widget is added **only when a screen report needs it** (ADR 0015, rule 5), not to match the React
 library one for one. A component that exists in React and not here is expected, not a gap to fill
@@ -87,8 +98,8 @@ module it mirrors (`module`, `component`) and sorting **every** cell of that mod
 
 `pnpm dart-style-tests` reads the manifests and writes one test file per widget, with one
 `testWidgets` per implemented cell. Each test pumps the widget with the cell's variant and size,
-drives its state (hover with a mouse, pressed with a held press, focus with the keyboard, disabled
-and invalid through the widget's props) through the hand-written harness, and asserts each property
+drives its state (hover with a mouse, pressed with a held press, focus with the keyboard, disabled,
+invalid and checked through the widget's props) through the hand-written harness, and asserts each property
 against the token's Dart name; a colour is checked under every theme. A state of a child part
 (`childState`, the CSS `:has()`) is driven as a state of the widget, and a cell of a part other
 than `root` is read with that part's name. Where a later or more specific cell

@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:widgetbook/widgetbook.dart';
 
 import 'button/button_use_cases.dart';
+import 'checkbox_chip/checkbox_chip_use_cases.dart';
 import 'input/input_use_cases.dart';
 import 'text_area/text_area_use_cases.dart';
 import 'toast/toast_use_cases.dart';
@@ -21,6 +22,7 @@ class WidgetbookApp extends StatelessWidget {
       appBuilder: _appBuilder,
       directories: <WidgetbookNode>[
         buttonComponent,
+        checkboxChipComponent,
         inputComponent,
         textAreaComponent,
         toastComponent,
