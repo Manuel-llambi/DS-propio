@@ -6,6 +6,16 @@
       "runtimeExecutable": "pnpm",
       "runtimeArgs": ["dev:storybook"],
       "port": 6006
+    },
+    {
+      "name": "widgetbook",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "C:/Users/manue/AppData/Local/Temp/claude/s/570290510774/scratchpad/static-server.mjs",
+        "apps/widgetbook/build/web",
+        "6007"
+      ],
+      "port": 6007
     }
   ]
 }
