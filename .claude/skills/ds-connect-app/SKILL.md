@@ -28,6 +28,9 @@ skill without waiting to be asked.
   tree and a report.
 - Never change the DS widget from the app side. If the app needs something the widget lacks (a prop,
   a size), stop and report it: that is a DS change (`ds-change`), in this repo first.
+- Never work around a widget's look in the app. A DS widget whose text shows an underline or the
+  yellow fallback outside a `Material` breaks ADR 0015, rule 10: fix it in `packages/ui_dart`
+  (`DsTextStyleScope`, its guard test), not with a wrapping `Material` in the app.
 - Never invent a rule exception in the app (for example, keeping a smaller size than a rule allows).
   Report the conflict and let the owner decide.
 

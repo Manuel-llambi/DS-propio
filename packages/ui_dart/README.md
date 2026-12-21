@@ -12,14 +12,16 @@ The widgets are reviewed in the Widgetbook app, [`apps/widgetbook/`](../../apps/
 
 ## What is here
 
-| Path                                        | Written by                              | What it is                                                                     |
-| ------------------------------------------- | --------------------------------------- | ------------------------------------------------------------------------------ |
-| `lib/ds_ui.dart`                            | hand                                    | The entry library, named after the package; it exports every widget            |
-| `lib/src/<module>/`                         | hand                                    | One widget, such as `DsButton`, and its manifest `<widget>.contract.json`      |
-| `test/<module>/<widget>_test.dart`          | hand                                    | The API and behaviour: props and defaults, input, keyboard, semantics, focus   |
-| `test/<module>/<widget>_style_harness.dart` | hand                                    | How the style tests drive a state and read a CSS property from the widget tree |
-| `test/<module>/*_style_generated_test.dart` | `pnpm dart-style-tests` — **generated** | One test per implemented cell of the module's `<Name>.style.json`              |
-| `pubspec.yaml`                              | hand                                    | Package name, SDK constraint, dependencies                                     |
+| Path                                        | Written by                              | What it is                                                                                          |
+| ------------------------------------------- | --------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| `lib/ds_ui.dart`                            | hand                                    | The entry library, named after the package; it exports every widget                                 |
+| `lib/src/<module>/`                         | hand                                    | One widget, such as `DsButton`, and its manifest `<widget>.contract.json`                           |
+| `test/<module>/<widget>_test.dart`          | hand                                    | The API and behaviour: props and defaults, input, keyboard, semantics, focus                        |
+| `test/<module>/<widget>_style_harness.dart` | hand                                    | How the style tests drive a state and read a CSS property from the widget tree                      |
+| `test/<module>/*_style_generated_test.dart` | `pnpm dart-style-tests` — **generated** | One test per implemented cell of the module's `<Name>.style.json`                                   |
+| `lib/src/ds_text_style_scope.dart`          | hand                                    | `DsTextStyleScope`, internal: how every widget applies its text style (below)                       |
+| `test/text_decoration_guard_test.dart`      | hand                                    | The guard of that rule, across every widget: a package-wide test, so it sits at the root of `test/` |
+| `pubspec.yaml`                              | hand                                    | Package name, SDK constraint, dependencies                                                          |
 
 One folder per widget, named after the React module it mirrors in snake_case, as Dart names
 directories (`button/` for `packages/react/src/button/`, `text_area/` for
@@ -71,6 +73,18 @@ draws the focus ring, and the check is drawn only while checked, as Base UI moun
 `Checkbox.Indicator`. The check is Material's `Icons.check`, standing for the Lucide check the web
 draws, so the consuming app needs `uses-material-design: true`. Its style harness reads the check
 from a checked chip pumped beside the one under test when that one is unchecked.
+
+## Text style: never an inherited decoration
+
+Every widget applies the style of its text with `DsTextStyleScope` (`lib/src/ds_text_style_scope.dart`,
+not exported), never with `DefaultTextStyle` or `DefaultTextStyle.merge` directly (ADR 0015, rule 10).
+`merge` keeps the ancestor's `decoration` when the widget's style does not set one, and outside a
+`Material`, as in a bare `Stack`, that ancestor is MaterialApp's fallback: a double yellow underline.
+On the web a React component never shows an ancestor's underline, so `DsTextStyleScope` sets
+`decoration` to `none`. When you port the next widget, use it for every text style it applies, and
+add the widget's folder to `_cases` in `test/text_decoration_guard_test.dart`, with one case per
+look that draws text: the guard fails until that folder has an entry, when any text it renders
+outside a `Material` has a decoration, or when a file in `lib/src/` uses `DefaultTextStyle` itself.
 
 ## The widgets
 

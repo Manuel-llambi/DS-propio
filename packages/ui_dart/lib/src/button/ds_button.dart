@@ -7,6 +7,8 @@
 import 'package:ds_tokens/ds_tokens.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../ds_text_style_scope.dart';
+
 /// The look of the button: Button.props.json `variant`.
 enum DsButtonVariant { primary, secondary, outline, ghost, danger }
 
@@ -243,11 +245,7 @@ class _DsButtonState extends State<DsButton> {
           if (icon != null)
             SizedBox.square(dimension: size.iconSize, child: icon),
           // `white-space: nowrap` in the CSS Module.
-          DefaultTextStyle.merge(
-            softWrap: false,
-            maxLines: 1,
-            child: widget.child,
-          ),
+          DsTextStyleScope(softWrap: false, maxLines: 1, child: widget.child),
         ],
       ),
     );
