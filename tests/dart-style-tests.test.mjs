@@ -26,6 +26,10 @@ const TOAST_MANIFEST = join(
   REPO_ROOT,
   `packages/ui_dart/lib/src/toast/${name}_toast.contract.json`,
 );
+const CHECKBOX_CHIP_MANIFEST = join(
+  REPO_ROOT,
+  `packages/ui_dart/lib/src/checkbox_chip/${name}_checkbox_chip.contract.json`,
+);
 const { symbols } = buildTokensDart({ resolverPath: DEFAULTS.resolver, name });
 const committed = () => JSON.parse(readFileSync(BUTTON_MANIFEST, 'utf8'));
 
@@ -328,5 +332,19 @@ describe('a widget that mirrors one part of a compound module (Toast)', () => {
       m.implemented.root.notApplicable['borderColor[appearance=huge]'] = 'A reason.';
     });
     expect(problems.join('\n')).toContain('appearance=huge is not a value of an axis');
+  });
+});
+
+describe('a widget whose cells read a checked state (CheckboxChip)', () => {
+  const text = () => generateFor(CHECKBOX_CHIP_MANIFEST, { name, symbols }).text;
+  const testOf = (id) => text().split(`testWidgets('${id}'`)[1].split('testWidgets(')[0];
+
+  it("drive Base UI's checked state, of the widget and of a child part", () => {
+    expect(testOf('box[state=checked]')).toContain("states: const {'checked'},");
+    expect(testOf('root[childState=box:checked]')).toContain("states: const {'checked'},");
+  });
+
+  it('assert the transparent border of the checked box as a colour with every channel 0', () => {
+    expect(testOf('box[state=checked]')).toContain('styleValue(const Color(0x00000000))');
   });
 });

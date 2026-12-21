@@ -27,8 +27,9 @@
  *
  * STATES. A widget is driven as one unit, so a state of a child part (`childState`, the CSS
  * `:has(> .input:focus-visible)`) is a state of the widget, and `exceptChildState` is `exceptState`.
- * A cell of a part other than `root` is read with `part:`; `root` is the widget itself. Besides the
- * named states, a state with a value, `<attribute>=<value>` (Base UI's `data-type='success'` on a
+ * A cell of a part other than `root` is read with `part:`; `root` is the widget itself. The named
+ * states are DRIVABLE_STATES; `checked` is Base UI's `data-checked`, driven through the widget's
+ * value. Besides the named states, a state with a value, `<attribute>=<value>` (Base UI's `data-type='success'` on a
  * Toast is `type=success`), is passed to the harness as written; the harness drives it through the
  * widget's props, and throws on one it does not know.
  *
@@ -94,7 +95,14 @@ const STATE_KEYS = new Set([
   'pointerOnly',
 ]);
 /** The states a harness drives, by their contract names. */
-const DRIVABLE_STATES = new Set(['active', 'disabled', 'focus-visible', 'hover', 'invalid']);
+const DRIVABLE_STATES = new Set([
+  'active',
+  'checked',
+  'disabled',
+  'focus-visible',
+  'hover',
+  'invalid',
+]);
 /** A state with a value, Base UI's `data-<attribute>='<value>'`: `type=success`. */
 const VALUED_STATE = /^[a-z][a-z-]*=[a-z][a-z0-9-]*$/;
 const drivable = (s) => DRIVABLE_STATES.has(s) || VALUED_STATE.test(s);
