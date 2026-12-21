@@ -11,6 +11,8 @@
 import 'package:ds_tokens/ds_tokens.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../ds_text_style_scope.dart';
+
 /// A checkbox inside a pill, styled from the design tokens.
 ///
 /// The pill (`.root` in the CSS Module) draws the border, the background, the
@@ -163,10 +165,7 @@ class _DsCheckboxChipState extends State<DsCheckboxChip> {
         Flexible(
           child: KeyedSubtree(
             key: DsCheckboxChip.labelKey,
-            child: DefaultTextStyle.merge(
-              style: labelStyle,
-              child: widget.child,
-            ),
+            child: DsTextStyleScope(style: labelStyle, child: widget.child),
           ),
         ),
       ],

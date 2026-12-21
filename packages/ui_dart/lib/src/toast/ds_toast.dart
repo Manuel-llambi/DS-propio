@@ -9,6 +9,8 @@
 import 'package:ds_tokens/ds_tokens.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../ds_text_style_scope.dart';
+
 /// The look of the toast: Toast.props.json, `Toast.Root` `appearance`.
 ///
 /// React's `'default'` is a reserved word in Dart, so it takes the axis name
@@ -221,7 +223,7 @@ class DsToast extends StatelessWidget {
         ),
         child: Padding(
           padding: EdgeInsets.all(padding + border.width),
-          child: DefaultTextStyle.merge(
+          child: DsTextStyleScope(
             style: const TextStyle(fontFamily: DsFontFamily.sans),
             child: body,
           ),
