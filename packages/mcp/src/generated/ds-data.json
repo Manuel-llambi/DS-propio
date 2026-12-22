@@ -11416,7 +11416,7 @@
             "borderRadius": { "token": "radius.4" },
             "borderStyle": { "keyword": "solid" },
             "borderWidth": { "token": "border-width.1" },
-            "color": { "token": "color.brand.on" },
+            "color": { "token": "color.success.on" },
             "height": { "token": "size.16" },
             "margin": { "keyword": "0" },
             "padding": { "keyword": "0" },
@@ -11437,7 +11437,7 @@
           "part": "root",
           "when": { "state": ["checked"] },
           "props": {
-            "backgroundColor": { "token": "color.brand.default" },
+            "backgroundColor": { "token": "color.success.default" },
             "borderColor": { "keyword": "transparent" }
           }
         },
@@ -11445,7 +11445,7 @@
           "part": "root",
           "when": { "state": ["indeterminate"] },
           "props": {
-            "backgroundColor": { "token": "color.brand.default" },
+            "backgroundColor": { "token": "color.success.default" },
             "borderColor": { "keyword": "transparent" }
           }
         },
@@ -11465,7 +11465,7 @@
             "exceptState": ["disabled"],
             "pointerOnly": true
           },
-          "props": { "backgroundColor": { "token": "color.brand.hover" } }
+          "props": { "backgroundColor": { "token": "color.success.hover" } }
         },
         {
           "part": "root",
@@ -11474,7 +11474,7 @@
             "exceptState": ["disabled"],
             "pointerOnly": true
           },
-          "props": { "backgroundColor": { "token": "color.brand.hover" } }
+          "props": { "backgroundColor": { "token": "color.success.hover" } }
         },
         {
           "part": "root",

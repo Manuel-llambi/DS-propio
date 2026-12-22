@@ -26,7 +26,7 @@
   border: var(--ds-border-width-1) solid var(--ds-color-border-strong);
   border-radius: var(--ds-radius-4);
   background-color: var(--ds-color-bg-default);
-  color: var(--ds-color-brand-on);
+  color: var(--ds-color-success-on);
 }
 
 /* ── Sizes ─────────────────────────────────────────────────────────────────── */
@@ -38,11 +38,12 @@
   border-radius: var(--ds-radius-12);
 }
 
-/* Checked and Indeterminate: Figma draws a brand fill and no stroke. */
+/* Checked and Indeterminate: a `success` fill and no stroke, as `CheckboxChip` draws its checked box
+ * (owner decision, 2026-12-22: checked is green in every use). */
 .root[data-checked],
 .root[data-indeterminate] {
   border-color: transparent;
-  background-color: var(--ds-color-brand-default);
+  background-color: var(--ds-color-success-default);
 }
 
 @media (hover: hover) {
@@ -52,7 +53,7 @@
 
   .root[data-checked]:hover:not([data-disabled]),
   .root[data-indeterminate]:hover:not([data-disabled]) {
-    background-color: var(--ds-color-brand-hover);
+    background-color: var(--ds-color-success-hover);
   }
 }
 
@@ -67,7 +68,7 @@
   opacity: var(--ds-opacity-40);
 }
 
-/* ADR 0010, rule 3: the part sets the icon's size from a size token; its colour is `brand.on`. */
+/* ADR 0010, rule 3: the part sets the icon's size from a size token; its colour is `success.on`. */
 .indicator {
   display: inline-flex;
 }
