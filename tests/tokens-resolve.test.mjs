@@ -188,3 +188,95 @@ describe('token resolver', () => {
     ).toBe(undefined);
   });
 });
+
+describe('typography roles (ADR 0021)', () => {
+  const PRIMITIVES = {
+    ...BASE,
+    'font-family': { $type: 'fontFamily', sans: { $value: ['Nunito', 'sans-serif'] } },
+    'font-size': { $type: 'dimension', 14: { $value: { value: 14, unit: 'px' } } },
+    'line-height': { $type: 'dimension', 20: { $value: { value: 20, unit: 'px' } } },
+    'font-weight': { $type: 'fontWeight', 400: { $value: 400 } },
+  };
+  const ROLE = {
+    fontFamily: '{font-family.sans}',
+    fontSize: '{font-size.14}',
+    lineHeight: '{line-height.20}',
+    fontWeight: '{font-weight.400}',
+  };
+  const withRole = (value) =>
+    fixture({
+      base: { ...PRIMITIVES, typography: { $type: 'typography', body: { md: { $value: value } } } },
+      light: theme('color.blue.700'),
+      dark: theme('color.ink'),
+    });
+
+  it('prints one var() per field, in field order', () => {
+    const resolved = resolveTokens(withRole(ROLE));
+    expect(typeOf('typography.body.md', resolved.namespaces[0].tokens)).toBe('typography');
+    expect(css.typography(resolved.base.get('typography.body.md').value)).toEqual([
+      ['font-family', 'var(font-family.sans)'],
+      ['font-size', 'var(font-size.14)'],
+      ['line-height', 'var(line-height.20)'],
+      ['font-weight', 'var(font-weight.400)'],
+    ]);
+  });
+
+  it("resolves the repo's eight roles", () => {
+    const resolved = resolveTokens(REPO_RESOLVER);
+    const roles = [...resolved.base.keys()].filter((k) => k.startsWith('typography.')).sort();
+    expect(roles).toEqual([
+      'typography.body.md',
+      'typography.body.sm',
+      'typography.label.md',
+      'typography.label.sm',
+      'typography.title.lg',
+      'typography.title.md',
+      'typography.title.sm',
+      'typography.title.xs',
+    ]);
+  });
+
+  it('fails on a literal field', () => {
+    expect(problemsOf(withRole({ ...ROLE, fontSize: { value: 14, unit: 'px' } }))).toEqual([
+      'typography.body.md: typography fontSize must be an alias of a primitive, such as {font-size.<step>}, not {"value":14,"unit":"px"} (ADR 0021, rule 2)',
+    ]);
+  });
+
+  it('fails on a missing field', () => {
+    const { lineHeight, ...rest } = ROLE;
+    expect(lineHeight).toBeDefined();
+    expect(problemsOf(withRole(rest))).toEqual([
+      'typography.body.md: typography is missing lineHeight',
+    ]);
+  });
+
+  it('fails on an extra field, such as a colour', () => {
+    expect(problemsOf(withRole({ ...ROLE, color: '{color.ink}' }))).toEqual([
+      'typography.body.md: typography takes only fontFamily, fontSize, lineHeight, fontWeight; remove color (a role carries no colour or other field, ADR 0021)',
+    ]);
+  });
+
+  it('fails on a field that aliases a token of the wrong type', () => {
+    expect(problemsOf(withRole({ ...ROLE, fontWeight: '{font-size.14}' }))).toEqual([
+      'typography.body.md: typography fontWeight references {font-size.14}, a dimension; it must be a fontWeight',
+    ]);
+  });
+
+  it('fails on a role that aliases a whole role', () => {
+    const resolverPath = fixture({
+      base: {
+        ...PRIMITIVES,
+        typography: {
+          $type: 'typography',
+          body: { md: { $value: ROLE } },
+          copy: { $value: '{typography.body.md}' },
+        },
+      },
+      light: theme('color.blue.700'),
+      dark: theme('color.ink'),
+    });
+    expect(problemsOf(resolverPath)).toEqual([
+      'typography.copy: a typography role cannot alias another token; alias each field to a primitive (ADR 0021, rule 2)',
+    ]);
+  });
+});

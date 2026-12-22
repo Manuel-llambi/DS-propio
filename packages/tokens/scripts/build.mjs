@@ -12,6 +12,8 @@
  *   - a reference stays a reference: {a.b} is emitted as var(--<tokenPrefix>-a-b);
  *   - values are emitted as authored: px, ms, unitless numbers, hex, and rgb(r g b / a) for a
  *     colour with alpha;
+ *   - a typography role (ADR 0021) becomes four properties, --<tokenPrefix>-<path>-font-family,
+ *     -font-size, -line-height and -font-weight, each a var() of the primitive its field aliases;
  *   - every set token is declared on :root; each modifier context on
  *     [data-<dataPrefix>-<modifier>='<context>'], and the default context on :root as well.
  *
@@ -27,7 +29,8 @@
  *     consumer cannot import them; the semantic roles reference them, never a literal they resolve to;
  *   - the theme modifier becomes one ThemeExtension class of colour roles, one const instance per
  *     context, and the resolver's default context is also exposed as `fallback`;
- *   - every other collection is a public `abstract final class` of `static const` members.
+ *   - every other collection is a public `abstract final class` of `static const` members; a
+ *     typography role is a `TextStyle` built from the primitives' constants (ADR 0021).
  *
  * It fails on everything the CSS output fails on, and also on two paths that would produce the same
  * Dart identifier, an identifier that is a Dart reserved word, and a value Flutter cannot express.
@@ -41,6 +44,7 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import {
   REFERENCE,
+  TYPOGRAPHY_FIELDS,
   TokenBuildError,
   byCodePoint,
   cssSerializers,
@@ -51,6 +55,7 @@ import {
   readJson,
   resolveTokens,
   typeOf,
+  typographyFields,
 } from './resolve.mjs';
 
 // Loading, reference checks and CSS value printing live in ./resolve.mjs (spec OQ2), shared with
@@ -84,16 +89,23 @@ export function buildTokensCss({ resolverPath, tokenPrefix, dataPrefix }) {
 
   // Rule 8: two paths that print the same property name. Across every collection, because a set
   // token and a theme token can both land on :root.
+  // A typography token prints one property per field, named <token>-<property> (ADR 0021, rule 6),
+  // so those are the names it claims.
   const checkNames = (base, blocks) => {
+    const ns = new Map([...base, ...(blocks[0]?.tokens ?? [])]);
     const owners = new Map();
-    const claim = (key, scope) => {
-      const name = cssName(key);
+    const claimOne = (name, key, scope) => {
       const prior = owners.get(name);
       if (prior && prior.key !== key)
         problems.push(
           `${name} would be printed by both ${prior.key} (${prior.scope}) and ${key} (${scope})`,
         );
       else if (!prior) owners.set(name, { key, scope });
+    };
+    const claim = (key, scope) => {
+      if (typeOf(key, ns) !== 'typography') return claimOne(cssName(key), key, scope);
+      for (const { property } of TYPOGRAPHY_FIELDS)
+        claimOne(`${cssName(key)}-${property}`, key, scope);
     };
     for (const key of base.keys()) claim(key, 'sets');
     for (const b of blocks)
@@ -106,8 +118,11 @@ export function buildTokensCss({ resolverPath, tokenPrefix, dataPrefix }) {
   const serialize = cssSerializers((value) => `var(${ref(value)})`);
 
   const declare = (tokens, ns, scope) =>
-    printAll(tokens, ns, scope, serialize, (value) => `var(${ref(value)})`, problems).map(
-      ([key, , text]) => `  ${cssName(key)}: ${text};`,
+    printAll(tokens, ns, scope, serialize, (value) => `var(${ref(value)})`, problems).flatMap(
+      ([key, type, text]) =>
+        type === 'typography'
+          ? text.map(([property, value]) => `  ${cssName(key)}-${property}: ${value};`)
+          : [`  ${cssName(key)}: ${text};`],
     );
 
   // Set tokens are typed against the first namespace; they are identical in every namespace.
@@ -232,6 +247,7 @@ const DART_TYPES = {
   fontFamily: 'String',
   duration: 'Duration',
   shadow: 'List<BoxShadow>',
+  typography: 'TextStyle',
 };
 
 /**
@@ -320,6 +336,22 @@ function dartSerializers(ref) {
       );
       // One layer per line, at the indentation of a class member.
       return `<BoxShadow>[\n${items.map((i) => `    ${i},`).join('\n')}\n  ]`;
+    },
+    // ADR 0021, rule 7: a role is a TextStyle built from the primitives' constants. TextStyle.height
+    // is a multiple of fontSize, not a length, so the line-height primitive (px) is divided by the
+    // font-size primitive: the expression stays a constant, and fontSize * height gives back the
+    // line height in logical pixels, as the widgets of ds_ui already write it. A field that aliases
+    // a theme role fails in `ref`, because a constant cannot depend on the theme.
+    typography: (v) => {
+      const [family, size, lineHeight, weight] = typographyFields(v).map((f) => ref(f.reference));
+      return [
+        'TextStyle(',
+        `    fontFamily: ${family},`,
+        `    fontSize: ${size},`,
+        `    height: ${lineHeight} / ${size},`,
+        `    fontWeight: ${weight},`,
+        '  )',
+      ].join('\n');
     },
   };
 }
@@ -570,7 +602,17 @@ export function buildTokensDart({ resolverPath, name }) {
   };
 
   const collectionKeys = [...groups.keys()].filter((k) => k !== PRIMITIVES).sort(byCodePoint);
-  for (const k of collectionKeys) emitGroup(groups.get(k), [`/// The \`${k}\` collection.`]);
+  for (const k of collectionKeys) {
+    const header = [`/// The \`${k}\` collection.`];
+    const types = [...groups.get(k).members.values()].map((key) => printed.get(key).type);
+    if (types.includes('typography'))
+      header.push(
+        '///',
+        '/// Each role is a [TextStyle] of primitives (ADR 0021). [TextStyle.height] is a multiple of',
+        '/// the font size, so it is the line-height primitive divided by the font-size primitive.',
+      );
+    emitGroup(groups.get(k), header);
+  }
   if (groups.has(PRIMITIVES)) {
     // A private primitive nothing references is unreachable from outside the library, so it is
     // dead code (and an analyzer warning); only the ones a role or a public member reaches are

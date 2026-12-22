@@ -211,8 +211,45 @@ export function parseColor(v) {
 }
 
 /**
+ * The fields of a `typography` token (ADR 0021), in the order both outputs print them: the DTCG
+ * field, the CSS property it becomes, and the $type the primitive it aliases must have.
+ */
+export const TYPOGRAPHY_FIELDS = [
+  { field: 'fontFamily', property: 'font-family', type: 'fontFamily' },
+  { field: 'fontSize', property: 'font-size', type: 'dimension' },
+  { field: 'lineHeight', property: 'line-height', type: 'dimension' },
+  { field: 'fontWeight', property: 'font-weight', type: 'fontWeight' },
+];
+
+/**
+ * Validate a `typography` value and return its references in TYPOGRAPHY_FIELDS order, as
+ * `[{ field, property, type, reference }]`. ADR 0021, rules 1–3 and 8: exactly the four fields, each
+ * an alias (`{a.b}`) of a primitive — a role never holds a value of its own, and never a colour.
+ * Throws a plain string, like a serializer.
+ */
+export function typographyFields(v) {
+  const names = TYPOGRAPHY_FIELDS.map((f) => f.field);
+  if (!isObj(v)) throw `expected a typography object { ${names.join(', ')} }`;
+  const extra = Object.keys(v)
+    .filter((k) => !names.includes(k))
+    .sort(byCodePoint);
+  if (extra.length)
+    throw `typography takes only ${names.join(', ')}; remove ${extra.join(', ')} (a role carries no colour or other field, ADR 0021)`;
+  return TYPOGRAPHY_FIELDS.map((f) => {
+    const reference = v[f.field];
+    if (reference === undefined) throw `typography is missing ${f.field}`;
+    if (typeof reference !== 'string' || !REFERENCE.test(reference))
+      throw `typography ${f.field} must be an alias of a primitive, such as {${f.property}.<step>}, not ${JSON.stringify(reference)} (ADR 0021, rule 2)`;
+    return { ...f, reference };
+  });
+}
+
+/**
  * Serializers per $type. Each returns a CSS string, or throws a plain string describing the shape it
  * cannot print. `ref` turns a `{a.b}` string into var(); composite fields accept references too.
+ * `typography` is the exception: it returns `[property, text]` pairs, one custom property per field
+ * (ADR 0021, rule 6), because no single CSS value holds a role except the `font` shorthand, which
+ * also resets properties a role does not name.
  */
 export function cssSerializers(ref) {
   const sub = (value, serialize) =>
@@ -282,6 +319,7 @@ export function cssSerializers(ref) {
       if (layers.length === 0) throw 'expected a shadow layer or a non-empty array of layers';
       return layers.map((l) => sub(l, shadowLayer)).join(', ');
     },
+    typography: (v) => typographyFields(v).map((f) => [f.property, ref(f.reference)]),
   };
 }
 
@@ -307,6 +345,51 @@ export function typeOf(key, ns, seen = new Set()) {
   if (!m || seen.has(key)) return undefined;
   seen.add(key);
   return typeOf(m[1], ns, seen);
+}
+
+/**
+ * ADR 0021, rules 2 and 8, checked once for both outputs: a `typography` token is never an alias of
+ * a whole role, holds exactly its four fields, and each field aliases a token of the field's $type
+ * (a font family, a dimension, a font weight). A target that does not exist is left to the reference
+ * check. A set token is seen in every namespace and reported once.
+ */
+function checkTypography(namespaces, problems) {
+  const found = new Set();
+  for (const ns of namespaces) {
+    for (const key of [...ns.tokens.keys()].sort(byCodePoint)) {
+      const token = ns.tokens.get(key);
+      if (typeOf(key, ns.tokens) !== 'typography') continue;
+      const report = (problem) => {
+        const text = `${key}: ${problem}`;
+        if (found.has(text)) return;
+        found.add(text);
+        problems.push(text);
+      };
+      if (typeof token.value === 'string' && REFERENCE.test(token.value)) {
+        report(
+          'a typography role cannot alias another token; alias each field to a primitive (ADR 0021, rule 2)',
+        );
+        continue;
+      }
+      let fields;
+      try {
+        fields = typographyFields(token.value);
+      } catch (reason) {
+        if (typeof reason !== 'string') throw reason;
+        report(reason);
+        continue;
+      }
+      for (const { field, type, reference } of fields) {
+        const target = REFERENCE.exec(reference)[1];
+        if (!ns.tokens.has(target)) continue;
+        const targetType = typeOf(target, ns.tokens);
+        if (targetType !== type)
+          report(
+            `typography ${field} references {${target}}, a ${targetType ?? 'token with no type'}; it must be a ${type}`,
+          );
+      }
+    }
+  }
 }
 
 /**
@@ -393,6 +476,7 @@ export function resolveTokens(resolverPath, problems = [], checkNames = () => {}
     };
     for (const key of [...ns.tokens.keys()].sort(byCodePoint)) visit(key, []);
   }
+  checkTypography(namespaces, problems);
   if (problems.length) throw new TokenBuildError(problems);
 
   return { modifiers: loaded.modifiers, base, blocks, namespaces };

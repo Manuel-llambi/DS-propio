@@ -394,3 +394,104 @@ describe('tokens build — Dart output (ADR 0013)', () => {
     expect(stale.stderr).toContain('lib/src/tokens.g.dart differs from the build');
   });
 });
+
+describe('tokens build — typography roles (ADR 0021)', () => {
+  const TYPE_BASE = {
+    ...BASE,
+    'font-family': { $type: 'fontFamily', sans: { $value: ['Nunito', 'sans-serif'] } },
+    'font-size': { $type: 'dimension', 14: { $value: { value: 14, unit: 'px' } } },
+    'line-height': { $type: 'dimension', 20: { $value: { value: 20, unit: 'px' } } },
+    'font-weight': { $type: 'fontWeight', 400: { $value: 400 } },
+  };
+  const ROLE = {
+    fontFamily: '{font-family.sans}',
+    fontSize: '{font-size.14}',
+    lineHeight: '{line-height.20}',
+    fontWeight: '{font-weight.400}',
+  };
+  const withRole = (value, base = TYPE_BASE) =>
+    fixture({
+      base: { ...base, typography: { $type: 'typography', body: { md: { $value: value } } } },
+      light: theme('{color.ink}'),
+      dark: theme('{color.ink}'),
+    });
+
+  it('prints a role as four properties, each a var() of its primitive, and no font shorthand', () => {
+    const { css } = build(withRole(ROLE));
+    const lines = css.split('\n').filter((l) => l.includes('-typography-'));
+    expect(lines).toEqual([
+      '  --acme-typography-body-md-font-family: var(--acme-font-family-sans);',
+      '  --acme-typography-body-md-font-size: var(--acme-font-size-14);',
+      '  --acme-typography-body-md-line-height: var(--acme-line-height-20);',
+      '  --acme-typography-body-md-font-weight: var(--acme-font-weight-400);',
+    ]);
+    expect(css).not.toContain('--acme-typography-body-md:');
+  });
+
+  it('prints a role as a const TextStyle of the primitive constants, height as a ratio', () => {
+    const dart = dartOf(withRole(ROLE));
+    expect(dart).toContain('abstract final class AcmeTypography {');
+    expect(dart).toContain(
+      [
+        '  static const TextStyle bodyMd = TextStyle(',
+        '    fontFamily: AcmeFontFamily.sans,',
+        '    fontSize: AcmeFontSize.f14,',
+        '    height: AcmeLineHeight.l20 / AcmeFontSize.f14,',
+        '    fontWeight: AcmeFontWeight.f400,',
+        '  );',
+      ].join('\n'),
+    );
+  });
+
+  it('fails both builds on a literal field, a missing field and an extra field', () => {
+    const { fontWeight, ...missing } = ROLE;
+    expect(fontWeight).toBeDefined();
+    for (const [value, problem] of [
+      [{ ...ROLE, fontWeight: 400 }, 'typography fontWeight must be an alias of a primitive'],
+      [missing, 'typography is missing fontWeight'],
+      [{ ...ROLE, color: '{color.ink}' }, 'remove color'],
+    ]) {
+      const resolverPath = withRole(value);
+      expect(problemsOf(resolverPath)).toEqual([expect.stringContaining(problem)]);
+      expect(dartProblemsOf(resolverPath)).toEqual([expect.stringContaining(problem)]);
+    }
+  });
+
+  it('exits non-zero from the command line on a literal field, and writes nothing', () => {
+    const resolverPath = withRole({ ...ROLE, fontSize: { value: 14, unit: 'px' } });
+    const config = join(dir, 'config.json');
+    const out = join(dir, 'out', 'tokens.css');
+    writeFileSync(config, JSON.stringify({ name: 'acme', ...PREFIXES }));
+    const result = spawnSync(
+      process.execPath,
+      [SCRIPT, '--resolver', resolverPath, '--config', config, '--out', out],
+      { encoding: 'utf8' },
+    );
+    expect(result.status).toBe(1);
+    expect(result.stderr).toContain('typography fontSize must be an alias');
+    expect(() => readFileSync(out)).toThrow();
+  });
+
+  it('fails the Dart build on a role Flutter cannot express, such as a rem font size', () => {
+    const base = {
+      ...TYPE_BASE,
+      'font-size': { $type: 'dimension', 14: { $value: { value: 0.875, unit: 'rem' } } },
+    };
+    const resolverPath = withRole(ROLE, base);
+    expect(() => build(resolverPath)).not.toThrow();
+    expect(dartProblemsOf(resolverPath).join('\n')).toContain(
+      'font-size.14 (dimension) has an unsupported value',
+    );
+  });
+
+  it("fails when a role's property name is also another token's", () => {
+    const base = {
+      ...TYPE_BASE,
+      'typography-body-md': { $type: 'number', 'font-size': { $value: 1 } },
+    };
+    const problems = problemsOf(withRole(ROLE, base));
+    expect(problems.join('\n')).toContain(
+      '--acme-typography-body-md-font-size would be printed by both',
+    );
+  });
+});

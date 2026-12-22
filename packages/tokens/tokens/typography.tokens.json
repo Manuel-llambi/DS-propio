@@ -1,0 +1,79 @@
+{
+  "typography": {
+    "$type": "typography",
+    "$description": "Typography roles (ADR 0021). Each field aliases a primitive; a role holds no value of its own and no colour, which stays a color.text.* token.",
+    "title": {
+      "$description": "Headings: the hierarchy of a screen.",
+      "lg": {
+        "$value": {
+          "fontFamily": "{font-family.sans}",
+          "fontSize": "{font-size.24}",
+          "lineHeight": "{line-height.32}",
+          "fontWeight": "{font-weight.700}"
+        }
+      },
+      "md": {
+        "$value": {
+          "fontFamily": "{font-family.sans}",
+          "fontSize": "{font-size.20}",
+          "lineHeight": "{line-height.28}",
+          "fontWeight": "{font-weight.700}"
+        }
+      },
+      "sm": {
+        "$value": {
+          "fontFamily": "{font-family.sans}",
+          "fontSize": "{font-size.18}",
+          "lineHeight": "{line-height.24}",
+          "fontWeight": "{font-weight.700}"
+        }
+      },
+      "xs": {
+        "$value": {
+          "fontFamily": "{font-family.sans}",
+          "fontSize": "{font-size.16}",
+          "lineHeight": "{line-height.24}",
+          "fontWeight": "{font-weight.700}"
+        }
+      }
+    },
+    "body": {
+      "$description": "Running text, for reading.",
+      "md": {
+        "$value": {
+          "fontFamily": "{font-family.sans}",
+          "fontSize": "{font-size.14}",
+          "lineHeight": "{line-height.20}",
+          "fontWeight": "{font-weight.400}"
+        }
+      },
+      "sm": {
+        "$value": {
+          "fontFamily": "{font-family.sans}",
+          "fontSize": "{font-size.12}",
+          "lineHeight": "{line-height.16}",
+          "fontWeight": "{font-weight.400}"
+        }
+      }
+    },
+    "label": {
+      "$description": "Short, emphasised text of controls and data.",
+      "md": {
+        "$value": {
+          "fontFamily": "{font-family.sans}",
+          "fontSize": "{font-size.14}",
+          "lineHeight": "{line-height.20}",
+          "fontWeight": "{font-weight.700}"
+        }
+      },
+      "sm": {
+        "$value": {
+          "fontFamily": "{font-family.sans}",
+          "fontSize": "{font-size.12}",
+          "lineHeight": "{line-height.16}",
+          "fontWeight": "{font-weight.700}"
+        }
+      }
+    }
+  }
+}
