@@ -193,9 +193,13 @@ function bundleTokens() {
   // The sets, in the order the resolver names their sources; each source's tokens in code-point
   // order, as the resolver flattens them.
   for (const token of resolved.base.values()) {
+    const key = token.path.join('.');
+    // Typography roles (ADR 0021) are left out for now, by the owner's decision of 2026-12-22: a
+    // role prints as four custom properties, and search_tokens serves one value and one `use` per
+    // token. Serving them is its own change to this script and to src/data/tokens.ts.
+    if (typeOf(key, anyNs) === 'typography') continue;
     treeOf(token.source);
     if (!order.includes(sourcePath(token.source))) order.push(sourcePath(token.source));
-    const key = token.path.join('.');
     const target = finalTarget(anyNs, key);
     const sources = [sourcePath(token.source)];
     if (target) sources.push(sourcePath(anyNs.get(target).source));

@@ -2,7 +2,7 @@
 
 - **Status:** Draft
 - **Owns:** how text is set to be easy to read and scan — scale, weight, typeface, case, line length, line height, alignment, tracking and pairing
-- **Carried by:** the `font-family`, `font-size`, `font-weight` and `line-height` token groups in [`packages/tokens/tokens/`](../../packages/tokens/tokens/)
+- **Carried by:** the `font-family`, `font-size`, `font-weight` and `line-height` token groups, and the `typography` roles that combine them, in [`packages/tokens/tokens/`](../../packages/tokens/tokens/)
 
 ## Intent
 
@@ -56,11 +56,12 @@ second.
 
 ## In this system
 
-| Principle               | Carried by                                                                                                                     |
-| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
-| DR1, DR2, DR3, DR6, DR9 | The `font-size`, `font-weight`, `font-family` and `line-height` token groups; nothing checks a screen against these principles |
-| DR4, DR8                | Nothing yet. No component carries a case or tracking rule, and no letter-spacing token is authored                             |
-| DR5, DR7                | Nothing mechanical. Composition review                                                                                         |
+| Principle                       | Carried by                                                                                                                                                                                                                                                                     |
+| ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| DR1, DR2, DR3, DR6, DR9         | The `font-size`, `font-weight`, `font-family` and `line-height` token groups; nothing checks a screen against these principles                                                                                                                                                 |
+| DR4, DR8                        | Nothing yet. No component carries a case or tracking rule, and no letter-spacing token is authored                                                                                                                                                                             |
+| DR5, DR7                        | Nothing mechanical. Composition review                                                                                                                                                                                                                                         |
+| Which style each job gets (OQ2) | The eight `typography` roles, `typography.title.*`, `typography.body.*` and `typography.label.*` ([ADR 0021](../ADR/0021-typography-roles-are-composite-tokens-aliasing-the-primitives-not-a-text-component.md)). Using one is voluntary; nothing checks that text uses a role |
 
 ## Don't
 
@@ -76,9 +77,13 @@ second.
 
 - **OQ1 — The type scale is not measured against DR1.** The sizes, weights and families are
   tokens; whether the scale follows one ratio (DR1) has not been checked.
-- **OQ2 — Which size each job gets.** A page title, section title, body, helper text and caption
-  each need one style. Nothing carries that mapping, because no text component exists here.
-  Whether the system ships a text or heading component, or leaves this to tokens, is undecided.
+- **OQ2 — Which size each job gets.** Answered by
+  [ADR 0021](../ADR/0021-typography-roles-are-composite-tokens-aliasing-the-primitives-not-a-text-component.md):
+  the jobs are tokens, not a text component. Eight `typography` roles in three uses — `title`
+  (hierarchy), `body` (reading) and `label` (short, emphasised text of controls and data) — each
+  name one combination of the primitives, and are built to CSS and Dart. Nothing enforces their use:
+  text can still be set from the primitives by hand, and the components that set text today still do.
+  Moving them onto the roles is separate work.
 - **OQ3 — Weight as a state signal.** DR2 allows a weight change on state if space is reserved.
   `Combobox` and `Select` items switch to `font-weight.500` when selected (`[data-selected]`);
   whether they reserve the space is not recorded. A component that does this should say so in its

@@ -7,13 +7,14 @@ Dart package for Flutter UI components, [`packages/tokens_dart/`](../tokens_dart
 
 ## What is decided
 
-| Fact                                                          | Where it is recorded                                                                        |
-| ------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
-| Tokens are DTCG 2025.10 JSON, one file per collection         | [ADR 0007](../../docs/ADR/0007-tokens-are-authored-as-dtcg-json-one-file-per-collection.md) |
-| Two tiers; semantic colour references primitives; path naming | [ADR 0008](../../docs/ADR/0008-two-token-tiers-semantic-colour-references-primitives.md)    |
-| These files are canonical for values; Figma is downstream     | [`.figma/README.md`](../../.figma/README.md)                                                |
-| The custom-property prefix comes from `/ds.config.json`       | `tokenPrefix` — never hard-code it                                                          |
-| The build also emits a Dart package, committed to git         | [ADR 0013](../../docs/ADR/0013-tokens-also-build-to-a-dart-package-for-ui-components.md)    |
+| Fact                                                          | Where it is recorded                                                                                                  |
+| ------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| Tokens are DTCG 2025.10 JSON, one file per collection         | [ADR 0007](../../docs/ADR/0007-tokens-are-authored-as-dtcg-json-one-file-per-collection.md)                           |
+| Two tiers; semantic colour references primitives; path naming | [ADR 0008](../../docs/ADR/0008-two-token-tiers-semantic-colour-references-primitives.md)                              |
+| These files are canonical for values; Figma is downstream     | [`.figma/README.md`](../../.figma/README.md)                                                                          |
+| The custom-property prefix comes from `/ds.config.json`       | `tokenPrefix` — never hard-code it                                                                                    |
+| The build also emits a Dart package, committed to git         | [ADR 0013](../../docs/ADR/0013-tokens-also-build-to-a-dart-package-for-ui-components.md)                              |
+| Typography roles are composite tokens aliasing the primitives | [ADR 0021](../../docs/ADR/0021-typography-roles-are-composite-tokens-aliasing-the-primitives-not-a-text-component.md) |
 
 Both records are **Draft**. The values and the names were proposed during one working session and
 have not been reviewed as a set.
@@ -42,6 +43,7 @@ The sources are in `tokens/`; the build script is in `scripts/`; the generated s
 | `breakpoint.tokens.json`           | 5      | `dimension`  | Named by role, not by value                                                  |
 | `panel-width.tokens.json`          | 3      | `dimension`  | Named by role, not by value. Drawer's and Dialog's widths, measured in Figma |
 | `shadow.tokens.json`               | 6      | `shadow`     | Effect styles in Figma; no variable can hold a shadow                        |
+| `typography.tokens.json`           | 8      | `typography` | Roles `title.lg`–`xs`, `body.md`/`sm`, `label.md`/`sm`; every field an alias |
 | `tokens.resolver.json`             | —      | resolver     | Combines the files; `theme` (light, dark) is the one modifier                |
 
 A reference is written `{color.primary.700}`. The correspondence to Figma variables is in
@@ -52,6 +54,10 @@ A reference is written `{color.primary.700}`. The correspondence to Figma variab
 - Edit the JSON directly. It is the source, not generated output.
 - A new semantic colour goes in **both** mode files, at the same path.
 - A theme changes which primitive a role points at. Do not change a primitive to fix one theme.
+- A typography role holds no value of its own: each of `fontFamily`, `fontSize`, `lineHeight` and
+  `fontWeight` is an alias of an existing primitive, and a role carries no colour. A role that needs
+  a value that does not exist waits for that primitive
+  ([ADR 0021](../../docs/ADR/0021-typography-roles-are-composite-tokens-aliasing-the-primitives-not-a-text-component.md)).
 - Adding, renaming or removing a token is the owner's decision. Do not add one to fill a gap in a
   component.
 
@@ -96,11 +102,22 @@ Shapes ADR 0009 does not spell out are printed in their standard CSS form:
 | `fontWeight` | The number                                                                                      |
 | `number`     | The number, unitless (opacity stays 0–1, z-index an integer)                                    |
 | `shadow`     | `box-shadow` syntax, `[inset] x y blur spread colour`; several layers comma-separated, in order |
+| `typography` | Four properties, not one: `<name>-font-family`, `-font-size`, `-line-height`, `-font-weight`    |
+
+A typography role (ADR 0021, rule 6) has no single CSS value except the `font` shorthand, which
+also resets `font-style`, `font-variant` and other properties the role does not name, so it is not
+emitted. `typography.title.md` becomes `--ds-typography-title-md-font-family:
+var(--ds-font-family-sans);` and three more properties, each a `var()` of the primitive its field
+aliases. There is no `--ds-typography-title-md`. Nothing stops a consumer from mixing the properties
+of two roles.
 
 The build exits non-zero, listing every problem, on: a reference to a path that does not exist (in
 any theme), a reference cycle, a token with no resolvable `$type`, a reference to a token of another
 type, a value shape it cannot print, a path declared twice, theme files that declare different
-paths, and two paths that would print the same property name. It never skips a token. Output is
+paths, two paths that would print the same property name, and a typography role that is missing a
+field, has a field other than the four, has a field that is not an alias, has a field that aliases a
+token of the wrong type (`fontSize` and `lineHeight` a `dimension`, `fontWeight` a `fontWeight`,
+`fontFamily` a `fontFamily`), or is itself an alias of another role. It never skips a token. Output is
 deterministic: names in code-point order, LF endings, no timestamps or paths.
 
 Loading the resolver, the reference checks and the CSS value printing are in
@@ -151,6 +168,24 @@ start with a digit takes the **first letter of the collection key** as a prefix:
 | `fontFamily` | `String`          | The first family only; the fallbacks are the platform's business                         |
 | `duration`   | `Duration`        | `Duration(milliseconds: n)`; `s` is converted; a fraction of a millisecond fails         |
 | `shadow`     | `List<BoxShadow>` | One `BoxShadow` per layer, in order; an `inset` layer fails, Flutter has no inset shadow |
+| `typography` | `TextStyle`       | A `TextStyle` of the primitives' constants, in `DsTypography`; see below                 |
+
+A typography role is a member of `DsTypography` (`typography.title.md` → `DsTypography.titleMd`),
+built from the primitives' constants:
+
+```dart
+static const TextStyle titleMd = TextStyle(
+  fontFamily: DsFontFamily.sans,
+  fontSize: DsFontSize.f20,
+  height: DsLineHeight.l28 / DsFontSize.f20,
+  fontWeight: DsFontWeight.f700,
+);
+```
+
+`TextStyle.height` is a multiple of the font size, not a length, so it is the line-height primitive
+divided by the font-size primitive: the expression stays a constant, `fontSize * height` gives back
+the line height in logical pixels, and it is how the widgets of `ds_ui` already write it. A role is
+exactly as expressible as its primitives: a `rem` font size fails here as it does for the primitive.
 
 The Dart build fails on everything the CSS build fails on, and also on: two paths that would produce
 the same identifier in one class, two collections that would produce the same class, an identifier

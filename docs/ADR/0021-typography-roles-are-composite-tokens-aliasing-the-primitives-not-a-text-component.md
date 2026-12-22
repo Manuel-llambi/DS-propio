@@ -69,14 +69,15 @@ estilos de texto en Figma.
 
 ## Contrato
 
-| Aspecto                       | Dónde                                                                                                            |
-| ----------------------------- | ---------------------------------------------------------------------------------------------------------------- |
-| La evidencia                  | [`docs/research/0005-typography-roles.md`](../research/0005-typography-roles.md)                                 |
-| Los roles                     | Un archivo `typography.tokens.json` en [`packages/tokens/tokens/`](../../packages/tokens/tokens/), cuando exista |
-| La salida CSS (regla 6)       | [`packages/tokens/scripts/resolve.mjs`](../../packages/tokens/scripts/resolve.mjs) y `tokens.css`                |
-| La salida Dart (regla 7)      | [`packages/tokens/scripts/build.mjs`](../../packages/tokens/scripts/build.mjs) y `packages/tokens_dart`          |
-| El paquete Dart al día        | `pnpm tokens-dart:check`                                                                                         |
-| Los estilos de texto de Figma | Figma, estilos `typography/*`, cuando existan                                                                    |
+| Aspecto                               | Dónde                                                                                                                                                     |
+| ------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| La evidencia                          | [`docs/research/0005-typography-roles.md`](../research/0005-typography-roles.md)                                                                          |
+| Los roles                             | [`packages/tokens/tokens/typography.tokens.json`](../../packages/tokens/tokens/typography.tokens.json)                                                    |
+| La salida CSS (regla 6)               | [`packages/tokens/scripts/resolve.mjs`](../../packages/tokens/scripts/resolve.mjs), [`build.mjs`](../../packages/tokens/scripts/build.mjs) y `tokens.css` |
+| La salida Dart (regla 7)              | [`packages/tokens/scripts/build.mjs`](../../packages/tokens/scripts/build.mjs) y `packages/tokens_dart`                                                   |
+| Los tests de los dos builds (regla 8) | [`tests/tokens-resolve.test.mjs`](../../tests/tokens-resolve.test.mjs) y [`tests/tokens-build.test.mjs`](../../tests/tokens-build.test.mjs)               |
+| El paquete Dart al día                | `pnpm tokens-dart:check`                                                                                                                                  |
+| Los estilos de texto de Figma         | Figma, estilos `typography/*`, cuando existan                                                                                                             |
 
 ## Consecuencias
 

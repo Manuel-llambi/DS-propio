@@ -49,6 +49,9 @@
         },
         {
           "$ref": "shadow.tokens.json"
+        },
+        {
+          "$ref": "typography.tokens.json"
         }
       ]
     }

@@ -62,6 +62,10 @@ artifact per bundle key; it resolves the tokens with `@ds/tokens/resolve`, the c
 built with, and reads the record headers with the readers of `pnpm adr-index` and
 `pnpm design-index`. `pnpm mcp-data:check` is part of `pnpm verify` and CI.
 
+The typography roles (`typography.*`, ADR 0021) are not in the bundle, so `search_tokens` does not
+serve them: a role prints as four custom properties, and the tool serves one value and one `use` per
+token. Serving them is a change to `scripts/bundle-data.mjs` and `src/data/tokens.ts`, not yet made.
+
 **After changing a prop, a CSS Module, a token, a Figma map or a record, run `pnpm mcp-data`** and
 commit the bundle with the change.
 

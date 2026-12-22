@@ -857,6 +857,76 @@ abstract final class DsSpacing {
   static const double s96 = 96.0;
 }
 
+/// The `typography` collection.
+///
+/// Each role is a [TextStyle] of primitives (ADR 0021). [TextStyle.height] is a multiple of
+/// the font size, so it is the line-height primitive divided by the font-size primitive.
+abstract final class DsTypography {
+  /// `typography.body.md`.
+  static const TextStyle bodyMd = TextStyle(
+    fontFamily: DsFontFamily.sans,
+    fontSize: DsFontSize.f14,
+    height: DsLineHeight.l20 / DsFontSize.f14,
+    fontWeight: DsFontWeight.f400,
+  );
+
+  /// `typography.body.sm`.
+  static const TextStyle bodySm = TextStyle(
+    fontFamily: DsFontFamily.sans,
+    fontSize: DsFontSize.f12,
+    height: DsLineHeight.l16 / DsFontSize.f12,
+    fontWeight: DsFontWeight.f400,
+  );
+
+  /// `typography.label.md`.
+  static const TextStyle labelMd = TextStyle(
+    fontFamily: DsFontFamily.sans,
+    fontSize: DsFontSize.f14,
+    height: DsLineHeight.l20 / DsFontSize.f14,
+    fontWeight: DsFontWeight.f700,
+  );
+
+  /// `typography.label.sm`.
+  static const TextStyle labelSm = TextStyle(
+    fontFamily: DsFontFamily.sans,
+    fontSize: DsFontSize.f12,
+    height: DsLineHeight.l16 / DsFontSize.f12,
+    fontWeight: DsFontWeight.f700,
+  );
+
+  /// `typography.title.lg`.
+  static const TextStyle titleLg = TextStyle(
+    fontFamily: DsFontFamily.sans,
+    fontSize: DsFontSize.f24,
+    height: DsLineHeight.l32 / DsFontSize.f24,
+    fontWeight: DsFontWeight.f700,
+  );
+
+  /// `typography.title.md`.
+  static const TextStyle titleMd = TextStyle(
+    fontFamily: DsFontFamily.sans,
+    fontSize: DsFontSize.f20,
+    height: DsLineHeight.l28 / DsFontSize.f20,
+    fontWeight: DsFontWeight.f700,
+  );
+
+  /// `typography.title.sm`.
+  static const TextStyle titleSm = TextStyle(
+    fontFamily: DsFontFamily.sans,
+    fontSize: DsFontSize.f18,
+    height: DsLineHeight.l24 / DsFontSize.f18,
+    fontWeight: DsFontWeight.f700,
+  );
+
+  /// `typography.title.xs`.
+  static const TextStyle titleXs = TextStyle(
+    fontFamily: DsFontFamily.sans,
+    fontSize: DsFontSize.f16,
+    height: DsLineHeight.l24 / DsFontSize.f16,
+    fontWeight: DsFontWeight.f700,
+  );
+}
+
 /// The `z-index` collection.
 abstract final class DsZIndex {
   /// `z-index.backdrop`.
