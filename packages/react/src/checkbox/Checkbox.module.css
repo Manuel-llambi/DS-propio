@@ -5,8 +5,12 @@
  * Token references and structure only (ADR 0009, rule 7).
  *
  * Checked is Base UI's `data-checked`, `data-unchecked` and `data-indeterminate`; Disabled is
- * `data-disabled`; Hover and Focus are pseudo-classes. No prop of our own. The label is the
- * consumer's element, not a part, so it is not styled here.
+ * `data-disabled`; Hover and Focus are pseudo-classes. The label is the consumer's element, not a
+ * part, so it is not styled here.
+ *
+ * Size is a prop of our own, `size` (`md`, `lg`), which arrives as `data-ds-size` and is always set
+ * (ADR 0011 pattern; approved by the owner 2026-12-22). `md` is the Figma component set above; `lg`
+ * changes only the box, the icon, the border width and the radius, never a colour or a state.
  */
 
 .root {
@@ -23,6 +27,15 @@
   border-radius: var(--ds-radius-4);
   background-color: var(--ds-color-bg-default);
   color: var(--ds-color-brand-on);
+}
+
+/* ── Sizes ─────────────────────────────────────────────────────────────────── */
+
+.root[data-ds-size='lg'] {
+  width: var(--ds-size-44);
+  height: var(--ds-size-44);
+  border-width: var(--ds-border-width-2);
+  border-radius: var(--ds-radius-12);
 }
 
 /* Checked and Indeterminate: Figma draws a brand fill and no stroke. */
@@ -62,4 +75,9 @@
 .indicator > svg {
   width: var(--ds-size-12);
   height: var(--ds-size-12);
+}
+
+.root[data-ds-size='lg'] .indicator > svg {
+  width: var(--ds-size-28);
+  height: var(--ds-size-28);
 }

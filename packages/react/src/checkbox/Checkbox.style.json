@@ -23,8 +23,20 @@
     },
     {
       "part": "root",
-      "when": { "state": ["checked"] },
+      "when": { "size": "lg" },
       "order": 1,
+      "specificity": [0, 2, 0],
+      "props": {
+        "borderRadius": { "token": "radius.12" },
+        "borderWidth": { "token": "border-width.2" },
+        "height": { "token": "size.44" },
+        "width": { "token": "size.44" }
+      }
+    },
+    {
+      "part": "root",
+      "when": { "state": ["checked"] },
+      "order": 2,
       "specificity": [0, 2, 0],
       "props": {
         "backgroundColor": { "token": "color.brand.default" },
@@ -34,7 +46,7 @@
     {
       "part": "root",
       "when": { "state": ["indeterminate"] },
-      "order": 1,
+      "order": 2,
       "specificity": [0, 2, 0],
       "props": {
         "backgroundColor": { "token": "color.brand.default" },
@@ -48,14 +60,14 @@
         "exceptState": ["disabled", "indeterminate"],
         "pointerOnly": true
       },
-      "order": 2,
+      "order": 3,
       "specificity": [0, 5, 0],
       "props": { "borderColor": { "token": "color.text.subtle" } }
     },
     {
       "part": "root",
       "when": { "state": ["checked", "hover"], "exceptState": ["disabled"], "pointerOnly": true },
-      "order": 3,
+      "order": 4,
       "specificity": [0, 4, 0],
       "props": { "backgroundColor": { "token": "color.brand.hover" } }
     },
@@ -66,14 +78,14 @@
         "exceptState": ["disabled"],
         "pointerOnly": true
       },
-      "order": 3,
+      "order": 4,
       "specificity": [0, 4, 0],
       "props": { "backgroundColor": { "token": "color.brand.hover" } }
     },
     {
       "part": "root",
       "when": { "state": ["focus-visible"] },
-      "order": 4,
+      "order": 5,
       "specificity": [0, 2, 0],
       "props": {
         "outlineColor": { "token": "color.border.focus" },
@@ -85,7 +97,7 @@
     {
       "part": "root",
       "when": { "state": ["disabled"] },
-      "order": 5,
+      "order": 6,
       "specificity": [0, 2, 0],
       "props": { "opacity": { "token": "opacity.40" } }
     },
@@ -93,9 +105,17 @@
       "part": "indicator",
       "slot": "icon",
       "when": {},
-      "order": 6,
+      "order": 7,
       "specificity": [0, 1, 1],
       "props": { "height": { "token": "size.12" }, "width": { "token": "size.12" } }
+    },
+    {
+      "part": "indicator",
+      "slot": "icon",
+      "when": { "size": "lg" },
+      "order": 8,
+      "specificity": [0, 3, 1],
+      "props": { "height": { "token": "size.28" }, "width": { "token": "size.28" } }
     }
   ]
 }
