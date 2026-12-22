@@ -84,6 +84,32 @@ than an elevated one around the same content. The elevated card draws no border 
 Toast card, because a Flutter side of width 0 draws a hairline where CSS `border: 0` draws nothing.
 The content inherits the ambient text style, as on the web, with no decoration.
 
+`DsDrawer`, in `drawer/`, mirrors `Drawer.Popup` and the parts inside it: `Drawer.Title` and
+`Drawer.Description`, with the content where `Drawer.Content` sits. `Drawer.Popup` has no own prop; `side` stands for Base
+UI's `data-swipe-direction`, which the web sets from `Drawer.Root`'s `swipeDirection`: `right` is
+`'right'` and `bottom` is `'down'`, Base UI's default and so the widget's. `'left'` and `'up'` are
+not drawn by the design, so they are not offered. `title` and `description` are widgets, as React's
+children of `Drawer.Title` and `Drawer.Description`, and take their text styles; `child` is the
+content. The right drawer is `panel-width.xs` wide, never wider than its parent (`max-width: 100%`),
+and as tall as its parent; the bottom drawer is as wide as its parent. Against a parent with no
+bound on that axis, the percentage is `auto`, as in CSS, and the drawer takes its content's size; it
+does not scroll, as the web's popup does not. The surface scopes a route for assistive technology
+(`Semantics(scopesRoute: true, explicitChildNodes: true)`) and the title is a heading that names it
+(`namesRoute`), as Material's own dialogs and drawers do; the web's popup is a dialog labelled by
+its title.
+
+`DsDrawer` is only the surface. It has no backdrop, no viewport, no swipe, no stacking order and no
+open state: the app presents it with Material (`showModalBottomSheet`, `Scaffold.endDrawer`), whose
+route draws the barrier and the motion, so the contract's `backdrop` and `viewport` cells are
+`notApplicable`. Two things the design draws are not drawn here. The header row is not a Base UI
+part, so the widget invents none; a close button is the app's, inside `child`. The bottom sheet's
+handle, which the CSS centres above the content, is not a Base UI part and has no cell in
+`Drawer.style.json`; its only record is the Bottom story, with a literal 40 x 4 px size that no
+token names, so the widget does not draw it (a gap, not a decision). With no handle, every child
+the widget draws stretches, as the CSS stretches every child of the bottom drawer but the first.
+`Drawer.Content`'s gap is `notApplicable` too: it spaces the content's own children, and the widget
+takes the content as one `child`, so content with several children lays them out itself.
+
 ## Text style: never an inherited decoration
 
 Every widget applies the style of its text with `DsTextStyleScope` (`lib/src/ds_text_style_scope.dart`,
@@ -103,6 +129,7 @@ outside a `Material` has a decoration, or when a file in `lib/src/` uses `Defaul
 | `DsButton`       | [`Button`](../react/src/button/Button.ts) of `@ds/react`                    | `variant`, `size`; plus `child`, `onPressed` (null disables it) and `icon`                   |
 | `DsCard`         | [`Card`](../react/src/card/Card.ts) of `@ds/react`                          | `variant`, `tone`; plus `child`                                                              |
 | `DsCheckboxChip` | [`CheckboxChip`](../react/src/checkbox-chip/CheckboxChip.ts) of `@ds/react` | none; plus `value`, `onChanged` (null disables it) and `child`                               |
+| `DsDrawer`       | [`Drawer.Popup`](../react/src/drawer/Drawer.ts) of `@ds/react`              | none; plus `side`, `title`, `description` and `child`                                        |
 | `DsInput`        | [`Input`](../react/src/input/Input.ts) of `@ds/react`                       | `leadingIcon`; plus `controller`, `hintText`, `onChanged`, `enabled`, `invalid`, `maxLength` |
 | `DsTextArea`     | [`TextArea`](../react/src/text-area/TextArea.ts) of `@ds/react`             | none; plus `controller`, `hintText`, `onChanged`, `enabled`, `invalid`, `maxLength`          |
 | `DsToast`        | [`Toast.Root`](../react/src/toast/Toast.ts) of `@ds/react`                  | `appearance`; plus `type`, `icon`, `title`, `description`, `actions`                         |

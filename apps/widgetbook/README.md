@@ -32,6 +32,7 @@ The app is never published (ADR 0016, rule 7); it runs locally.
 | `lib/button/`        | The use cases of `DsButton`                                                             |
 | `lib/card/`          | The use cases of `DsCard`                                                               |
 | `lib/checkbox_chip/` | The use cases of `DsCheckboxChip`                                                       |
+| `lib/drawer/`        | The use cases of `DsDrawer`                                                             |
 | `lib/input/`         | The use cases of `DsInput`                                                              |
 | `lib/text_area/`     | The use cases of `DsTextArea`                                                           |
 | `lib/toast/`         | The use cases of `DsToast`                                                              |
@@ -52,6 +53,8 @@ A new widget arrives with its use cases in the same PR (rule 5).
   has `default`, and one use case for each prop or state that changes its look, `leading icon`,
   `disabled` and `invalid`. `DsTextArea` has no axis and no own prop: `default`, `disabled` and
   `invalid`. `DsCheckboxChip` has no axis and no own prop: `unchecked`, `checked` and `disabled`.
+  `DsDrawer` has no axis of its own: one use case per value of `side`, which stands for Base UI's
+  `data-swipe-direction`, `side: right` and `side: bottom`, each placed against the edge of its side.
   `DsToast` has `appearance: default` and `appearance: card`, and `plot selection`, the
   neutral card with two buttons that the app's plot screen shows.
 - **Knobs for every prop.** Each use case starts at its own value and the widget's defaults for the
@@ -60,7 +63,9 @@ A new widget arrives with its use cases in the same PR (rule 5).
   nothing with `elevated`), `content` and `width`; `DsInput` has `placeholder`, `leading icon`,
   `disabled`, `invalid`, `max length` and `width`, because it fills the width it is given; `DsTextArea`
   has the same without `leading icon`. `DsCheckboxChip` has `checked`, `disabled` and `label`; a tap
-  toggles it as in an app, until the `checked` knob sets the value again. `DsToast` has
+  toggles it as in an app, until the `checked` knob sets the value again. `DsDrawer` has `side`,
+  `title` and `description` (empty for none) and `content` (an input and a button, or none).
+  `DsToast` has
   `appearance`, `type`, `title`, `description` (empty for none), `icon`, `actions` (one button in
   the default appearance, two in the card) and `width`.
 - **The theme addon** switches between the instances of `DsColors`, `light` and `dark` (rule 4). It
