@@ -4,7 +4,7 @@
 - **Fecha:** 2026-11-14
 - **Responsables:** cris
 - **Etiquetas:** tokens, figma
-- **Relacionados:** [ADR 0007 — Los tokens se escriben como JSON DTCG 2025.10, un archivo por colección](./0007-tokens-are-authored-as-dtcg-json-one-file-per-collection.md)
+- **Relacionados:** [ADR 0007 — Los tokens se escriben como JSON DTCG 2025.10, un archivo por colección](./0007-tokens-are-authored-as-dtcg-json-one-file-per-collection.md), [ADR 0021 — Los roles tipográficos son tokens compuestos `typography`](./0021-typography-roles-are-composite-tokens-aliasing-the-primitives-not-a-text-component.md)
 
 ## Contexto
 
