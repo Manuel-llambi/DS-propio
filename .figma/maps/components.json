@@ -92,6 +92,23 @@
       "note": "No visual output: the page documents the module and draws nothing.",
       "generatedAt": "2026-12-02"
     },
+    "Card": {
+      "source": "main",
+      "codePath": "packages/react/src/card",
+      "pageId": "125:2760",
+      "componentSetId": "125:2793",
+      "componentId": null,
+      "componentKey": null,
+      "assetType": "component_set",
+      "variantCount": 3,
+      "axes": {
+        "Variant": ["outlined", "elevated"],
+        "Tone": ["neutral", "success"]
+      },
+      "dependsOn": [],
+      "note": "Not a Base UI re-export and no Base UI component underneath (ADR 0020). Variant and Tone are props of our own, rendered as data-ds-variant and data-ds-tone. Tone is ignored with elevated (rule 12), so there is no elevated/success variant. The master lives in the section Card / exploración and is 320 wide; in code the card takes its container's width.",
+      "generatedAt": "2026-12-22"
+    },
     "Checkbox": {
       "source": "main",
       "codePath": "packages/react/src/checkbox",
