@@ -74,6 +74,16 @@ draws the focus ring, and the check is drawn only while checked, as Base UI moun
 draws, so the consuming app needs `uses-material-design: true`. Its style harness reads the check
 from a checked chip pumped beside the one under test when that one is unchecked.
 
+`DsCard`, in `card/`, mirrors `Card` (ADR 0020, rule 9): a generic surface with no behaviour, no parts
+and no state, so it takes no gesture and no focus. Its own props are `variant` (`outlined`,
+`elevated`) and `tone` (`neutral`, `success`), with React's defaults; `child` is React's children.
+`tone` colours only the outlined border, so it is ignored with `elevated` (rule 12), and it adds no
+semantics: the content must carry any meaning (WCAG 1.4.1). As an unsized CSS `border-box`, the card
+is its content plus the padding plus the border, so an outlined card is two border widths larger
+than an elevated one around the same content. The elevated card draws no border at all, as the
+Toast card, because a Flutter side of width 0 draws a hairline where CSS `border: 0` draws nothing.
+The content inherits the ambient text style, as on the web, with no decoration.
+
 ## Text style: never an inherited decoration
 
 Every widget applies the style of its text with `DsTextStyleScope` (`lib/src/ds_text_style_scope.dart`,
@@ -91,6 +101,7 @@ outside a `Material` has a decoration, or when a file in `lib/src/` uses `Defaul
 | Widget           | Mirrors                                                                     | Own props                                                                                    |
 | ---------------- | --------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
 | `DsButton`       | [`Button`](../react/src/button/Button.ts) of `@ds/react`                    | `variant`, `size`; plus `child`, `onPressed` (null disables it) and `icon`                   |
+| `DsCard`         | [`Card`](../react/src/card/Card.ts) of `@ds/react`                          | `variant`, `tone`; plus `child`                                                              |
 | `DsCheckboxChip` | [`CheckboxChip`](../react/src/checkbox-chip/CheckboxChip.ts) of `@ds/react` | none; plus `value`, `onChanged` (null disables it) and `child`                               |
 | `DsInput`        | [`Input`](../react/src/input/Input.ts) of `@ds/react`                       | `leadingIcon`; plus `controller`, `hintText`, `onChanged`, `enabled`, `invalid`, `maxLength` |
 | `DsTextArea`     | [`TextArea`](../react/src/text-area/TextArea.ts) of `@ds/react`             | none; plus `controller`, `hintText`, `onChanged`, `enabled`, `invalid`, `maxLength`          |
