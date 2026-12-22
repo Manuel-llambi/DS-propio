@@ -8,6 +8,7 @@ import 'package:widgetbook/widgetbook.dart';
 import 'button/button_use_cases.dart';
 import 'card/card_use_cases.dart';
 import 'checkbox_chip/checkbox_chip_use_cases.dart';
+import 'drawer/drawer_use_cases.dart';
 import 'input/input_use_cases.dart';
 import 'text_area/text_area_use_cases.dart';
 import 'toast/toast_use_cases.dart';
@@ -25,6 +26,7 @@ class WidgetbookApp extends StatelessWidget {
         buttonComponent,
         cardComponent,
         checkboxChipComponent,
+        drawerComponent,
         inputComponent,
         textAreaComponent,
         toastComponent,

@@ -83,6 +83,25 @@ final Map<String, List<_Case>> _cases = <String, List<_Case>>{
       ),
     ),
   ],
+  'drawer': <_Case>[
+    _Case(
+      'bottom, with a title, a description and content',
+      () => const DsDrawer(
+        title: Text('Share file'),
+        description: Text('Anyone with the link can view.'),
+        child: Text('Content'),
+      ),
+    ),
+    _Case(
+      'right, with a title, a description and content',
+      () => const DsDrawer(
+        side: DsDrawerSide.right,
+        title: Text('Edit details'),
+        description: Text('Changes save when you close.'),
+        child: Text('Content'),
+      ),
+    ),
+  ],
   'input': <_Case>[
     _Case(
       'hint',
