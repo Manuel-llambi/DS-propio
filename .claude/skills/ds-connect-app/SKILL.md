@@ -37,18 +37,28 @@ skill without waiting to be asked.
 ## Steps
 
 1. **DS on `main`.** In this repo: switch to `main`, pull, delete the merged branch locally and on the
-   remote. The apps depend on this checkout by path, so the widget is now available to them.
+   remote. Merging does not reach the apps: each app pins `ds_ui` and `ds_tokens` to one commit of
+   this repository by git (`ref` in its `pubspec.yaml`), so it sees the widget only once that pin
+   moves (step 4).
 2. **Read the adoption table** of each app in [`consumers.json`](./consumers.json). Collect the pending
-   rows for the merged widget's DS component. None → report and stop.
+   rows for the merged widget's DS component. None → report and stop. A row that asks for something
+   the merged widget does not draw (a part, a state) is a conflict: report it and let the owner
+   decide before connecting, because swapping would drop what the app draws today.
 3. **Branch the app** from an up-to-date `main` (`feat/ds-<widget>-<place>`). Leave unrelated
    untracked files alone.
-4. **Swap each row's piece** for the widget, mirroring how earlier widgets were connected (the app's
+4. **Move the pin.** Set `ref` of both `ds_tokens` and `ds_ui` to the same **full** SHA of this
+   repository's `main` that contains the widget (a tag or short SHA makes version solving fail, as
+   the app's `pubspec.yaml` says), update the comment beside it, and run `flutter pub get`. The move
+   brings every DS change since the old pin, not only this widget: list them in the report
+   (`git log --oneline <old>..<new> -- packages/ui_dart packages/tokens_dart`). An app with a local
+   `pubspec_overrides.yaml` resolves the DS by path instead; leave that file alone and say so.
+5. **Swap each row's piece** for the widget, mirroring how earlier widgets were connected (the app's
    git log shows them). Remove only what becomes unused. Update the app's tests to assert the DS look
    through the widget's test keys.
-5. **Update the app's docs**: mark each row **connected (date)**, and record the change where the app
-   records decisions.
-6. **Verify** with the app's own checks (for a Flutter app: `dart format`, `flutter analyze`,
+6. **Update the app's docs**: mark each row **connected (date)**, and record the change where the app
+   records decisions, the pin move included.
+7. **Verify** with the app's own checks (for a Flutter app: `dart format`, `flutter analyze`,
    `flutter test`). Remind the owner that a running app needs a full relaunch, not a hot reload, to
    pick up new package code.
-7. **Report** what changed, the check results, and any visible behaviour change; then ask about
+8. **Report** what changed, the check results, and any visible behaviour change; then ask about
    commit and PR.

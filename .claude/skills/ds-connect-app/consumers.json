@@ -1,5 +1,5 @@
 {
-  "_doc": "Apps that consume ds_ui by path, relative to this repository's root, and where each keeps the table that says which piece uses which widget. Read by the ds-connect-app skill.",
+  "_doc": "Apps that consume ds_ui, pinned by git to one commit of this repository (see the app's pubspec.yaml); path is the app's checkout, relative to this repository's root, and adoptionTable is where each keeps the table that says which piece uses which widget. Read by the ds-connect-app skill.",
   "apps": [
     {
       "name": "Ciudad de habitos",
