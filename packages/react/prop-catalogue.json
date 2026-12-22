@@ -6,7 +6,7 @@
     "@base-ui/react": "1.9.0",
     "typescript": "5.9.3"
   },
-  "counts": { "modules": 44, "components": 277, "distinctProps": 157, "propRows": 1629 },
+  "counts": { "modules": 45, "components": 278, "distinctProps": 158, "propRows": 1632 },
   "modules": {
     "accordion": {
       "file": "packages/react/src/accordion/Accordion.props.json",
@@ -63,6 +63,7 @@
       "components": ["Avatar.Fallback", "Avatar.Image", "Avatar.Root"]
     },
     "button": { "file": "packages/react/src/button/Button.props.json", "components": ["Button"] },
+    "card": { "file": "packages/react/src/card/Card.props.json", "components": ["Card"] },
     "checkbox": {
       "file": "packages/react/src/checkbox/Checkbox.props.json",
       "components": ["Checkbox.Indicator", "Checkbox.Root"]
@@ -1518,6 +1519,7 @@
       "Avatar.Image",
       "Avatar.Root",
       "Button",
+      "Card",
       "Checkbox.Indicator",
       "Checkbox.Root",
       "CheckboxChip",
@@ -2054,6 +2056,7 @@
     "timeout": ["Toast.Provider", "Tooltip.Provider"],
     "toast": ["Toast.Positioner", "Toast.Root"],
     "toastManager": ["Toast.Provider"],
+    "tone": ["Card"],
     "touched": ["Field.Root"],
     "trackCursorAxis": ["Tooltip.Root"],
     "triggerId": [
@@ -2104,7 +2107,7 @@
       "Toggle",
       "ToggleGroup"
     ],
-    "variant": ["Button", "ContextMenu.Item", "Menu.Item"],
+    "variant": ["Button", "Card", "ContextMenu.Item", "Menu.Item"],
     "virtualized": ["Autocomplete.Root", "Combobox.Root"]
   }
 }

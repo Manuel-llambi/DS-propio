@@ -1,15 +1,18 @@
 # @ds/react
 
 The React component library. Every Base UI component is re-exported here, and every component module
-is styled with a CSS Module (40 of them; the four utilities have no styles). The API is Base UI's
+is styled with a CSS Module (41 of them; the four utilities have no styles). The API is Base UI's
 except for the props of our own listed under [Props of our own](#props-of-our-own) — `Button`'s
-`variant` and `size`, `Input`'s `leadingIcon`, `Toast.Root`'s `appearance` among them. Two modules
+`variant` and `size`, `Input`'s `leadingIcon`, `Toast.Root`'s `appearance` among them. Three modules
 are not a Base UI re-export at all: `TextArea`, because Base UI has no multi-line component, is a
 native `<textarea>` wired to `Field`
-([ADR 0012](../../docs/ADR/0012-textarea-is-its-own-module-over-a-native-textarea-not-an-input-axis.md)),
-and `CheckboxChip`, because Base UI has no chip, is Base UI's `Checkbox` inside a pill-shaped
+([ADR 0012](../../docs/ADR/0012-textarea-is-its-own-module-over-a-native-textarea-not-an-input-axis.md));
+`CheckboxChip`, because Base UI has no chip, is Base UI's `Checkbox` inside a pill-shaped
 `<label>`
-([ADR 0019](../../docs/ADR/0019-a-checkbox-inside-a-pill-is-its-own-module-composing-base-ui-checkbox-not-a-badge.md)).
+([ADR 0019](../../docs/ADR/0019-a-checkbox-inside-a-pill-is-its-own-module-composing-base-ui-checkbox-not-a-badge.md));
+and `Card`, because Base UI has no card, is a plain surface with no Base UI component underneath,
+rendered through `useRender`
+([ADR 0020](../../docs/ADR/0020-card-is-a-generic-surface-with-variant-and-tone-not-a-habit-card.md)).
 
 ## What is decided
 
@@ -24,6 +27,7 @@ and `CheckboxChip`, because Base UI has no chip, is Base UI's `Checkbox` inside 
 | One folder per component, named after its Base UI entry point        | [ADR 0005](../../docs/ADR/0005-one-folder-per-component-named-after-its-base-ui-entry-point.md)                          |
 | `TextArea`: a native `<textarea>` over `Field.Control`, no own props | [ADR 0012](../../docs/ADR/0012-textarea-is-its-own-module-over-a-native-textarea-not-an-input-axis.md)                   |
 | `CheckboxChip`: Base UI `Checkbox` in a `<label>` pill, no own props | [ADR 0019](../../docs/ADR/0019-a-checkbox-inside-a-pill-is-its-own-module-composing-base-ui-checkbox-not-a-badge.md)     |
+| `Card`: a surface over `useRender`, with `variant` and `tone`        | [ADR 0020](../../docs/ADR/0020-card-is-a-generic-surface-with-variant-and-tone-not-a-habit-card.md)                      |
 | React 18 and 19 are supported as peers                               | `package.json` → `peerDependencies`                                                                                      |
 | The package scope and the CSS / data-attribute prefixes              | `/ds.config.json` — never hard-code                                                                                      |
 | Stories sit beside their component                                   | `apps/storybook/README.md`                                                                                               |
@@ -46,7 +50,7 @@ src/<entry>/<Name>.style.json    GENERATED: the style of the module's CSS Module
 src/index.ts                     the barrel: one line per module
 ```
 
-40 components and 4 utilities (`CSPProvider`, `DirectionProvider`, `mergeProps`, `useRender`). The
+41 components and 4 utilities (`CSPProvider`, `DirectionProvider`, `mergeProps`, `useRender`). The
 utilities have no story.
 
 ### Modules
@@ -58,6 +62,7 @@ utilities have no story.
 | `autocomplete/`       | `Autocomplete`      | yes   | yes    |
 | `avatar/`             | `Avatar`            | yes   | yes    |
 | `button/`             | `Button`            | yes   | yes    |
+| `card/`               | `Card`              | yes   | yes    |
 | `checkbox/`           | `Checkbox`          | yes   | yes    |
 | `checkbox-chip/`      | `CheckboxChip`      | yes   | yes    |
 | `checkbox-group/`     | `CheckboxGroup`     | yes   | yes    |
@@ -98,8 +103,9 @@ utilities have no story.
 | `tooltip/`            | `Tooltip`           | yes   | yes    |
 | `use-render/`         | `useRender`         | no    | no     |
 
-Usage, parts and props are Base UI's, except `text-area/` and `checkbox-chip/`, which have no Base UI
-entry point: each folder is its main export in kebab-case (ADR 0012, rule 2; ADR 0019, rule 1). The reference for a module is the page of the same name in
+Usage, parts and props are Base UI's, except `text-area/`, `checkbox-chip/` and `card/`, which have no
+Base UI entry point: each folder is its main export in kebab-case (ADR 0012, rule 2; ADR 0019, rule 1;
+ADR 0020, rule 1). The reference for a module is the page of the same name in
 the documentation bundled with the dependency, under `docs/react/components/` in the installed
 `@base-ui/react` package.
 
@@ -239,6 +245,8 @@ set the pattern.
 | `Toggle`                                            | `layout`      | `'icon' \| 'label'` (`ToggleLayout`)                      | `'icon'`     | `data-ds-layout`, always set                                     | `State` (`With label`; every other state is `'icon'`)                                | By the owner, 2026-12-06 |
 | `RadioGroup`                                        | `orientation` | `'vertical' \| 'horizontal'` (`RadioGroupOrientation`)    | `'vertical'` | `data-ds-orientation`, always set                                | `Orientation` (`Vertical`, `Horizontal`)                                             | By the owner, 2026-12-06 |
 | `Toast.Root`                                        | `appearance`  | `'default' \| 'card'` (`ToastRootAppearance`)             | `'default'`  | `data-ds-appearance`, always set                                 | `Appearance` (`Default`, `Card`), in the exploration `Toast / exploración` (74:2298) | By the owner, 2026-12-10 |
+| `Card`                                              | `variant`     | `'outlined' \| 'elevated'` (`CardVariant`)                | `'outlined'` | `data-ds-variant`, always set                                    | The exploration `Card / exploración` (ADR 0020)                                      | By the owner, 2026-12-22 |
+| `Card`                                              | `tone`        | `'neutral' \| 'success'` (`CardTone`)                     | `'neutral'`  | `data-ds-tone`, always set; ignored with `elevated`              | The exploration `Card / exploración` (ADR 0020)                                      | By the owner, 2026-12-22 |
 
 `leadingIcon` is decorative: the component wraps it in `aria-hidden`, so it carries no meaning a
 screen reader would miss. Icons come from `lucide-react`
@@ -320,6 +328,27 @@ and `render` included — go to `Checkbox.Root`. The tokens are the table of the
 - **Nothing keeps it in step with `Checkbox`.** Its tokens are its own; a change to one is not a
   change to the other. Nothing checks the 44 minimum height either.
 - **No transition** and **the typeface is not loaded**: the same gaps as `Button`.
+
+### The Card
+
+`Card` renders a `<div>` that draws one surface — background, border or shadow, radius and padding —
+and nothing else: no parts, no behaviour, no interactive states
+([ADR 0020](../../docs/ADR/0020-card-is-a-generic-surface-with-variant-and-tone-not-a-habit-card.md)).
+It is the first module with no Base UI component underneath; it is built with `useRender` from
+`../use-render`, so `render` works as on every other module (`render={<article />}` in a list of
+cards), and the ref, `className` and every other prop go to the rendered element, our class first.
+Its two props of our own, `variant` and `tone`, are listed above. The tokens are the table of the
+Figma exploration `Card / exploración`, approved by the owner on 2026-12-22.
+
+- **`tone` is appearance only.** `success` sets no role or `aria-*` attribute and adds no text or
+  icon; the content has to say what it means (ADR 0020, rule 5; WCAG 1.4.1).
+- **`tone` is ignored with `elevated`.** `variant="elevated" tone="success"` is accepted and looks
+  like `elevated`: there is no border to colour (rule 12). Nothing warns.
+- **The success border is a fill role.** It is `color.success.default`, not `color.success.border`
+  (rule 11), so a change to that fill for buttons or checkboxes changes the border too.
+- **Not `Toast.Root` `appearance="card"`.** The two share a word, not a stylesheet; nothing keeps
+  their radius or padding in step (rule 7).
+- **Dark mode is not decided**, so nothing is set for it.
 
 ## What is not decided
 
