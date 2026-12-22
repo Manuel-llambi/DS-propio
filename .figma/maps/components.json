@@ -117,14 +117,15 @@
       "componentId": null,
       "componentKey": null,
       "assetType": "component_set",
-      "variantCount": 12,
+      "variantCount": 24,
       "axes": {
+        "Size": ["md", "lg"],
         "Checked": ["Unchecked", "Checked", "Indeterminate"],
         "State": ["Default", "Hover", "Focus", "Disabled"]
       },
       "dependsOn": [],
-      "note": "Axes are design states and variants. @ds/react has no styling props yet (ADR 0003), so they have no counterpart in the prop catalogue.",
-      "generatedAt": "2026-12-02"
+      "note": "Checked and State are design states. Size is the prop of our own size on Checkbox.Root (packages/react/README.md, approved 2026-12-22).",
+      "generatedAt": "2026-12-22"
     },
     "CheckboxGroup": {
       "source": "main",
