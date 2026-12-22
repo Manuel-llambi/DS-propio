@@ -108,6 +108,7 @@
           "required": false,
           "origin": "base-ui"
         },
+        "size": { "type": "\"md\" | \"lg\"", "default": "'md'", "required": false, "origin": "ds" },
         "style": {
           "type": "CSSProperties | ((state: CheckboxRootState) => CSSProperties | undefined)",
           "default": null,

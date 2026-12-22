@@ -1,6 +1,10 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { CheckIcon, MinusIcon } from 'lucide-react';
-import { Checkbox } from './Checkbox';
+import { Checkbox, type CheckboxSize } from './Checkbox';
+
+// Keyed by the union type, so a value added to or removed from `size` fails typecheck here instead
+// of leaving the control stale.
+const sizes = Object.keys({ md: 0, lg: 0 } satisfies Record<CheckboxSize, 0>) as CheckboxSize[];
 
 const meta: Meta = { title: 'Components/Checkbox' };
 export default meta;
@@ -66,6 +70,51 @@ export const Disabled: StoryObj = {
           </Checkbox.Indicator>
         </Checkbox.Root>
         Checked
+      </label>
+    </div>
+  ),
+};
+
+type SizeArgs = { size: CheckboxSize };
+
+// Every check state at `lg` by default; the control switches back to `md`. `lg` changes only the
+// box, the icon, the border width and the radius.
+export const Large: StoryObj<SizeArgs> = {
+  args: { size: 'lg' },
+  argTypes: { size: { control: 'inline-radio', options: sizes } },
+  render: ({ size }) => (
+    <div style={column}>
+      <label style={label}>
+        <Checkbox.Root size={size}>
+          <Checkbox.Indicator>
+            <CheckIcon aria-hidden />
+          </Checkbox.Indicator>
+        </Checkbox.Root>
+        Unchecked
+      </label>
+      <label style={label}>
+        <Checkbox.Root size={size} defaultChecked>
+          <Checkbox.Indicator>
+            <CheckIcon aria-hidden />
+          </Checkbox.Indicator>
+        </Checkbox.Root>
+        Checked
+      </label>
+      <label style={label}>
+        <Checkbox.Root size={size} indeterminate>
+          <Checkbox.Indicator>
+            <MinusIcon aria-hidden />
+          </Checkbox.Indicator>
+        </Checkbox.Root>
+        Indeterminate
+      </label>
+      <label style={label}>
+        <Checkbox.Root size={size} disabled defaultChecked>
+          <Checkbox.Indicator>
+            <CheckIcon aria-hidden />
+          </Checkbox.Indicator>
+        </Checkbox.Root>
+        Disabled
       </label>
     </div>
   ),

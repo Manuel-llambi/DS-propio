@@ -1583,6 +1583,12 @@
                 "required": false,
                 "origin": "base-ui"
               },
+              "size": {
+                "type": "\"md\" | \"lg\"",
+                "default": "'md'",
+                "required": false,
+                "origin": "ds"
+              },
               "style": {
                 "type": "CSSProperties | ((state: CheckboxRootState) => CSSProperties | undefined)",
                 "default": null,
@@ -11419,6 +11425,16 @@
         },
         {
           "part": "root",
+          "when": { "size": "lg" },
+          "props": {
+            "borderRadius": { "token": "radius.12" },
+            "borderWidth": { "token": "border-width.2" },
+            "height": { "token": "size.44" },
+            "width": { "token": "size.44" }
+          }
+        },
+        {
+          "part": "root",
           "when": { "state": ["checked"] },
           "props": {
             "backgroundColor": { "token": "color.brand.default" },
@@ -11480,6 +11496,12 @@
           "slot": "icon",
           "when": {},
           "props": { "height": { "token": "size.12" }, "width": { "token": "size.12" } }
+        },
+        {
+          "part": "indicator",
+          "slot": "icon",
+          "when": { "size": "lg" },
+          "props": { "height": { "token": "size.28" }, "width": { "token": "size.28" } }
         }
       ]
     },
