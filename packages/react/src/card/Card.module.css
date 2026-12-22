@@ -1,0 +1,36 @@
+/*
+ * Card — the Figma exploration `Card / exploración` (page `↳ Card`), with the token table the owner
+ * approved on 2026-12-22 (ADR 0020, rule 10). One surface, no parts and no states: it is not
+ * interactive, so there is no hover, pressed, focus or disabled. Dark mode is not decided.
+ * Token references and structure only (ADR 0009, rule 7).
+ *
+ * The variant and the tone arrive as `data-ds-variant` and `data-ds-tone`, which the component
+ * always sets (ADR 0020, rule 13). `tone` is read only with `outlined`: `elevated` has no border, so
+ * it ignores the tone (rule 12).
+ */
+
+.root {
+  box-sizing: border-box;
+  padding: var(--ds-spacing-16);
+  border-radius: var(--ds-radius-24);
+  background-color: var(--ds-color-surface-default);
+}
+
+/* ── Variants ──────────────────────────────────────────────────────────────── */
+
+.root[data-ds-variant='outlined'] {
+  border: var(--ds-border-width-2) solid var(--ds-color-border-default);
+}
+
+/*
+ * ADR 0020, rule 11: the success border is `color.success.default`, a fill role, by the owner's
+ * choice over `color.success.border`. A change to that fill changes this border too.
+ */
+.root[data-ds-variant='outlined'][data-ds-tone='success'] {
+  border-color: var(--ds-color-success-default);
+}
+
+.root[data-ds-variant='elevated'] {
+  border: 0;
+  box-shadow: var(--ds-shadow-md);
+}

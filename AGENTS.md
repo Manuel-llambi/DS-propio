@@ -19,8 +19,8 @@ descend into a module only when you are in its territory.
 ## What this is
 
 A **design-system monorepo at an early state**: governance, documentation layers, Figma wiring, CI
-and tooling are in place. The component library **re-exports every Base UI component** and adds two of its own, `TextArea`
-(ADR 0012) and `CheckboxChip` (ADR 0019); every component module is styled with a CSS Module (40 so far), and a few have props of
+and tooling are in place. The component library **re-exports every Base UI component** and adds three of its own, `TextArea`
+(ADR 0012), `CheckboxChip` (ADR 0019) and `Card` (ADR 0020); every component module is styled with a CSS Module (41 so far), and a few have props of
 our own (`Button`'s `variant` and `size`, ADR 0011; the rest, such as `Input`'s `leadingIcon` and
 `Toast.Root`'s `appearance`, recorded in `packages/react/README.md`). The tokens are **DTCG source files built to one stylesheet of CSS custom
 properties**, and to a committed Dart package for Flutter UI components (ADR 0013). Flutter widgets
@@ -28,7 +28,7 @@ that mirror the React components live in their own Dart package, added one by on
 them (`DsButton`, `DsCheckboxChip`, `DsInput`, `DsTextArea` and `DsToast` so far, ADR 0015), and are reviewed in a Widgetbook app (ADR 0016).
 
 ```
-packages/react/    @ds/react  — React component library. Base UI re-exported, one folder each; 40 styled
+packages/react/    @ds/react  — React component library. Base UI re-exported, one folder each; 41 styled
 packages/tokens/   @ds/tokens — design tokens as DTCG JSON, one file per collection, built to tokens.css
 packages/tokens_dart/ ds_tokens — the same tokens as a Flutter package; lib/ is generated and committed
 packages/ui_dart/  ds_ui — Flutter widgets mirroring @ds/react, styled from ds_tokens; style tests generated

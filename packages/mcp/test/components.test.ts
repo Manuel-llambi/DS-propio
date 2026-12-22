@@ -18,8 +18,8 @@ describe('naming', () => {
 describe('list_components', () => {
   it('lists every module of the catalogue, hooks included', () => {
     const all = listComponents(undefined, 100);
-    expect(all.total).toBe(44);
-    expect(all.count).toBe(44);
+    expect(all.total).toBe(45);
+    expect(all.count).toBe(45);
   });
 
   it('matches component names case-insensitively', () => {
