@@ -30,6 +30,7 @@ The app is never published (ADR 0016, rule 7); it runs locally.
 | -------------------- | --------------------------------------------------------------------------------------- |
 | `lib/main.dart`      | The Widgetbook: the directory of widgets, the theme addon and the alignment addon       |
 | `lib/button/`        | The use cases of `DsButton`                                                             |
+| `lib/card/`          | The use cases of `DsCard`                                                               |
 | `lib/checkbox_chip/` | The use cases of `DsCheckboxChip`                                                       |
 | `lib/input/`         | The use cases of `DsInput`                                                              |
 | `lib/text_area/`     | The use cases of `DsTextArea`                                                           |
@@ -45,7 +46,9 @@ A new widget arrives with its use cases in the same PR (rule 5).
 ## What a widget gets
 
 - **One use case per value of each axis** of its React props (rule 3). `DsButton` has
-  `variant: primary` … `variant: danger` and `size: sm` … `size: lg`. `DsInput` has no axis: it
+  `variant: primary` … `variant: danger` and `size: sm` … `size: lg`. `DsCard` has
+  `variant: outlined`, `variant: elevated`, `tone: neutral` and `tone: success`, and
+  `composed content`, a card holding a title, a line of text, a chip and a button. `DsInput` has no axis: it
   has `default`, and one use case for each prop or state that changes its look, `leading icon`,
   `disabled` and `invalid`. `DsTextArea` has no axis and no own prop: `default`, `disabled` and
   `invalid`. `DsCheckboxChip` has no axis and no own prop: `unchecked`, `checked` and `disabled`.
@@ -53,7 +56,8 @@ A new widget arrives with its use cases in the same PR (rule 5).
   neutral card with two buttons that the app's plot screen shows.
 - **Knobs for every prop.** Each use case starts at its own value and the widget's defaults for the
   rest; the knobs change any of them. `DsButton` has `variant`, `size`, `label`, `disabled` (which
-  sets `onPressed` to null) and `leading icon`; `DsInput` has `placeholder`, `leading icon`,
+  sets `onPressed` to null) and `leading icon`; `DsCard` has `variant`, `tone` (which changes
+  nothing with `elevated`), `content` and `width`; `DsInput` has `placeholder`, `leading icon`,
   `disabled`, `invalid`, `max length` and `width`, because it fills the width it is given; `DsTextArea`
   has the same without `leading icon`. `DsCheckboxChip` has `checked`, `disabled` and `label`; a tap
   toggles it as in an app, until the `checked` knob sets the value again. `DsToast` has

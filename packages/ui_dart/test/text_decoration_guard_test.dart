@@ -47,6 +47,16 @@ final Map<String, List<_Case>> _cases = <String, List<_Case>>{
       ),
     ),
   ],
+  'card': <_Case>[
+    _Case('outlined', () => const DsCard(child: Text('Morning walk'))),
+    _Case(
+      'elevated',
+      () => const DsCard(
+        variant: DsCardVariant.elevated,
+        child: Text('Morning walk'),
+      ),
+    ),
+  ],
   'checkbox_chip': <_Case>[
     _Case(
       'unchecked',

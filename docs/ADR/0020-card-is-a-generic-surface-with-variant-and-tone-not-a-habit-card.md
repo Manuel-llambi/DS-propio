@@ -92,7 +92,7 @@ espejo en Flutter. Los tokens quedan para la exploración de Figma (ver «No dec
 | La evidencia                     | [`docs/research/0004-generic-card.md`](../research/0004-generic-card.md)          |
 | La propuesta visual y de tokens  | Figma, página `↳ Card`, sección `Card / exploración`                              |
 | El módulo, su stylesheet y tests | `packages/react/src/card/`                                                        |
-| El widget Flutter (regla 9)      | `packages/ui_dart/lib/src/card/`, cuando exista                                   |
+| El widget Flutter (regla 9)      | `packages/ui_dart/lib/src/card/`                                                  |
 | La superficie de props (regla 4) | El `<Name>.props.json` generado del módulo, `pnpm prop-catalogue:check`           |
 | Las props propias listadas       | [`packages/react/README.md`](../../packages/react/README.md) → «Props of our own» |
 

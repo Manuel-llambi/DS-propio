@@ -30,6 +30,7 @@ const CHECKBOX_CHIP_MANIFEST = join(
   REPO_ROOT,
   `packages/ui_dart/lib/src/checkbox_chip/${name}_checkbox_chip.contract.json`,
 );
+const CARD_MANIFEST = join(REPO_ROOT, `packages/ui_dart/lib/src/card/${name}_card.contract.json`);
 const { symbols } = buildTokensDart({ resolverPath: DEFAULTS.resolver, name });
 const committed = () => JSON.parse(readFileSync(BUTTON_MANIFEST, 'utf8'));
 
@@ -346,5 +347,32 @@ describe('a widget whose cells read a checked state (CheckboxChip)', () => {
 
   it('assert the transparent border of the checked box as a colour with every channel 0', () => {
     expect(testOf('box[state=checked]')).toContain('styleValue(const Color(0x00000000))');
+  });
+});
+
+describe('a widget with two axes, one read only with a value of the other (Card)', () => {
+  const text = () => generateFor(CARD_MANIFEST, { name, symbols }).text;
+  const testOf = (id) => text().split(`testWidgets('${id}'`)[1].split('testWidgets(')[0];
+
+  it('pump every combination the cell leaves open, axes in name order', () => {
+    const elevated = testOf('root[variant=elevated]');
+    expect(elevated).toContain(
+      `tone: ${P}CardTone.neutral,\n        variant: ${P}CardVariant.elevated,`,
+    );
+    expect(elevated).toContain(
+      `tone: ${P}CardTone.success,\n        variant: ${P}CardVariant.elevated,`,
+    );
+  });
+
+  it('assert the neutral border colour only where the success cell does not win', () => {
+    const outlined = testOf('root[variant=outlined]');
+    expect(outlined.match(/h\.read\('borderColor'\)/g)).toHaveLength(1);
+    expect(testOf('root[tone=success,variant=outlined]')).toContain('colors.successDefault');
+  });
+
+  it('read `border: 0` as a width of 0 and the shadow as a token constant', () => {
+    const elevated = testOf('root[variant=elevated]');
+    expect(elevated).toContain("expect(h.read('borderWidth'), styleValue(0.0));");
+    expect(elevated).toContain(`styleValue(${P}Shadow.md)`);
   });
 });
