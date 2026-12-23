@@ -1,0 +1,11 @@
+{
+  "_doc": "Hand-written. Sorts every cell of Badge.style.json for DsBadge (ADR 0015, rule 6; ADR 0022, rule 9): implemented cells get a generated test, notApplicable cells a written reason. Cell identities are part, >slot and [conditions], as scripts/dart-style-tests.mjs prints them. `pnpm dart-style-tests:check` fails when a cell is missing here or no longer exists.",
+  "module": "badge",
+  "component": "Badge",
+  "implemented": {
+    "root": {},
+    "icon": {},
+    "icon>icon": {}
+  },
+  "notApplicable": {}
+}

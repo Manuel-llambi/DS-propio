@@ -33,6 +33,13 @@ void _noop() {}
 
 /// Every widget folder under lib/src/, with the cases that render its text.
 final Map<String, List<_Case>> _cases = <String, List<_Case>>{
+  'badge': <_Case>[
+    _Case('text only', () => const DsBadge(child: Text('Floor 3'))),
+    _Case(
+      'with an icon',
+      () => const DsBadge(icon: Icon(Icons.home), child: Text('Floor 3')),
+    ),
+  ],
   'button': <_Case>[
     _Case(
       'enabled',

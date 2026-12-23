@@ -95,6 +95,18 @@ border at all, as the Toast card, because a Flutter side of width 0 draws a hair
 `border: 0` draws nothing. The content inherits the ambient text style, as on the web, with no
 decoration.
 
+`DsBadge`, in `badge/`, mirrors `Badge` (ADR 0022, rule 9): a short piece of data in a pill, with
+one appearance, no axis, no behaviour and no state, so it takes no gesture and no focus. Its own
+prop is `icon`, drawn before the text, sized `size.16` and coloured `text.default` by the badge, and
+hidden from assistive technology, as `aria-hidden` on the web; `child` is the text, React's
+children, and must carry the meaning on its own (rule 5). The badge adds no semantics and no live
+region (rule 6). The text is `typography.label.md`, `DsTypography.labelMd`, which the CSS writes as
+its four primitives. As an inline-flex box with `white-space: nowrap`, the badge is its content plus
+the padding, on one line; given less width than that, the text is clipped, where the web would let
+it overflow, because truncation is not decided. React's `data-ds-icon` has no Flutter equivalent:
+the icon part is simply present or not. The style harness always pumps a badge with an icon, so the
+icon cells and the gap can be read.
+
 `DsDrawer`, in `drawer/`, mirrors `Drawer.Popup` and the parts inside it: `Drawer.Title` and
 `Drawer.Description`, with the content where `Drawer.Content` sits. `Drawer.Popup` has no own prop; `side` stands for Base
 UI's `data-swipe-direction`, which the web sets from `Drawer.Root`'s `swipeDirection`: `right` is
@@ -137,6 +149,7 @@ outside a `Material` has a decoration, or when a file in `lib/src/` uses `Defaul
 
 | Widget           | Mirrors                                                                     | Own props                                                                                    |
 | ---------------- | --------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| `DsBadge`        | [`Badge`](../react/src/badge/Badge.ts) of `@ds/react`                       | `icon`; plus `child`                                                                         |
 | `DsButton`       | [`Button`](../react/src/button/Button.ts) of `@ds/react`                    | `variant`, `size`; plus `child`, `onPressed` (null disables it) and `icon`                   |
 | `DsCard`         | [`Card`](../react/src/card/Card.ts) of `@ds/react`                          | `variant`, `tone`; plus `leading`, `title`, `description`, `trailing`, `child`, `footer`     |
 | `DsCheckboxChip` | [`CheckboxChip`](../react/src/checkbox-chip/CheckboxChip.ts) of `@ds/react` | none; plus `value`, `onChanged` (null disables it) and `child`                               |

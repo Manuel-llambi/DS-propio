@@ -2,6 +2,7 @@
 /// only from the design tokens (ADR 0015).
 library;
 
+export 'src/badge/ds_badge.dart';
 export 'src/button/ds_button.dart';
 export 'src/card/ds_card.dart';
 export 'src/checkbox_chip/ds_checkbox_chip.dart';

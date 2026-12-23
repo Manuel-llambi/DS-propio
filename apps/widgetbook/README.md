@@ -29,6 +29,7 @@ The app is never published (ADR 0016, rule 7); it runs locally.
 | Path                 | What it is                                                                              |
 | -------------------- | --------------------------------------------------------------------------------------- |
 | `lib/main.dart`      | The Widgetbook: the directory of widgets, the theme addon and the alignment addon       |
+| `lib/badge/`         | The use cases of `DsBadge`                                                              |
 | `lib/button/`        | The use cases of `DsButton`                                                             |
 | `lib/card/`          | The use cases of `DsCard`                                                               |
 | `lib/checkbox_chip/` | The use cases of `DsCheckboxChip`                                                       |
@@ -47,7 +48,8 @@ A new widget arrives with its use cases in the same PR (rule 5).
 ## What a widget gets
 
 - **One use case per value of each axis** of its React props (rule 3). `DsButton` has
-  `variant: primary` … `variant: danger` and `size: sm` … `size: lg`. `DsCard` has
+  `variant: primary` … `variant: danger` and `size: sm` … `size: lg`. `DsBadge` has no axis: it has
+  `default` and `icon`, the one prop that changes its look. `DsCard` has
   `variant: outlined`, `variant: elevated`, `tone: neutral` and `tone: success`, and
   `parts`, a card with every part: a chip before the title and the description, a line of text
   after them, a line of content and a ghost button in the footer. `DsInput` has no axis: it
