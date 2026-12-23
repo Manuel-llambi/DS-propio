@@ -1,8 +1,11 @@
-// A generic surface with two props of our own, `variant` and `tone` (ADR 0020). Base UI has no card,
-// so this is the third module that does not re-export a Base UI entry point, and the first with no
-// Base UI component underneath: it has no behaviour and no parts. The only thing taken from Base UI
-// is `useRender`, through our own `../use-render` seam, so `render` works as on every other module
-// (ADR 0020, rule 14). See ../../README.md.
+// A generic surface with two props of our own, `variant` and `tone`, and four optional parts of
+// composition, `Card.Header`, `Card.Title`, `Card.Description` and `Card.Footer` (ADR 0020). Base UI
+// has no card, so this module has no Base UI component underneath and no behaviour. The only thing
+// taken from Base UI is `useRender`, through our own `../use-render` seam, so `render` works on the
+// card and on every part as on every other module (ADR 0020, rules 14 and 15). See ../../README.md.
+//
+// `<Card>` stays the root (rule 3): the parts hang off it as static members, not off a namespace
+// with a `Root`, so a `<Card>` without parts keeps working as before.
 import { forwardRef } from 'react';
 import { useRender } from '../use-render/useRender';
 import styles from './Card.module.css';
@@ -23,6 +26,9 @@ export interface CardProps extends Omit<useRender.ComponentProps<'div'>, 'ref'> 
   tone?: 'neutral' | 'success' | undefined;
 }
 
+/** A part has no props of its own (ADR 0020, rule 15): `render`, `className` and the HTML props. */
+export type CardPartProps = Omit<useRender.ComponentProps<'div'>, 'ref'>;
+
 export type CardVariant = NonNullable<CardProps['variant']>;
 export type CardTone = NonNullable<CardProps['tone']>;
 
@@ -32,7 +38,7 @@ function join(ours: string | undefined, theirs: string | undefined): string | un
   return `${ours} ${theirs}`;
 }
 
-export const Card = forwardRef<HTMLElement, CardProps>(function Card(
+const CardRoot = forwardRef<HTMLElement, CardProps>(function Card(
   { variant = 'outlined', tone = 'neutral', render, className, ...rest },
   ref,
 ) {
@@ -52,9 +58,55 @@ export const Card = forwardRef<HTMLElement, CardProps>(function Card(
   });
 });
 
-Card.displayName = 'Card';
+CardRoot.displayName = 'Card';
 
-// The same type namespace Base UI merges onto its components (`Button.Props`, …).
+/**
+ * One part: a `<div>` by default with our class first, `render` to change the element, and the ref,
+ * `className` and every other prop on the rendered element (ADR 0020, rule 15).
+ */
+function part(name: string, ownClass: string | undefined) {
+  const Part = forwardRef<HTMLElement, CardPartProps>(function CardPart(
+    { render, className, ...rest },
+    ref,
+  ) {
+    return useRender({
+      defaultTagName: 'div',
+      render,
+      ref,
+      props: { ...rest, className: join(ownClass, className) },
+    });
+  });
+  Part.displayName = name;
+  return Part;
+}
+
+/** A row: the title and the description stacked, with other content before and after them. */
+const Header = part('Card.Header', styles.header);
+/**
+ * The main text, `typography.title.sm`. A `<div>`: ask for a heading with `render={<h3 />}`, at the
+ * level the page needs (ADR 0020, rule 15).
+ */
+const Title = part('Card.Title', styles.title);
+/** The secondary text, below the title, `typography.body.md`. */
+const Description = part('Card.Description', styles.description);
+/** A row at the end of the card, its content aligned to the end. */
+const Footer = part('Card.Footer', styles.footer);
+
+export const Card = Object.assign(CardRoot, { Header, Title, Description, Footer });
+
+// The same type namespace Base UI merges onto its components (`Button.Props`, `Toast.Root.Props`, …).
 export namespace Card {
   export type Props = CardProps;
+  export namespace Header {
+    export type Props = CardPartProps;
+  }
+  export namespace Title {
+    export type Props = CardPartProps;
+  }
+  export namespace Description {
+    export type Props = CardPartProps;
+  }
+  export namespace Footer {
+    export type Props = CardPartProps;
+  }
 }

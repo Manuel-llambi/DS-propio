@@ -11,7 +11,8 @@
       "props": {
         "backgroundColor": { "token": "color.surface.default" },
         "borderRadius": { "token": "radius.24" },
-        "padding": { "token": "spacing.16" }
+        "gap": { "token": "spacing.8" },
+        "padding": { "token": "spacing.12" }
       }
     },
     {
@@ -38,6 +39,41 @@
       "order": 3,
       "specificity": [0, 2, 0],
       "props": { "borderWidth": { "keyword": "0" }, "boxShadow": { "token": "shadow.md" } }
+    },
+    {
+      "part": "header",
+      "when": {},
+      "order": 4,
+      "specificity": [0, 1, 0],
+      "props": { "columnGap": { "token": "spacing.16" }, "rowGap": { "keyword": "0" } }
+    },
+    {
+      "part": "title",
+      "when": {},
+      "order": 5,
+      "specificity": [0, 1, 0],
+      "props": {
+        "color": { "token": "color.text.default" },
+        "fontFamily": { "token": "font-family.sans" },
+        "fontSize": { "token": "font-size.18" },
+        "fontWeight": { "token": "font-weight.700" },
+        "lineHeight": { "token": "line-height.24" },
+        "margin": { "keyword": "0" }
+      }
+    },
+    {
+      "part": "description",
+      "when": {},
+      "order": 6,
+      "specificity": [0, 1, 0],
+      "props": {
+        "color": { "token": "color.text.muted" },
+        "fontFamily": { "token": "font-family.sans" },
+        "fontSize": { "token": "font-size.14" },
+        "fontWeight": { "token": "font-weight.400" },
+        "lineHeight": { "token": "line-height.20" },
+        "margin": { "keyword": "0" }
+      }
     }
   ]
 }

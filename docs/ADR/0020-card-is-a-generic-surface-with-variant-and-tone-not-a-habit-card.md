@@ -1,10 +1,10 @@
-# ADR 0020 — `Card` es una superficie genérica propia, con los ejes `variant` y `tone`, sin partes y sin Base UI debajo; no una `HabitCard`
+# ADR 0020 — `Card` es una superficie genérica propia, con los ejes `variant` y `tone` y las partes `Header`, `Title`, `Description` y `Footer`, sin Base UI debajo; no una `HabitCard`
 
 - **Status:** Draft
-- **Fecha:** 2026-12-22
+- **Fecha:** 2026-12-22 (revisado el 2026-12-23: partes de composición)
 - **Responsables:** Manuel Aguilar
 - **Etiquetas:** componentes
-- **Relacionados:** [ADR 0003 — `@ds/react` depende de `@base-ui/react` y reexporta sin cambios cada punto de entrada de componente](./0003-the-library-re-exports-base-ui-entry-points-unchanged.md), [ADR 0011 — `Button` recibe sus primeras props propias, `variant` y `size`, y las expresa como atributos `data-<dataPrefix>-*`](./0011-button-variant-and-size-are-props-rendered-as-data-attributes.md), [ADR 0015 — Los widgets Flutter viven en este repositorio](./0015-flutter-widgets-live-in-this-repo-as-a-dart-package-beside-the-tokens.md), [ADR 0019 — La casilla dentro de un pill es un módulo propio](./0019-a-checkbox-inside-a-pill-is-its-own-module-composing-base-ui-checkbox-not-a-badge.md)
+- **Relacionados:** [ADR 0003 — `@ds/react` depende de `@base-ui/react` y reexporta sin cambios cada punto de entrada de componente](./0003-the-library-re-exports-base-ui-entry-points-unchanged.md), [ADR 0011 — `Button` recibe sus primeras props propias, `variant` y `size`, y las expresa como atributos `data-<dataPrefix>-*`](./0011-button-variant-and-size-are-props-rendered-as-data-attributes.md), [ADR 0015 — Los widgets Flutter viven en este repositorio](./0015-flutter-widgets-live-in-this-repo-as-a-dart-package-beside-the-tokens.md), [ADR 0019 — La casilla dentro de un pill es un módulo propio](./0019-a-checkbox-inside-a-pill-is-its-own-module-composing-base-ui-checkbox-not-a-badge.md), [ADR 0022 — `Badge` es un módulo propio no interactivo](./0022-badge-is-a-non-interactive-surface-with-one-appearance-and-an-icon-prop.md)
 
 ## Contexto
 
@@ -33,6 +33,28 @@ El responsable decidió el 2026-12-22 una tarjeta genérica y no una `HabitCard`
 los dos ejes y sus valores, que sea una sola superficie, que `Toast` quede como está y que haya un
 espejo en Flutter. Los tokens quedan para la exploración de Figma (ver «No decidido»).
 
+**Revisión del 2026-12-23.** La primera versión decidió una sola superficie sin partes. Lo que la
+reabre:
+
+- La app armó su tarjeta de hábito como componente propio en Figma, `Tarjeta de hábito` (página
+  `App · Ciudad de hábitos`, nodo `138:3452`), sobre una instancia de `Card` como fondo. Para
+  hacerlo tuvo que fijar a mano los espacios entre bloques, que es el compromiso «Lo que cierra:
+  espaciados consistentes» de la primera versión.
+- El diseño de referencia de esa tarjeta, `Card exploracion (Version final)` (nodo `143:603`), se
+  ordena en tres bloques: una fila de encabezado (casilla, título y descripción apilados, badge al
+  final), un bloque intermedio (barra de progreso y texto del día) y un pie con un botón alineado al
+  final. Medido en Figma: padding 12, espacio entre bloques 8, entre la casilla y los textos 16; el
+  master de `Card` en código usa padding `spacing.16`.
+- El responsable pidió que el master de `Card` en Figma tenga booleanos para título, descripción,
+  badge, barra de progreso y botón. Una `Card` sin partes no tiene dónde atar esos booleanos sin
+  convertirse en la `HabitCard` que esta decisión descarta.
+- `Badge` ya existe en el sistema
+  ([ADR 0022](./0022-badge-is-a-non-interactive-surface-with-one-appearance-and-an-icon-prop.md)),
+  así que el badge de la tarjeta puede ser contenido del sistema y no una prop de `Card`.
+
+El 2026-12-23 el responsable eligió partes genéricas de composición frente a props de contenido
+(`title`, `badge`, `progress`, …).
+
 ## Decisión
 
 1. La tarjeta es un módulo propio de `@ds/react` llamado `Card`, en `packages/react/src/card/`. Es
@@ -41,8 +63,10 @@ espejo en Flutter. Los tokens quedan para la exploración de Figma (ver «No dec
    recibe foco y no tiene estados de hover, presionado ni deshabilitado. Lo interactivo es el
    contenido. No se añade ninguna dependencia en tiempo de ejecución. Usar una utilidad de Base UI
    que no es un componente, como `useRender` (regla 14), no contradice esta regla.
-3. `Card` es una sola superficie, sin partes: no hay `Card.Header`, `Card.Body` ni `Card.Footer`.
-   Dibuja el fondo, el borde o la sombra, el radio y el padding.
+3. `Card` es la superficie: dibuja el fondo, el borde o la sombra, el radio y el padding, y apila
+   a sus hijos en vertical con un espacio fijo entre ellos. Sigue siendo el componente raíz: se
+   escribe `<Card>`, no `<Card.Root>`, y una `Card` sin partes se comporta como antes, salvo el
+   padding (regla 19). Las partes están en las reglas 15 a 20.
 4. `Card` tiene dos props propias, expresadas como atributos `data-ds-*` según el
    [ADR 0011](./0011-button-variant-and-size-are-props-rendered-as-data-attributes.md):
    - `variant`: `'outlined' | 'elevated'`. `outlined` se separa del fondo con un borde; `elevated`,
@@ -80,6 +104,48 @@ espejo en Flutter. Los tokens quedan para la exploración de Figma (ver «No dec
     que el consumidor elija la semántica (por ejemplo `render={<article />}` en una lista de
     tarjetas). Se implementa con `useRender`, la utilidad de Base UI que la biblioteca ya reexporta
     en `packages/react/src/use-render/`.
+15. `Card` ofrece cuatro partes de composición, todas opcionales y sin props propias:
+    - `Card.Header`: una fila. Coloca `Card.Title` y `Card.Description` apilados y acepta otro
+      contenido antes de ellos (por ejemplo una casilla) y después (por ejemplo un `Badge`).
+    - `Card.Title`: el texto principal de la tarjeta.
+    - `Card.Description`: el texto secundario, debajo del título.
+    - `Card.Footer`: una fila al final de la tarjeta, con su contenido alineado al final.
+
+    Cada parte renderiza un `<div>` por defecto y acepta `render`, como `Card` (regla 14). También
+    `Card.Title`: el nivel de encabezado depende de la página donde vive la tarjeta, que `Card` no
+    conoce, así que la parte no elige uno. Quien quiera que el título sea un encabezado lo pide con
+    `render` (por ejemplo `render={<h3 />}`). Lo decidió el responsable el 2026-12-23, frente a un
+    `<h3>` por defecto.
+
+16. No hay `Card.Body`. Lo que va entre el encabezado y el pie son hijos directos de `Card`.
+17. Las partes no conocen su contenido: `Card` no tiene props de título, badge, progreso ni acción.
+    El badge, la barra de progreso y el botón son componentes del sistema (`Badge`, `Progress`,
+    `Button`) que el consumidor pone dentro de las partes. Una tarjeta de dominio, como la de
+    hábito, sigue siendo un componente de la app que compone `Card`.
+18. `DsCard` ofrece las mismas partes (regla 9) como parámetros con nombre, todos opcionales:
+    `leading`, `title`, `description` y `trailing` forman el encabezado; `child`, el contenido; y
+    `footer`, el pie. El widget arma el layout y los espacios. Sigue la convención de `ds_ui`
+    (`DsDrawer` recibe `title`, `description` y `child`), no widgets hijos como `DsCardHeader`.
+    Lo decidió el responsable el 2026-12-23. En Figma, el master de `Card` tiene un booleano por
+    parte y por cada hueco del encabezado (antes y después de los textos), y se actualiza solo
+    después del merge del código.
+19. Los espacios son los de la referencia (nodo `143:603`), aprobados por el responsable el
+    2026-12-23, todos con tokens existentes:
+    - el padding de `Card` es `spacing.12`. Reemplaza al `spacing.16` de la tabla de la regla 10 y
+      cambia todas las tarjetas, también las que no usan partes;
+    - el espacio entre los hijos de `Card` (encabezado, contenido y pie) es `spacing.8`;
+    - el espacio entre los elementos de `Card.Header` (lo de antes, los textos y lo de después) es
+      `spacing.16`.
+
+    Como no hay tokens nuevos, no hace falta un PR de tokens previo (regla 8).
+
+20. Las partes imponen su tipografía, con los roles del
+    [ADR 0021](./0021-typography-roles-are-composite-tokens-aliasing-the-primitives-not-a-text-component.md):
+    `Card.Title` usa `typography.title.sm` con `color.text.default`, y `Card.Description` usa
+    `typography.body.md` con `color.text.muted`, como en la referencia (nodo `143:603`). Es el mismo
+    criterio que `Drawer`, que impone el estilo de su título y su descripción; en Flutter, `DsCard`
+    lo aplica con `DsTextStyleScope`, como `DsDrawer`. Un consumidor que quiera otro tamaño lo
+    sobrescribe con `className`. Lo decidió el responsable el 2026-12-23.
 
 **No decidido** (preguntas abiertas, para el responsable):
 
@@ -91,6 +157,7 @@ espejo en Flutter. Los tokens quedan para la exploración de Figma (ver «No dec
 | -------------------------------- | --------------------------------------------------------------------------------- |
 | La evidencia                     | [`docs/research/0004-generic-card.md`](../research/0004-generic-card.md)          |
 | La propuesta visual y de tokens  | Figma, página `↳ Card`, sección `Card / exploración`                              |
+| La referencia de las partes      | Figma, página `App · Ciudad de hábitos`, `Card exploracion (Version final)`       |
 | El módulo, su stylesheet y tests | `packages/react/src/card/`                                                        |
 | El widget Flutter (regla 9)      | `packages/ui_dart/lib/src/card/`                                                  |
 | La superficie de props (regla 4) | El `<Name>.props.json` generado del módulo, `pnpm prop-catalogue:check`           |
@@ -102,7 +169,11 @@ espejo en Flutter. Los tokens quedan para la exploración de Figma (ver «No dec
 
 - Una sola `Card` cubre las tres tarjetas de la pantalla (filas 1, 11 y 19 del informe) y cualquier
   pantalla futura que necesite una superficie, sin conocer el dominio.
-- Sin partes ni comportamiento, la API son dos props: poco que tipar, documentar y mantener.
+- Las partes fijan los espacios entre encabezado, contenido y pie: dos tarjetas armadas con las
+  mismas partes se ven igual sin que cada consumidor elija valores.
+- El master de Figma puede ofrecer booleanos por parte sin conocer el dominio, y el diseñador
+  apaga el título o el pie igual que el desarrollador omite `Card.Title` o `Card.Footer`.
+- Las partes son opcionales y `<Card>` sigue siendo la raíz: el uso actual no se rompe.
 - `Toast` no cambia; nada de lo que ya funciona se toca.
 
 **Negativas / compromisos**
@@ -110,12 +181,25 @@ espejo en Flutter. Los tokens quedan para la exploración de Figma (ver «No dec
 - **Coste:** es el primer módulo sin un componente de Base UI debajo. No hay upstream que aporte
   accesibilidad: el componente y sus tests son enteramente nuestros; de Base UI solo llega
   `useRender`, y un cambio en su API rompe `render` (regla 14).
-- **Coste:** la app tiene que armar la tarjeta de hábito sobre `Card`, y depende de piezas que aún
-  no existen en el sistema (badge, casilla grande, enlace; filas 12, 14 y 18 del informe). Hasta
-  entonces, la composición mezcla piezas del sistema con piezas propias de la app.
-- **Lo que cierra:** espaciados consistentes entre secciones de una tarjeta. Sin partes, cada
-  consumidor elige el espacio entre encabezado y cuerpo, y dos tarjetas pueden divergir.
+- **Coste:** la app tiene que armar la tarjeta de hábito sobre `Card` y sus partes; su componente
+  de Figma `Tarjeta de hábito` se rehace sobre el master nuevo después del merge.
+- **Coste:** cuatro partes más para tipar, probar, documentar en Storybook y replicar en `DsCard`,
+  en dos lenguajes. Una parte de más cuesta quitarla después: es API pública.
+- **Lo que cierra:** layouts de encabezado distintos de «textos apilados con contenido antes y
+  después». Una tarjeta con el título debajo de una imagen, por ejemplo, no usa `Card.Header`.
 - **Lo que cierra:** una `HabitCard` en el sistema. Si la app la quiere reutilizable, vive en la app.
+- **Fallo silencioso:** `Card.Title` o `Card.Description` fuera de `Card.Header` se renderizan sin
+  error, pero sin el apilado ni los espacios del encabezado. Nada avisa.
+- **Fallo silencioso:** `Card.Title` es un `<div>` por defecto. Si el consumidor no pide un
+  encabezado con `render`, la tarjeta no aparece en la navegación por encabezados de un lector de
+  pantalla. Pasa todos los checks del repositorio.
+- **Coste:** React y Flutter exponen las partes de forma distinta (componentes que compone el
+  consumidor frente a parámetros de `DsCard`, regla 18). Quien conozca una API no puede copiar la
+  otra, y una parte nueva se añade en dos formas.
+- **Fallo silencioso:** `Card.Title` sigue a `typography.title.sm` (regla 20). Si alguien cambia ese
+  rol para otra pantalla, el título de todas las tarjetas cambia con él y nada avisa.
+- **Fallo silencioso:** `Card.Footer` alinea al final. Un consumidor que necesite otro orden lo
+  sobrescribe con `className`, y esa tarjeta deja de coincidir con el master de Figma.
 - **Fallo silencioso:** la palabra «card» nombra dos cosas (`Card` y `Toast` `appearance="card"`)
   con estilos distintos. Nada avisa cuando una cambie de radio o padding y la otra no.
 - **Fallo silencioso:** el borde de `tone="success"` sigue a `color.success.default` (regla 11). Si
@@ -135,9 +219,21 @@ biblioteca que debe ser agnóstica, y depende de tres componentes que todavía n
 **Un solo eje con un valor por tarjeta** (`habit-done`, `habit-pending`, `title`). No se eligió: son
 nombres del dominio, y mezclan dos variaciones independientes (borde o sombra, y color del borde).
 
-**`Card` con partes** (`Card.Header`, `Card.Body`, `Card.Footer`). Daría espaciados consistentes. El
-responsable lo descartó el 2026-12-22: las tarjetas de la pantalla no tienen todavía un encabezado y
-un pie claros, y una parte de más cuesta quitarla después.
+**`Card` sin partes** (la primera versión de este registro, 2026-12-22). Una sola superficie y dos
+props. Se dejó el 2026-12-23: la tarjeta de hábito ya tiene un encabezado y un pie claros (nodo
+`143:603`), cada consumidor fijaba los espacios a mano y el master de Figma no tenía dónde atar los
+booleanos que pidió el responsable.
+
+**Props de contenido** (`<Card title description badge progress action>`). Menos código hoy. El
+responsable la descartó el 2026-12-23: `badge` y `progress` son del dominio de hábitos, y cada
+pantalla nueva pediría otra prop hasta llegar a la `HabitCard`.
+
+**`Card.Body` como parte.** Simétrica con `Header` y `Footer`. No se eligió: no aporta estilo propio
+que los hijos directos de `Card` no tengan ya (regla 16), y una parte de más cuesta quitarla.
+
+**`Card.Root` en vez de `<Card>` como raíz**, como las partes de Base UI. Más coherente con
+`Toast.Root` y el resto. No se eligió: rompe todo uso actual de `<Card>` para un beneficio de
+nombre.
 
 **Componer `Toast` sobre `Card`, o renombrar `appearance="card"`.** Eliminaría la ambigüedad del
 nombre. El responsable decidió el 2026-12-22 dejar `Toast` como está: no se toca lo que funciona
