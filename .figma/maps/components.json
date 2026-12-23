@@ -121,9 +121,9 @@
         "Variant": ["outlined", "elevated"],
         "Tone": ["neutral", "success"]
       },
-      "dependsOn": [],
-      "note": "Not a Base UI re-export and no Base UI component underneath (ADR 0020). Variant and Tone are props of our own, rendered as data-ds-variant and data-ds-tone. Tone is ignored with elevated (rule 12), so there is no elevated/success variant. The master lives in the section Card / exploración and is 320 wide; in code the card takes its container's width.",
-      "generatedAt": "2026-12-22"
+      "dependsOn": ["Badge", "Button", "Checkbox"],
+      "note": "Not a Base UI re-export and no Base UI component underneath (ADR 0020). Variant and Tone are props of our own, rendered as data-ds-variant and data-ds-tone. Tone is ignored with elevated (rule 12), so there is no elevated/success variant. The parts Card.Header, Card.Title, Card.Description and Card.Footer (rules 15-20) are Figma booleans Header, Title, Description, Footer, plus Leading, Trailing and Content for the header slots and the consumer content; Leading item, Trailing item, Content item and Footer item are instance swaps whose defaults (Checkbox lg, Badge, the private placeholder _Card / Contenido del consumidor, Button ghost sm) are examples, not part of the code API. Title text and Description text are text properties. The master lives in the section Card / exploración and is 320 wide; in code the card takes its container's width.",
+      "generatedAt": "2026-12-23"
     },
     "Checkbox": {
       "source": "main",
