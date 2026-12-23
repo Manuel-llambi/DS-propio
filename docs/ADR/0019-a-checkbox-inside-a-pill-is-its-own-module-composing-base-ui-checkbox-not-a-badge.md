@@ -4,7 +4,7 @@
 - **Fecha:** 2026-12-17
 - **Responsables:** Manuel Aguilar
 - **Etiquetas:** componentes, a11y
-- **Relacionados:** [ADR 0003 — `@ds/react` depende de `@base-ui/react` y reexporta sin cambios cada punto de entrada de componente](./0003-the-library-re-exports-base-ui-entry-points-unchanged.md), [ADR 0011 — `Button` recibe sus primeras props propias, `variant` y `size`, y las expresa como atributos `data-<dataPrefix>-*`](./0011-button-variant-and-size-are-props-rendered-as-data-attributes.md), [ADR 0012 — `TextArea` es un módulo propio sobre un `<textarea>` nativo, no un eje de `Input`](./0012-textarea-is-its-own-module-over-a-native-textarea-not-an-input-axis.md), [ADR 0020 — `Card` es una superficie genérica propia, con los ejes `variant` y `tone`](./0020-card-is-a-generic-surface-with-variant-and-tone-not-a-habit-card.md)
+- **Relacionados:** [ADR 0003 — `@ds/react` depende de `@base-ui/react` y reexporta sin cambios cada punto de entrada de componente](./0003-the-library-re-exports-base-ui-entry-points-unchanged.md), [ADR 0011 — `Button` recibe sus primeras props propias, `variant` y `size`, y las expresa como atributos `data-<dataPrefix>-*`](./0011-button-variant-and-size-are-props-rendered-as-data-attributes.md), [ADR 0012 — `TextArea` es un módulo propio sobre un `<textarea>` nativo, no un eje de `Input`](./0012-textarea-is-its-own-module-over-a-native-textarea-not-an-input-axis.md), [ADR 0020 — `Card` es una superficie genérica propia, con los ejes `variant` y `tone`](./0020-card-is-a-generic-surface-with-variant-and-tone-not-a-habit-card.md), [ADR 0022 — `Badge` es un módulo propio no interactivo, con una sola apariencia y una prop `icon`](./0022-badge-is-a-non-interactive-surface-with-one-appearance-and-an-icon-prop.md)
 
 ## Contexto
 

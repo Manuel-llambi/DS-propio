@@ -66,6 +66,7 @@ system start at **0007**.
 | [0019](./0019-a-checkbox-inside-a-pill-is-its-own-module-composing-base-ui-checkbox-not-a-badge.md)     | La casilla dentro de un pill es un módulo propio que compone `Checkbox` de Base UI bajo una etiqueta envolvente, no un `Badge`         | Draft    |
 | [0020](./0020-card-is-a-generic-surface-with-variant-and-tone-not-a-habit-card.md)                      | `Card` es una superficie genérica propia, con los ejes `variant` y `tone`, sin partes y sin Base UI debajo; no una `HabitCard`         | Draft    |
 | [0021](./0021-typography-roles-are-composite-tokens-aliasing-the-primitives-not-a-text-component.md)    | Los roles tipográficos son tokens compuestos `typography` que nombran combinaciones de primitivos existentes, sin un componente `Text` | Draft    |
+| [0022](./0022-badge-is-a-non-interactive-surface-with-one-appearance-and-an-icon-prop.md)               | `Badge` es un módulo propio no interactivo, con una sola apariencia y una prop `icon`, sin Base UI debajo                              | Draft    |
 
 <!-- adr-index:end -->
 
