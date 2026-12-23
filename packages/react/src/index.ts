@@ -3,6 +3,7 @@ export * from './accordion/Accordion';
 export * from './alert-dialog/AlertDialog';
 export * from './autocomplete/Autocomplete';
 export * from './avatar/Avatar';
+export * from './badge/Badge';
 export * from './button/Button';
 export * from './card/Card';
 export * from './checkbox/Checkbox';

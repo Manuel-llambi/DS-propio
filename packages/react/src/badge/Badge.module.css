@@ -1,0 +1,43 @@
+/*
+ * Badge — the pill of the home screen's habit card (Figma screen report node 122:2314, row 14), with
+ * the token table the owner approved on 2026-12-23 (ADR 0022, rule 7). One appearance, no states:
+ * it is not interactive, so there is no hover, pressed, focus or disabled. Dark mode and truncation
+ * are not decided. Token references and structure only (ADR 0009, rule 7).
+ *
+ * The icon arrives as `data-ds-icon`, which the component always sets (ADR 0022, rule 4); nothing
+ * here reads it yet, because the icon part only exists when there is an icon.
+ *
+ * The text is `typography.label.md` (rule 7), written as the four primitives that role aliases
+ * (ADR 0021, rule 2): `font-family.sans`, `font-size.14`, `line-height.20`, `font-weight.700`. The
+ * role's own custom properties (`--ds-typography-label-md-*`) are not read here, because
+ * `pnpm style-contract` does not read typography roles yet: a field of a composite token is not a
+ * token path in packages/tokens/tokens/.
+ */
+
+.root {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ds-spacing-6);
+  box-sizing: border-box;
+  padding: var(--ds-spacing-4) var(--ds-spacing-12);
+  border-radius: var(--ds-radius-full);
+  background-color: var(--ds-color-brand-subtle);
+  color: var(--ds-color-text-default);
+  font-family: var(--ds-font-family-sans);
+  font-size: var(--ds-font-size-14);
+  font-weight: var(--ds-font-weight-700);
+  line-height: var(--ds-line-height-20);
+  white-space: nowrap;
+}
+
+/* ADR 0010, rule 3: the part sets the icon's size from a size token. Its stroke is `text.default`. */
+.icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  color: var(--ds-color-text-default);
+}
+
+.icon > svg {
+  width: var(--ds-size-16);
+  height: var(--ds-size-16);
+}
