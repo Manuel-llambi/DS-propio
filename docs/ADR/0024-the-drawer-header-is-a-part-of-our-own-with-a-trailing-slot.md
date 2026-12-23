@@ -75,21 +75,22 @@ pueden separarse; compartirlo ataría dos módulos que hoy no se conocen.
 
 ## Contrato
 
-| Aspecto                      | Dónde                                                                                                            |
-| ---------------------------- | ---------------------------------------------------------------------------------------------------------------- |
-| La evidencia                 | [`docs/research/0007-drawer-grabber-and-header.md`](../research/0007-drawer-grabber-and-header.md)               |
-| La parte (reglas 1 a 4)      | [`packages/react/src/drawer/Drawer.parts.ts`](../../packages/react/src/drawer/Drawer.parts.ts) (por cambiar)     |
-| El layout (reglas 2, 5 y 6)  | [`packages/react/src/drawer/Drawer.module.css`](../../packages/react/src/drawer/Drawer.module.css) (por cambiar) |
-| Sus celdas                   | `Drawer.style.json`, generado; `pnpm style-contract:check`                                                       |
-| La parte en el catálogo      | `Drawer.props.json`, generado; `pnpm prop-catalogue:check`                                                       |
-| Las stories                  | [`Drawer.stories.tsx`](../../packages/react/src/drawer/Drawer.stories.tsx): reemplaza la fila a mano             |
-| El widget Flutter (regla 10) | `packages/ui_dart/lib/src/drawer/` (`ds_drawer.dart`, `ds_drawer.contract.json`); `pnpm dart-style-tests:check`  |
-| La descripción del widget    | [`packages/ui_dart/README.md`](../../packages/ui_dart/README.md) → `DsDrawer` (por corregir: «invents none»)     |
-| El caso de uso en Widgetbook | `apps/widgetbook/lib/drawer/`                                                                                    |
-| El precedente que sigue      | `packages/react/src/card/` (`Card.Header`)                                                                       |
+| Aspecto                      | Dónde                                                                                                                                                                                                            |
+| ---------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| La evidencia                 | [`docs/research/0007-drawer-grabber-and-header.md`](../research/0007-drawer-grabber-and-header.md)                                                                                                               |
+| La parte (reglas 1 a 4)      | [`packages/react/src/drawer/Drawer.parts.ts`](../../packages/react/src/drawer/Drawer.parts.ts) → `Header`                                                                                                        |
+| Sus tests                    | [`packages/react/src/drawer/Drawer.test.tsx`](../../packages/react/src/drawer/Drawer.test.tsx)                                                                                                                   |
+| El layout (reglas 2, 5 y 6)  | [`packages/react/src/drawer/Drawer.module.css`](../../packages/react/src/drawer/Drawer.module.css) → `.header`                                                                                                   |
+| Sus celdas                   | [`Drawer.style.json`](../../packages/react/src/drawer/Drawer.style.json), generado; `pnpm style-contract:check`                                                                                                  |
+| La parte en el catálogo      | [`Drawer.props.json`](../../packages/react/src/drawer/Drawer.props.json), generado; `pnpm prop-catalogue:check`                                                                                                  |
+| Las stories                  | [`Drawer.stories.tsx`](../../packages/react/src/drawer/Drawer.stories.tsx) → `Right`, `Bottom`, `BottomWithTrailing`                                                                                             |
+| El widget Flutter (regla 10) | [`ds_drawer.dart`](../../packages/ui_dart/lib/src/drawer/ds_drawer.dart) (`trailing`), [`ds_drawer.contract.json`](../../packages/ui_dart/lib/src/drawer/ds_drawer.contract.json); `pnpm dart-style-tests:check` |
+| Sus tests en Flutter         | [`packages/ui_dart/test/drawer/`](../../packages/ui_dart/test/drawer/)                                                                                                                                           |
+| La descripción del widget    | [`packages/ui_dart/README.md`](../../packages/ui_dart/README.md) → `DsDrawer`                                                                                                                                    |
+| El caso de uso en Widgetbook | [`apps/widgetbook/lib/drawer/drawer_use_cases.dart`](../../apps/widgetbook/lib/drawer/drawer_use_cases.dart)                                                                                                     |
+| El precedente que sigue      | [`packages/react/src/card/`](../../packages/react/src/card/) (`Card.Header`)                                                                                                                                     |
 
-Hoy ninguno de esos archivos tiene la parte: el registro es Draft hasta que exista. Nada comprueba
-la regla 9.
+Nada comprueba la regla 9.
 
 ## Consecuencias
 

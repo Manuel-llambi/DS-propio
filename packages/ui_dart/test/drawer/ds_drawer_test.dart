@@ -10,6 +10,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
 const Key _contentKey = ValueKey<String>('content');
+const Key _trailingKey = ValueKey<String>('trailing');
 
 /// A drawer in a parent of the given size, aligned to the edge of its side.
 Widget _app(Widget child, {double width = 600, double height = 500}) =>
@@ -65,11 +66,178 @@ void main() {
       );
     });
 
-    test('title, description and content are absent unless given', () {
+    test(
+      'title, description, trailing and content are absent unless given',
+      () {
+        const drawer = DsDrawer();
+        expect(drawer.title, isNull);
+        expect(drawer.description, isNull);
+        expect(drawer.trailing, isNull);
+        expect(drawer.child, isNull);
+      },
+    );
+
+    test('the grabber is not drawn unless asked for', () {
       const drawer = DsDrawer();
-      expect(drawer.title, isNull);
-      expect(drawer.description, isNull);
-      expect(drawer.child, isNull);
+      expect(drawer.showGrabber, isFalse);
+    });
+  });
+
+  group('the grabber (ADR 0023)', () {
+    testWidgets('is drawn first on the bottom side, centred, before the '
+        'header', (tester) async {
+      await tester.pumpWidget(
+        _app(
+          const DsDrawer(
+            showGrabber: true,
+            title: Text('Share file'),
+            child: SizedBox(key: _contentKey, height: 40),
+          ),
+        ),
+      );
+      final Rect surface = tester.getRect(find.byKey(DsDrawer.surfaceKey));
+      final Rect grabber = tester.getRect(find.byKey(DsDrawer.grabberKey));
+      final Rect header = tester.getRect(find.byKey(DsDrawer.headerKey));
+      expect(grabber.center.dx, moreOrLessEquals(surface.center.dx));
+      // The popup's top padding above it and the popup's gap below it.
+      expect(
+        grabber.top - surface.top,
+        moreOrLessEquals(DsSpacing.s12 + DsBorderWidth.b1),
+      );
+      expect(header.top - grabber.bottom, moreOrLessEquals(DsSpacing.s16));
+    });
+
+    testWidgets('is not drawn without showGrabber', (tester) async {
+      await tester.pumpWidget(_app(_drawer(DsDrawerSide.bottom)));
+      expect(find.byKey(DsDrawer.grabberKey), findsNothing);
+    });
+
+    testWidgets('is ignored on the right side', (tester) async {
+      await tester.pumpWidget(
+        _app(
+          const DsDrawer(
+            side: DsDrawerSide.right,
+            showGrabber: true,
+            title: Text('Edit details'),
+          ),
+        ),
+      );
+      expect(find.byKey(DsDrawer.grabberKey), findsNothing);
+      // Nothing takes its place: the header starts at the padding.
+      final Rect surface = tester.getRect(find.byKey(DsDrawer.surfaceKey));
+      final Rect header = tester.getRect(find.byKey(DsDrawer.headerKey));
+      expect(
+        header.top - surface.top,
+        moreOrLessEquals(DsSpacing.s24 + DsBorderWidth.b1),
+      );
+    });
+
+    testWidgets('is excluded from semantics', (tester) async {
+      await tester.pumpWidget(_app(const DsDrawer(showGrabber: true)));
+      final ExcludeSemantics exclude = tester.widget<ExcludeSemantics>(
+        find.ancestor(
+          of: find.byKey(DsDrawer.grabberKey),
+          matching: find.byType(ExcludeSemantics),
+        ),
+      );
+      expect(exclude.excluding, isTrue);
+    });
+
+    testWidgets('takes no gesture', (tester) async {
+      await tester.pumpWidget(_app(const DsDrawer(showGrabber: true)));
+      expect(
+        find.ancestor(
+          of: find.byKey(DsDrawer.grabberKey),
+          matching: find.byType(GestureDetector),
+        ),
+        findsNothing,
+      );
+    });
+  });
+
+  group('the header (ADR 0024)', () {
+    DsDrawer withTrailing(DsDrawerSide side, {bool description = true}) =>
+        DsDrawer(
+          side: side,
+          title: const Text('Ver mis edificios'),
+          description: description ? const Text('Two lines of text.') : null,
+          trailing: const Text('1 building', key: _trailingKey),
+        );
+
+    testWidgets('puts trailing at the end, centred on the texts', (
+      tester,
+    ) async {
+      for (final DsDrawerSide side in DsDrawerSide.values) {
+        await tester.pumpWidget(_app(withTrailing(side)));
+        final Rect surface = tester.getRect(find.byKey(DsDrawer.surfaceKey));
+        final Rect title = tester.getRect(find.text('Ver mis edificios'));
+        final Rect description = tester.getRect(
+          find.text('Two lines of text.'),
+        );
+        final Rect trailing = tester.getRect(find.byKey(_trailingKey));
+        const double inset = DsSpacing.s24 + DsBorderWidth.b1;
+        expect(
+          surface.right - trailing.right,
+          moreOrLessEquals(inset),
+          reason: side.name,
+        );
+        expect(
+          trailing.left - title.right,
+          moreOrLessEquals(DsSpacing.s16),
+          reason: side.name,
+        );
+        expect(
+          trailing.center.dy,
+          moreOrLessEquals((title.top + description.bottom) / 2),
+          reason: side.name,
+        );
+      }
+    });
+
+    testWidgets('spaces the title and the description spacing.4 apart on '
+        'both sides', (tester) async {
+      for (final DsDrawerSide side in DsDrawerSide.values) {
+        await tester.pumpWidget(_app(_drawer(side)));
+        final Rect title = tester.getRect(find.text('Share file'));
+        final Rect description = tester.getRect(
+          find.text('Anyone with the link can view.'),
+        );
+        expect(
+          description.top - title.bottom,
+          moreOrLessEquals(DsSpacing.s4),
+          reason: side.name,
+        );
+      }
+    });
+
+    testWidgets('with no trailing, the texts take the whole width', (
+      tester,
+    ) async {
+      await tester.pumpWidget(_app(_drawer(DsDrawerSide.bottom)));
+      final Rect surface = tester.getRect(find.byKey(DsDrawer.surfaceKey));
+      final Rect title = tester.getRect(find.text('Share file'));
+      const double inset = DsSpacing.s24 + DsBorderWidth.b1;
+      expect(surface.right - title.right, moreOrLessEquals(inset));
+    });
+
+    testWidgets('ignores trailing without a title or a description', (
+      tester,
+    ) async {
+      await tester.pumpWidget(
+        _app(const DsDrawer(trailing: Text('1 building', key: _trailingKey))),
+      );
+      expect(find.byKey(_trailingKey), findsNothing);
+      expect(find.byKey(DsDrawer.headerKey), findsNothing);
+    });
+
+    testWidgets('trailing is not part of the title', (tester) async {
+      final SemanticsHandle handle = tester.ensureSemantics();
+      await tester.pumpWidget(_app(withTrailing(DsDrawerSide.bottom)));
+      expect(
+        tester.getSemantics(find.text('Ver mis edificios')),
+        isSemantics(label: 'Ver mis edificios', isHeader: true),
+      );
+      handle.dispose();
     });
   });
 
@@ -128,7 +296,9 @@ void main() {
     }
   });
 
-  testWidgets('every child stretches across the surface', (tester) async {
+  testWidgets('every child but the grabber stretches across the surface', (
+    tester,
+  ) async {
     for (final DsDrawerSide side in DsDrawerSide.values) {
       await tester.pumpWidget(_app(_drawer(side)));
       final Rect surface = tester.getRect(find.byKey(DsDrawer.surfaceKey));

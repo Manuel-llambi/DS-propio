@@ -1,6 +1,8 @@
 // Hand-written. Mirrors `Drawer.Popup` of the React library
 // (packages/react/src/drawer) and the parts inside it: `Drawer.Title` and
-// `Drawer.Description`. Base UI's `data-swipe-direction` is `side`, and every
+// `Drawer.Description`, and our own `Drawer.Grabber` (ADR 0023) and
+// `Drawer.Header` (ADR 0024), as the parameters `showGrabber` and `trailing`.
+// Base UI's `data-swipe-direction` is `side`, and every
 // value comes from the cells of Drawer.style.json, read as tokens (ADR 0015,
 // rule 4). Tests generated from Drawer.style.json check each cell:
 // test/drawer/, and the manifest beside this file says which cells are
@@ -24,11 +26,16 @@ enum DsDrawerSide { right, bottom }
 
 /// A drawer surface styled from the design tokens.
 ///
-/// A column: the [title], the [description], then the [child]. On the
+/// A column: on the [DsDrawerSide.bottom] side the grabber when [showGrabber]
+/// is true, then the header, then the [child]. The header is a row: the
+/// [title] above the [description], `spacing.4` apart, taking the remaining
+/// width, and the [trailing] after them, `spacing.16` away and centred on
+/// them. On the
 /// [DsDrawerSide.right] side it is `panel-width.xs` wide (never wider than
 /// its parent) and as tall as its parent, rounded on its left corners. On the
 /// [DsDrawerSide.bottom] side it is as wide as its parent and rounded on its
-/// top corners. Each child it draws stretches across the surface.
+/// top corners. The grabber is centred; every other child stretches across the
+/// surface.
 ///
 /// The surface scopes a route for assistive technology, and the title names
 /// it, as a Material dialog does.
@@ -38,6 +45,8 @@ class DsDrawer extends StatelessWidget {
     this.side = DsDrawerSide.bottom,
     this.title,
     this.description,
+    this.trailing,
+    this.showGrabber = false,
     this.child,
   });
 
@@ -53,13 +62,34 @@ class DsDrawer extends StatelessWidget {
   /// It takes the description's text style.
   final Widget? description;
 
-  /// The content below the description, as React's `Drawer.Content` holds it;
-  /// none when null.
+  /// What comes after the texts in the header, such as a count or a close
+  /// button; none when null. Content after `Drawer.Description` in
+  /// `Drawer.Header` (ADR 0024, rule 10). It takes no text style of the
+  /// drawer's: give it one. Ignored without a [title] or a [description], as
+  /// in `DsCard`.
+  final Widget? trailing;
+
+  /// Whether to draw the grabber, the bar that shows the bottom drawer can be
+  /// dragged: `Drawer.Grabber` placed as the popup's first child (ADR 0023,
+  /// rule 8). Decorative and excluded from semantics; it takes no gesture.
+  /// Ignored on the [DsDrawerSide.right] side. Defaults to false.
+  final bool showGrabber;
+
+  /// The content below the header, as React's `Drawer.Content` holds it; none
+  /// when null.
   final Widget? child;
 
   /// The surface: background, border, radius and shadow; tests read it.
   @visibleForTesting
   static const Key surfaceKey = ValueKey<String>('DsDrawer.surface');
+
+  /// The grabber's bar; tests read it.
+  @visibleForTesting
+  static const Key grabberKey = ValueKey<String>('DsDrawer.grabber');
+
+  /// The header row; tests read it.
+  @visibleForTesting
+  static const Key headerKey = ValueKey<String>('DsDrawer.header');
 
   @override
   Widget build(BuildContext context) {
@@ -83,28 +113,74 @@ class DsDrawer extends StatelessWidget {
 
     final Widget? heading = title;
     final Widget? text = description;
+    final Widget? after = trailing;
     final Widget? content = child;
 
+    // `Drawer.Header`: the texts stacked, `spacing.4` apart (ADR 0024, rule
+    // 6), in a column that takes the remaining width, as the CSS grid's
+    // `minmax(0, 1fr)` column, and [trailing] after them, `spacing.16` away
+    // and centred on them. No header without a text, so [trailing] alone is
+    // ignored (rule 10).
+    final Widget? header = heading == null && text == null
+        ? null
+        : Row(
+            key: headerKey,
+            spacing: DsSpacing.s16,
+            children: <Widget>[
+              Expanded(
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  spacing: DsSpacing.s4,
+                  children: <Widget>[
+                    if (heading != null)
+                      Semantics(
+                        container: true,
+                        header: true,
+                        namesRoute: true,
+                        child: DsTextStyleScope(
+                          style: titleStyle,
+                          child: heading,
+                        ),
+                      ),
+                    if (text != null)
+                      DsTextStyleScope(style: descriptionStyle, child: text),
+                  ],
+                ),
+              ),
+              ?after,
+            ],
+          );
+
+    // `Drawer.Grabber`, bottom side only (ADR 0023, rule 8): a bar the
+    // popup centres, decorative, so excluded from semantics.
+    final Widget? grabber = showGrabber && !right
+        ? Center(
+            child: ExcludeSemantics(
+              child: SizedBox(
+                key: grabberKey,
+                width: DsSize.s40,
+                height: DsSize.s4,
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    color: colors.borderStrong,
+                    borderRadius: const BorderRadius.all(
+                      Radius.circular(DsRadius.full),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          )
+        : null;
+
     // The popup's flex column. The bottom side centres its first child, the
-    // handle, and stretches every other; the handle is not drawn here (it is
-    // not a Base UI part and the contract records no value for it), so every
-    // child drawn stretches, as on the right side.
+    // grabber, and stretches every other, as the right side stretches all.
     final Widget column = Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
       spacing: right ? DsSpacing.s24 : DsSpacing.s16,
-      children: <Widget>[
-        if (heading != null)
-          Semantics(
-            container: true,
-            header: true,
-            namesRoute: true,
-            child: DsTextStyleScope(style: titleStyle, child: heading),
-          ),
-        if (text != null)
-          DsTextStyleScope(style: descriptionStyle, child: text),
-        ?content,
-      ],
+      children: <Widget>[?grabber, ?header, ?content],
     );
 
     // The CSS box is `border-box`: the border is drawn inside the padding.

@@ -11,13 +11,16 @@ import 'package:material_ui/material_ui.dart';
 
 const String _title = 'Title';
 const String _description = 'Description';
+const Key _trailingKey = ValueKey<String>('trailing');
+const Key _contentKey = ValueKey<String>('content');
 
 class DsDrawerStyleHarness {
   DsDrawerStyleHarness._(this._tester);
 
   final WidgetTester _tester;
 
-  /// Pumps a drawer with a title, a description and a content, then drives
+  /// Pumps a drawer with the grabber, a title, a description, a trailing
+  /// item and a content, then drives
   /// [states], named as in the contract: `swipe-direction=right` and
   /// `swipe-direction=down`, Base UI's `data-swipe-direction`, set through the
   /// widget's `side`. With no state it is the widget's default side.
@@ -49,9 +52,15 @@ class DsDrawerStyleHarness {
                 : Alignment.bottomCenter,
             child: DsDrawer(
               side: side,
+              showGrabber: true,
               title: const Text(_title),
               description: const Text(_description),
-              child: const SizedBox(height: 40),
+              trailing: const SizedBox(
+                key: _trailingKey,
+                width: 24,
+                height: 24,
+              ),
+              child: const SizedBox(key: _contentKey, height: 40),
             ),
           ),
         ),
@@ -127,6 +136,10 @@ class DsDrawerStyleHarness {
         return _readText(find.text(_title), property, part);
       case ('description', null):
         return _readText(find.text(_description), property, part);
+      case ('grabber', null):
+        return _readGrabber(property);
+      case ('header', null):
+        return _readHeader(property);
     }
     throw UnsupportedError(
       'The harness cannot observe $property of $part${slot == null ? '' : '>$slot'}',
@@ -157,9 +170,10 @@ class DsDrawerStyleHarness {
         // Set on the popup and inherited by the text, as in CSS.
         return _richTextStyle(find.text(_title)).fontFamily;
       case 'gap':
-        // The space between two children of the popup's column.
-        return _tester.getRect(find.text(_description)).top -
-            _tester.getRect(find.text(_title)).bottom;
+        // The space between two children of the popup's column: the header
+        // and the content.
+        return _tester.getRect(find.byKey(_contentKey)).top -
+            _tester.getRect(find.byKey(DsDrawer.headerKey)).bottom;
       case 'padding':
         final EdgeInsets p = _padding;
         return _uniform('padding', <double>[p.left, p.top, p.right, p.bottom]);
@@ -175,6 +189,52 @@ class DsDrawerStyleHarness {
         return _tester.getSize(_surface).width;
     }
     throw UnsupportedError('The harness cannot observe $property of popup');
+  }
+
+  Object? _readGrabber(String property) {
+    final Finder grabber = find.byKey(DsDrawer.grabberKey);
+    switch (property) {
+      case 'width':
+        return _tester.getSize(grabber).width;
+      case 'height':
+        return _tester.getSize(grabber).height;
+      case 'backgroundColor':
+      case 'borderRadius':
+        final Decoration decoration = _tester
+            .widget<DecoratedBox>(
+              find.descendant(of: grabber, matching: find.byType(DecoratedBox)),
+            )
+            .decoration;
+        if (decoration is! BoxDecoration) {
+          throw StateError('Expected a BoxDecoration, got $decoration');
+        }
+        if (property == 'backgroundColor') return decoration.color;
+        final BorderRadius radius = decoration.borderRadius!.resolve(
+          TextDirection.ltr,
+        );
+        return _uniform('borderRadius', <double>[
+          _corner(radius.topLeft),
+          _corner(radius.topRight),
+          _corner(radius.bottomRight),
+          _corner(radius.bottomLeft),
+        ]);
+    }
+    throw UnsupportedError('The harness cannot observe $property of grabber');
+  }
+
+  Object? _readHeader(String property) {
+    switch (property) {
+      case 'rowGap':
+        // Between the title and the description, stacked in one column.
+        return _tester.getRect(find.text(_description)).top -
+            _tester.getRect(find.text(_title)).bottom;
+      case 'columnGap':
+        // Between the text column, which takes the remaining width, and the
+        // trailing item after it.
+        return _tester.getRect(find.byKey(_trailingKey)).left -
+            _tester.getRect(find.text(_title)).right;
+    }
+    throw UnsupportedError('The harness cannot observe $property of header');
   }
 
   Object? _readText(Finder text, String property, String part) {

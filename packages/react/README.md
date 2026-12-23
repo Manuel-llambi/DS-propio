@@ -32,6 +32,8 @@ the same way
 | `CheckboxChip`: Base UI `Checkbox` in a `<label>` pill, no own props | [ADR 0019](../../docs/ADR/0019-a-checkbox-inside-a-pill-is-its-own-module-composing-base-ui-checkbox-not-a-badge.md)     |
 | `Card`: a surface over `useRender`, with `variant`, `tone` and parts | [ADR 0020](../../docs/ADR/0020-card-is-a-generic-surface-with-variant-and-tone-not-a-habit-card.md)                      |
 | `Badge`: a non-interactive pill over `useRender`, with `icon`        | [ADR 0022](../../docs/ADR/0022-badge-is-a-non-interactive-surface-with-one-appearance-and-an-icon-prop.md)               |
+| `Drawer.Grabber`: a decorative part of our own, bottom side only     | [ADR 0023](../../docs/ADR/0023-the-drawer-grabber-is-a-decorative-part-of-our-own-for-the-bottom-side.md)                |
+| `Drawer.Header`: a part of our own, the texts and a trailing slot    | [ADR 0024](../../docs/ADR/0024-the-drawer-header-is-a-part-of-our-own-with-a-trailing-slot.md)                           |
 | React 18 and 19 are supported as peers                               | `package.json` → `peerDependencies`                                                                                      |
 | The package scope and the CSS / data-attribute prefixes              | `/ds.config.json` — never hard-code                                                                                      |
 | Stories sit beside their component                                   | `apps/storybook/README.md`                                                                                               |
@@ -45,7 +47,7 @@ src/<entry>/<Name>.ts            re-exports @base-ui/react/<entry>
 src/<entry>/<Name>.parts.ts      STYLED MODULES ONLY, when the export is a namespace of parts
 src/<entry>/<Name>.module.css    STYLED MODULES ONLY: the stylesheet
 src/<entry>/<Name>.stories.tsx   the component assembled with placeholder content
-src/<entry>/<Name>.test.tsx      ONLY modules with props of our own, TextArea and CheckboxChip: what the component writes onto the element
+src/<entry>/<Name>.test.tsx      ONLY modules with props or parts of our own, TextArea and CheckboxChip: what the component writes onto the element
 src/internal/withClassName.tsx   gives a Base UI part a class and changes nothing else about it
 src/css-modules.d.ts             the type of a `*.module.css` import
 src/<entry>/<Name>.props.json    GENERATED: every component and part of the module, with its props
@@ -110,7 +112,8 @@ utilities have no story.
 
 Usage, parts and props are Base UI's, except `text-area/`, `checkbox-chip/`, `card/` and `badge/`,
 which have no Base UI entry point: each folder is its main export in kebab-case (ADR 0012, rule 2;
-ADR 0019, rule 1; ADR 0020, rule 1; ADR 0022, rule 1). The reference for a module is the page of the same name in
+ADR 0019, rule 1; ADR 0020, rule 1; ADR 0022, rule 1), and `Drawer.Grabber` and `Drawer.Header`, parts of our
+own in a Base UI module (ADR 0023, ADR 0024; see [The Drawer](#the-drawer)). The reference for a module is the page of the same name in
 the documentation bundled with the dependency, under `docs/react/components/` in the installed
 `@base-ui/react` package.
 
@@ -417,6 +420,49 @@ appearance and no interactive states. The tokens are the table the owner approve
   `pnpm style-contract` does not read the role's `--ds-typography-label-md-*` properties yet. The
   values are the same; nothing keeps them in step if the role changes.
 - **Dark mode and truncation are not decided**, so nothing is set for them; the text does not wrap.
+
+### The Drawer
+
+`Drawer` is Base UI's, with our classes, and two parts of our own that Base UI does not have. Each
+renders a `<div>`, is built with `useRender` from `../use-render` like `Card`'s parts, takes
+`render`, `className` and the HTML props, and has no prop of its own; `Drawer.props.json` lists them
+as `Drawer.Grabber` and `Drawer.Header`. Their values are existing tokens.
+
+| Part             | What it is                                                                                                                                                                 |
+| ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Drawer.Grabber` | The bar at the top of the bottom drawer: `size.40` by `size.4`, `radius.full`, `color.border.strong`. Decorative: `aria-hidden`, no role, no focus, no handlers (ADR 0023) |
+| `Drawer.Header`  | A row: `Drawer.Title` above `Drawer.Description`, `spacing.4` apart, and whatever follows them at the end, `spacing.16` away and centred on them (ADR 0024)                |
+
+```tsx
+<Drawer.Popup>
+  <Drawer.Grabber />
+  <Drawer.Header>
+    <Drawer.Title>See my buildings</Drawer.Title>
+    <span>1 building</span>
+  </Drawer.Header>
+  <Drawer.Content>…</Drawer.Content>
+</Drawer.Popup>
+```
+
+- **The grabber is not `Drawer.Handle`.** `Handle` is Base UI's imperative controller and stays
+  re-exported unchanged.
+- **Place the grabber first in `Drawer.Popup`, outside `Drawer.Content`.** The popup centres only its
+  first child, so elsewhere it stretches to a line; and Base UI ignores a mouse drag that starts
+  inside `Drawer.Content`. Nothing checks either.
+- **The grabber is drawn only on the bottom side.** On the right side it is `display: none` and
+  takes no space; nothing warns.
+- **The grabber is the only sign of the drag, and it is hidden.** A screen reader user needs another
+  way to close the drawer, such as `Drawer.Close`; that is the consumer's.
+- **The grabber's contrast is 2.17:1 in light.** `color.border.strong` on `surface.overlay`,
+  accepted for a decorative part (ADR 0023).
+- **What follows the texts in the header has no typography of ours.** Text there inherits the
+  popup's; give it a role (ADR 0021). It is not part of the drawer's accessible name.
+- **The header has one trailing item and no leading one.** A second trailing item goes below the
+  first; wrap several in one element. Content before `Drawer.Title` has no place in the layout.
+- **The header has no behaviour.** It is not a button and has no expanded state; a tap that expands
+  the drawer is the screen's.
+- **The header copies `Card.Header`'s layout without sharing code.** Change one, review the other
+  in the same PR (ADR 0024, rule 9). Like it, it picks its columns with CSS `:has`.
 
 ## What is not decided
 

@@ -108,12 +108,21 @@ the icon part is simply present or not. The style harness always pumps a badge w
 icon cells and the gap can be read.
 
 `DsDrawer`, in `drawer/`, mirrors `Drawer.Popup` and the parts inside it: `Drawer.Title` and
-`Drawer.Description`, with the content where `Drawer.Content` sits. `Drawer.Popup` has no own prop; `side` stands for Base
+`Drawer.Description`, with the content where `Drawer.Content` sits, and the two parts of our own,
+`Drawer.Grabber` (ADR 0023) and `Drawer.Header` (ADR 0024). `Drawer.Popup` has no own prop; `side` stands for Base
 UI's `data-swipe-direction`, which the web sets from `Drawer.Root`'s `swipeDirection`: `right` is
 `'right'` and `bottom` is `'down'`, Base UI's default and so the widget's. `'left'` and `'up'` are
 not drawn by the design, so they are not offered. `title` and `description` are widgets, as React's
 children of `Drawer.Title` and `Drawer.Description`, and take their text styles; `child` is the
-content. The right drawer is `panel-width.xs` wide, never wider than its parent (`max-width: 100%`),
+content. With a `title` or a `description`, the widget lays them out as `Drawer.Header`: the title
+above the description, `spacing.4` apart on both sides, in a column that takes the remaining width,
+and `trailing` after them, `spacing.16` away and centred on them. `trailing` is a widget, as
+React's content after the texts in `Drawer.Header`, with the name `DsCard` uses; the drawer gives it
+no text style, so the app sets one, and without a `title` or a `description` it is ignored, as in
+`DsCard`. `showGrabber` (false by default) stands for placing `Drawer.Grabber` as the popup's first
+child: on the bottom side the widget draws the bar centred above the header, `size.40` by `size.4`,
+`radius.full`, in `color.border.strong`, excluded from semantics and taking no gesture; on the
+right side it is ignored, as the CSS draws nothing there. The right drawer is `panel-width.xs` wide, never wider than its parent (`max-width: 100%`),
 and as tall as its parent; the bottom drawer is as wide as its parent. Against a parent with no
 bound on that axis, the percentage is `auto`, as in CSS, and the drawer takes its content's size; it
 does not scroll, as the web's popup does not. The surface scopes a route for assistive technology
@@ -124,13 +133,12 @@ its title.
 `DsDrawer` is only the surface. It has no backdrop, no viewport, no swipe, no stacking order and no
 open state: the app presents it with Material (`showModalBottomSheet`, `Scaffold.endDrawer`), whose
 route draws the barrier and the motion, so the contract's `backdrop` and `viewport` cells are
-`notApplicable`. Two things the design draws are not drawn here. The header row is not a Base UI
-part, so the widget invents none; a close button is the app's, inside `child`. The bottom sheet's
-handle, which the CSS centres above the content, is not a Base UI part and has no cell in
-`Drawer.style.json`; its only record is the Bottom story, with a literal 40 x 4 px size that no
-token names, so the widget does not draw it (a gap, not a decision). With no handle, every child
-the widget draws stretches, as the CSS stretches every child of the bottom drawer but the first.
-`Drawer.Content`'s gap is `notApplicable` too: it spaces the content's own children, and the widget
+`notApplicable`. The grabber shows that the bottom drawer can be dragged, but the drag is the app's
+too (Material's sheet); the widget's grabber is only the bar. A close button is the app's: put it
+in `trailing`. The grabber's cell is conditioned on the popup's `swipe-direction=down`
+(`withinState`), which the generated test drives as a state of the widget, through `side`. Every
+child the widget draws but the grabber stretches, as the CSS stretches every child of the bottom
+drawer but the first. `Drawer.Content`'s gap is `notApplicable` too: it spaces the content's own children, and the widget
 takes the content as one `child`, so content with several children lays them out itself.
 
 ## Text style: never an inherited decoration
@@ -153,7 +161,7 @@ outside a `Material` has a decoration, or when a file in `lib/src/` uses `Defaul
 | `DsButton`       | [`Button`](../react/src/button/Button.ts) of `@ds/react`                    | `variant`, `size`; plus `child`, `onPressed` (null disables it) and `icon`                   |
 | `DsCard`         | [`Card`](../react/src/card/Card.ts) of `@ds/react`                          | `variant`, `tone`; plus `leading`, `title`, `description`, `trailing`, `child`, `footer`     |
 | `DsCheckboxChip` | [`CheckboxChip`](../react/src/checkbox-chip/CheckboxChip.ts) of `@ds/react` | none; plus `value`, `onChanged` (null disables it) and `child`                               |
-| `DsDrawer`       | [`Drawer.Popup`](../react/src/drawer/Drawer.ts) of `@ds/react`              | none; plus `side`, `title`, `description` and `child`                                        |
+| `DsDrawer`       | [`Drawer.Popup`](../react/src/drawer/Drawer.ts) of `@ds/react`              | none; plus `side`, `title`, `description`, `trailing`, `showGrabber` and `child`             |
 | `DsInput`        | [`Input`](../react/src/input/Input.ts) of `@ds/react`                       | `leadingIcon`; plus `controller`, `hintText`, `onChanged`, `enabled`, `invalid`, `maxLength` |
 | `DsTextArea`     | [`TextArea`](../react/src/text-area/TextArea.ts) of `@ds/react`             | none; plus `controller`, `hintText`, `onChanged`, `enabled`, `invalid`, `maxLength`          |
 | `DsToast`        | [`Toast.Root`](../react/src/toast/Toast.ts) of `@ds/react`                  | `appearance`; plus `type`, `icon`, `title`, `description`, `actions`                         |
@@ -178,7 +186,8 @@ drives its state (hover with a mouse, pressed with a held press, focus with the 
 invalid and checked through the widget's props) through the hand-written harness, and asserts each property
 against the token's Dart name; a colour is checked under every theme. A state of a child part
 (`childState`, the CSS `:has()`) is driven as a state of the widget, and a cell of a part other
-than `root` is read with that part's name. Where a later or more specific cell
+than `root` is read with that part's name. So is a state of an ancestor part (`withinState`, the
+CSS `.popup[data-swipe-direction='down'] > .grabber`): the widget draws the ancestor too. Where a later or more specific cell
 overrides a property, the test asserts it only where this cell wins, as the CSS cascade does.
 
 A compound module, such as Toast, names in the manifest's `props` the entry of `<Name>.props.json`

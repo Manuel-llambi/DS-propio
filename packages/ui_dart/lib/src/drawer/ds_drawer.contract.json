@@ -1,5 +1,5 @@
 {
-  "_doc": "Hand-written. Sorts every cell of Drawer.style.json for DsDrawer (ADR 0015, rule 6): implemented cells get a generated test, notApplicable cells a written reason. Cell identities are part, >slot and [conditions], as scripts/dart-style-tests.mjs prints them. `pnpm dart-style-tests:check` fails when a cell is missing here or no longer exists. DsDrawer mirrors Drawer.Popup, so its axes are read from that entry of Drawer.props.json (`props`); it has none, and Base UI's `data-swipe-direction` is a valued state the harness drives through the widget's `side`. The bottom sheet's handle, which the CSS centres above the content, is not a Base UI part and has no cell: its only record is the Bottom story (packages/react/src/drawer/Drawer.stories.tsx), with a literal 40 x 4 px size, not a token, so the widget does not draw it.",
+  "_doc": "Hand-written. Sorts every cell of Drawer.style.json for DsDrawer (ADR 0015, rule 6): implemented cells get a generated test, notApplicable cells a written reason. Cell identities are part, >slot and [conditions], as scripts/dart-style-tests.mjs prints them. `pnpm dart-style-tests:check` fails when a cell is missing here or no longer exists. DsDrawer mirrors Drawer.Popup, so its axes are read from that entry of Drawer.props.json (`props`); it has none, and Base UI's `data-swipe-direction` is a valued state the harness drives through the widget's `side`. The grabber, `Drawer.Grabber` (ADR 0023), is our own part and is drawn with `showGrabber` on the bottom side; its cell holds `size.40` x `size.4`, `radius.full` and `color.border.strong`, and its condition, the popup's `swipe-direction=down`, is a state of the widget. The header, `Drawer.Header` (ADR 0024), is our own part and is the widget's header row: `spacing.4` between the title and the description, `spacing.16` before `trailing`.",
   "module": "drawer",
   "component": "Drawer",
   "props": "Drawer.Popup",
@@ -11,6 +11,8 @@
         "maxWidth": "`100%` is a percentage of the container, not a token, and has no Dart literal to compare with. ds_drawer_test.dart checks that the right drawer is never wider than the width its parent gives it."
       }
     },
+    "grabber[withinState=swipe-direction=down]": {},
+    "header": {},
     "popup[state=swipe-direction=down]": {
       "notApplicable": {
         "width": "`100%` is a percentage of the container, not a token, and has no Dart literal to compare with. ds_drawer_test.dart checks that the bottom drawer fills the width its parent gives it."

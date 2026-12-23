@@ -103,6 +103,26 @@
         }
       }
     },
+    "Drawer.Grabber": {
+      "props": {
+        "render": {
+          "type": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, {}>",
+          "default": null,
+          "required": false,
+          "origin": "base-ui"
+        }
+      }
+    },
+    "Drawer.Header": {
+      "props": {
+        "render": {
+          "type": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, {}>",
+          "default": null,
+          "required": false,
+          "origin": "base-ui"
+        }
+      }
+    },
     "Drawer.Indent": {
       "props": {
         "className": {
