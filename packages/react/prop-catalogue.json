@@ -6,7 +6,7 @@
     "@base-ui/react": "1.9.0",
     "typescript": "5.9.3"
   },
-  "counts": { "modules": 45, "components": 278, "distinctProps": 158, "propRows": 1633 },
+  "counts": { "modules": 46, "components": 279, "distinctProps": 159, "propRows": 1635 },
   "modules": {
     "accordion": {
       "file": "packages/react/src/accordion/Accordion.props.json",
@@ -62,6 +62,7 @@
       "file": "packages/react/src/avatar/Avatar.props.json",
       "components": ["Avatar.Fallback", "Avatar.Image", "Avatar.Root"]
     },
+    "badge": { "file": "packages/react/src/badge/Badge.props.json", "components": ["Badge"] },
     "button": { "file": "packages/react/src/button/Button.props.json", "components": ["Button"] },
     "card": { "file": "packages/react/src/card/Card.props.json", "components": ["Card"] },
     "checkbox": {
@@ -1093,6 +1094,7 @@
       "Menu.SubmenuRoot",
       "Select.Root"
     ],
+    "icon": ["Badge"],
     "id": [
       "AlertDialog.Trigger",
       "Autocomplete.Root",
@@ -1518,6 +1520,7 @@
       "Avatar.Fallback",
       "Avatar.Image",
       "Avatar.Root",
+      "Badge",
       "Button",
       "Card",
       "Checkbox.Indicator",

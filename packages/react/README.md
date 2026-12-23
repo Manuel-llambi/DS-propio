@@ -1,18 +1,21 @@
 # @ds/react
 
 The React component library. Every Base UI component is re-exported here, and every component module
-is styled with a CSS Module (41 of them; the four utilities have no styles). The API is Base UI's
+is styled with a CSS Module (42 of them; the four utilities have no styles). The API is Base UI's
 except for the props of our own listed under [Props of our own](#props-of-our-own) — `Button`'s
-`variant` and `size`, `Input`'s `leadingIcon`, `Toast.Root`'s `appearance` among them. Three modules
+`variant` and `size`, `Input`'s `leadingIcon`, `Toast.Root`'s `appearance` among them. Four modules
 are not a Base UI re-export at all: `TextArea`, because Base UI has no multi-line component, is a
 native `<textarea>` wired to `Field`
 ([ADR 0012](../../docs/ADR/0012-textarea-is-its-own-module-over-a-native-textarea-not-an-input-axis.md));
 `CheckboxChip`, because Base UI has no chip, is Base UI's `Checkbox` inside a pill-shaped
 `<label>`
 ([ADR 0019](../../docs/ADR/0019-a-checkbox-inside-a-pill-is-its-own-module-composing-base-ui-checkbox-not-a-badge.md));
-and `Card`, because Base UI has no card, is a plain surface with no Base UI component underneath,
+`Card`, because Base UI has no card, is a plain surface with no Base UI component underneath,
 rendered through `useRender`
-([ADR 0020](../../docs/ADR/0020-card-is-a-generic-surface-with-variant-and-tone-not-a-habit-card.md)).
+([ADR 0020](../../docs/ADR/0020-card-is-a-generic-surface-with-variant-and-tone-not-a-habit-card.md));
+and `Badge`, because Base UI has no badge, is a non-interactive pill rendered through `useRender`
+the same way
+([ADR 0022](../../docs/ADR/0022-badge-is-a-non-interactive-surface-with-one-appearance-and-an-icon-prop.md)).
 
 ## What is decided
 
@@ -28,6 +31,7 @@ rendered through `useRender`
 | `TextArea`: a native `<textarea>` over `Field.Control`, no own props | [ADR 0012](../../docs/ADR/0012-textarea-is-its-own-module-over-a-native-textarea-not-an-input-axis.md)                   |
 | `CheckboxChip`: Base UI `Checkbox` in a `<label>` pill, no own props | [ADR 0019](../../docs/ADR/0019-a-checkbox-inside-a-pill-is-its-own-module-composing-base-ui-checkbox-not-a-badge.md)     |
 | `Card`: a surface over `useRender`, with `variant` and `tone`        | [ADR 0020](../../docs/ADR/0020-card-is-a-generic-surface-with-variant-and-tone-not-a-habit-card.md)                      |
+| `Badge`: a non-interactive pill over `useRender`, with `icon`        | [ADR 0022](../../docs/ADR/0022-badge-is-a-non-interactive-surface-with-one-appearance-and-an-icon-prop.md)               |
 | React 18 and 19 are supported as peers                               | `package.json` → `peerDependencies`                                                                                      |
 | The package scope and the CSS / data-attribute prefixes              | `/ds.config.json` — never hard-code                                                                                      |
 | Stories sit beside their component                                   | `apps/storybook/README.md`                                                                                               |
@@ -50,7 +54,7 @@ src/<entry>/<Name>.style.json    GENERATED: the style of the module's CSS Module
 src/index.ts                     the barrel: one line per module
 ```
 
-41 components and 4 utilities (`CSPProvider`, `DirectionProvider`, `mergeProps`, `useRender`). The
+42 components and 4 utilities (`CSPProvider`, `DirectionProvider`, `mergeProps`, `useRender`). The
 utilities have no story.
 
 ### Modules
@@ -61,6 +65,7 @@ utilities have no story.
 | `alert-dialog/`       | `AlertDialog`       | yes   | yes    |
 | `autocomplete/`       | `Autocomplete`      | yes   | yes    |
 | `avatar/`             | `Avatar`            | yes   | yes    |
+| `badge/`              | `Badge`             | yes   | yes    |
 | `button/`             | `Button`            | yes   | yes    |
 | `card/`               | `Card`              | yes   | yes    |
 | `checkbox/`           | `Checkbox`          | yes   | yes    |
@@ -103,9 +108,9 @@ utilities have no story.
 | `tooltip/`            | `Tooltip`           | yes   | yes    |
 | `use-render/`         | `useRender`         | no    | no     |
 
-Usage, parts and props are Base UI's, except `text-area/`, `checkbox-chip/` and `card/`, which have no
-Base UI entry point: each folder is its main export in kebab-case (ADR 0012, rule 2; ADR 0019, rule 1;
-ADR 0020, rule 1). The reference for a module is the page of the same name in
+Usage, parts and props are Base UI's, except `text-area/`, `checkbox-chip/`, `card/` and `badge/`,
+which have no Base UI entry point: each folder is its main export in kebab-case (ADR 0012, rule 2;
+ADR 0019, rule 1; ADR 0020, rule 1; ADR 0022, rule 1). The reference for a module is the page of the same name in
 the documentation bundled with the dependency, under `docs/react/components/` in the installed
 `@base-ui/react` package.
 
@@ -248,6 +253,7 @@ set the pattern.
 | `Card`                                              | `variant`     | `'outlined' \| 'elevated'` (`CardVariant`)                | `'outlined'` | `data-ds-variant`, always set                                    | The exploration `Card / exploración` (ADR 0020)                                      | By the owner, 2026-12-22 |
 | `Card`                                              | `tone`        | `'neutral' \| 'success'` (`CardTone`)                     | `'neutral'`  | `data-ds-tone`, always set; ignored with `elevated`              | The exploration `Card / exploración` (ADR 0020)                                      | By the owner, 2026-12-22 |
 | `Checkbox.Root`                                     | `size`        | `'md' \| 'lg'` (`CheckboxSize`)                           | `'md'`       | `data-ds-size`, always set                                       | Axis `Size` of the component set `Checkbox` (6:4774)                                 | By the owner, 2026-12-22 |
+| `Badge`                                             | `icon`        | `ReactNode`                                               | `undefined`  | `data-ds-icon`: `'leading'` when an icon is given, else `'none'` | `Icon` axis pending the Figma sync; the exploration `Badge / exploración` (ADR 0022) | By the owner, 2026-12-23 |
 
 `Checkbox.Root`'s `size` changes only the box (`size.16` → `size.44`), the indicator icon
 (`size.12` → `size.28`), the border width (`border-width.1` → `border-width.2`) and the radius
@@ -255,8 +261,8 @@ set the pattern.
 are the same at both sizes. `CheckboxChip` composes Base UI's `Checkbox.Root`, not ours, so it does
 not take `size`.
 
-`leadingIcon` is decorative: the component wraps it in `aria-hidden`, so it carries no meaning a
-screen reader would miss. Icons come from `lucide-react`
+`leadingIcon` and `Badge`'s `icon` are decorative: the component wraps each in `aria-hidden`, so it
+carries no meaning a screen reader would miss. Icons come from `lucide-react`
 ([ADR 0010](../../docs/ADR/0010-icons-come-from-lucide.md)).
 
 ### Gaps the Input met
@@ -356,6 +362,27 @@ Figma exploration `Card / exploración`, approved by the owner on 2026-12-22.
 - **Not `Toast.Root` `appearance="card"`.** The two share a word, not a stylesheet; nothing keeps
   their radius or padding in step (rule 7).
 - **Dark mode is not decided**, so nothing is set for it.
+
+### The Badge
+
+`Badge` renders a `<span>` that draws one pill — background, radius, padding, text — and, when
+`icon` is given, an `aria-hidden` icon before the text, at `size.16` with a `spacing.6` gap
+([ADR 0022](../../docs/ADR/0022-badge-is-a-non-interactive-surface-with-one-appearance-and-an-icon-prop.md)).
+It is built like `Card`: no Base UI component underneath, `useRender` from `../use-render`, and the
+ref, `className` and every other prop go to the rendered element, our class first. It has one
+appearance and no interactive states. The tokens are the table the owner approved on 2026-12-23
+(ADR 0022, rule 7).
+
+- **The text is the label.** The icon is hidden from assistive technology, so a badge with only an
+  icon has no accessible name; nothing stops a consumer passing one (rule 5).
+- **No role, no live region.** A changing badge announces nothing (rule 6).
+- **The background is a shared role.** It is `color.brand.subtle`, a little lighter than the
+  screen's sample; a change to that role for another component changes the badge too (rule 8).
+- **The typography role is written as its primitives.** `typography.label.md` is written as the four
+  primitives it aliases (`font-family.sans`, `font-size.14`, `line-height.20`, `font-weight.700`):
+  `pnpm style-contract` does not read the role's `--ds-typography-label-md-*` properties yet. The
+  values are the same; nothing keeps them in step if the role changes.
+- **Dark mode and truncation are not decided**, so nothing is set for them; the text does not wrap.
 
 ## What is not decided
 
