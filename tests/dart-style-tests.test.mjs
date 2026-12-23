@@ -31,6 +31,10 @@ const CHECKBOX_CHIP_MANIFEST = join(
   `packages/ui_dart/lib/src/checkbox_chip/${name}_checkbox_chip.contract.json`,
 );
 const CARD_MANIFEST = join(REPO_ROOT, `packages/ui_dart/lib/src/card/${name}_card.contract.json`);
+const BADGE_MANIFEST = join(
+  REPO_ROOT,
+  `packages/ui_dart/lib/src/badge/${name}_badge.contract.json`,
+);
 const { symbols } = buildTokensDart({ resolverPath: DEFAULTS.resolver, name });
 const committed = () => JSON.parse(readFileSync(BUTTON_MANIFEST, 'utf8'));
 
@@ -374,5 +378,26 @@ describe('a widget with two axes, one read only with a value of the other (Card)
     const elevated = testOf('root[variant=elevated]');
     expect(elevated).toContain("expect(h.read('borderWidth'), styleValue(0.0));");
     expect(elevated).toContain(`styleValue(${P}Shadow.md)`);
+  });
+});
+
+describe('a widget with no axis whose icon part has a slot (Badge)', () => {
+  const text = () => generateFor(BADGE_MANIFEST, { name, symbols }).text;
+  const testOf = (id) => text().split(`testWidgets('${id}'`)[1].split('testWidgets(')[0];
+
+  it('pump with the colours only, and import no widget library for enums', () => {
+    expect(text()).not.toContain(`import 'package:${name}_ui/`);
+    expect(testOf('root')).toContain(`${P}BadgeStyleHarness.pump(tester, colors: colors);`);
+  });
+
+  it('read the typography primitives as token constants', () => {
+    const root = testOf('root');
+    expect(root).toContain(`expect(h.read('fontWeight'), styleValue(${P}FontWeight.f700));`);
+    expect(root).toContain(`expect(h.read('lineHeight'), styleValue(${P}LineHeight.l20));`);
+  });
+
+  it('name the part and the slot of the icon in its reads', () => {
+    expect(testOf('icon>icon')).toContain("h.read('width', part: 'icon', slot: 'icon')");
+    expect(testOf('icon')).toContain(`h.read('color', part: 'icon')`);
   });
 });

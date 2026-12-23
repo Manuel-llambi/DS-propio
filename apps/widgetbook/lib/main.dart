@@ -5,6 +5,7 @@ import 'package:ds_tokens/ds_tokens.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:widgetbook/widgetbook.dart';
 
+import 'badge/badge_use_cases.dart';
 import 'button/button_use_cases.dart';
 import 'card/card_use_cases.dart';
 import 'checkbox_chip/checkbox_chip_use_cases.dart';
@@ -23,6 +24,7 @@ class WidgetbookApp extends StatelessWidget {
     return Widgetbook(
       appBuilder: _appBuilder,
       directories: <WidgetbookNode>[
+        badgeComponent,
         buttonComponent,
         cardComponent,
         checkboxChipComponent,
