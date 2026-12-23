@@ -27,7 +27,8 @@ void main() {
       );
       expect(h.read('backgroundColor'), styleValue(colors.surfaceDefault));
       expect(h.read('borderRadius'), styleValue(DsRadius.r24));
-      expect(h.read('padding'), styleValue(DsSpacing.s16));
+      expect(h.read('gap'), styleValue(DsSpacing.s8));
+      expect(h.read('padding'), styleValue(DsSpacing.s12));
       await h.dispose();
     }
 
@@ -40,7 +41,8 @@ void main() {
       );
       expect(h.read('backgroundColor'), styleValue(colors.surfaceDefault));
       expect(h.read('borderRadius'), styleValue(DsRadius.r24));
-      expect(h.read('padding'), styleValue(DsSpacing.s16));
+      expect(h.read('gap'), styleValue(DsSpacing.s8));
+      expect(h.read('padding'), styleValue(DsSpacing.s12));
       await h.dispose();
     }
 
@@ -53,7 +55,8 @@ void main() {
       );
       expect(h.read('backgroundColor'), styleValue(colors.surfaceDefault));
       expect(h.read('borderRadius'), styleValue(DsRadius.r24));
-      expect(h.read('padding'), styleValue(DsSpacing.s16));
+      expect(h.read('gap'), styleValue(DsSpacing.s8));
+      expect(h.read('padding'), styleValue(DsSpacing.s12));
       await h.dispose();
     }
 
@@ -66,7 +69,8 @@ void main() {
       );
       expect(h.read('backgroundColor'), styleValue(colors.surfaceDefault));
       expect(h.read('borderRadius'), styleValue(DsRadius.r24));
-      expect(h.read('padding'), styleValue(DsSpacing.s16));
+      expect(h.read('gap'), styleValue(DsSpacing.s8));
+      expect(h.read('padding'), styleValue(DsSpacing.s12));
       await h.dispose();
     }
   });
@@ -136,6 +140,267 @@ void main() {
       );
       expect(h.read('borderWidth'), styleValue(0.0));
       expect(h.read('boxShadow'), styleValue(DsShadow.md));
+      await h.dispose();
+    }
+  });
+
+  // Card.style.json, the cell at order 4.
+  testWidgets('header', (tester) async {
+    {
+      final h = await DsCardStyleHarness.pump(
+        tester,
+        colors: DsColors.fallback,
+        tone: DsCardTone.neutral,
+        variant: DsCardVariant.outlined,
+      );
+      expect(h.read('columnGap', part: 'header'), styleValue(DsSpacing.s16));
+      expect(h.read('rowGap', part: 'header'), styleValue(0.0));
+      await h.dispose();
+    }
+
+    {
+      final h = await DsCardStyleHarness.pump(
+        tester,
+        colors: DsColors.fallback,
+        tone: DsCardTone.neutral,
+        variant: DsCardVariant.elevated,
+      );
+      expect(h.read('columnGap', part: 'header'), styleValue(DsSpacing.s16));
+      expect(h.read('rowGap', part: 'header'), styleValue(0.0));
+      await h.dispose();
+    }
+
+    {
+      final h = await DsCardStyleHarness.pump(
+        tester,
+        colors: DsColors.fallback,
+        tone: DsCardTone.success,
+        variant: DsCardVariant.outlined,
+      );
+      expect(h.read('columnGap', part: 'header'), styleValue(DsSpacing.s16));
+      expect(h.read('rowGap', part: 'header'), styleValue(0.0));
+      await h.dispose();
+    }
+
+    {
+      final h = await DsCardStyleHarness.pump(
+        tester,
+        colors: DsColors.fallback,
+        tone: DsCardTone.success,
+        variant: DsCardVariant.elevated,
+      );
+      expect(h.read('columnGap', part: 'header'), styleValue(DsSpacing.s16));
+      expect(h.read('rowGap', part: 'header'), styleValue(0.0));
+      await h.dispose();
+    }
+  });
+
+  // Card.style.json, the cell at order 5.
+  testWidgets('title', (tester) async {
+    for (final colors in themes) {
+      final h = await DsCardStyleHarness.pump(
+        tester,
+        colors: colors,
+        tone: DsCardTone.neutral,
+        variant: DsCardVariant.outlined,
+      );
+      expect(h.read('color', part: 'title'), styleValue(colors.textDefault));
+      expect(
+        h.read('fontFamily', part: 'title'),
+        styleValue(DsFontFamily.sans),
+      );
+      expect(h.read('fontSize', part: 'title'), styleValue(DsFontSize.f18));
+      expect(
+        h.read('fontWeight', part: 'title'),
+        styleValue(DsFontWeight.f700),
+      );
+      expect(h.read('lineHeight', part: 'title'), styleValue(DsLineHeight.l24));
+      await h.dispose();
+    }
+
+    for (final colors in themes) {
+      final h = await DsCardStyleHarness.pump(
+        tester,
+        colors: colors,
+        tone: DsCardTone.neutral,
+        variant: DsCardVariant.elevated,
+      );
+      expect(h.read('color', part: 'title'), styleValue(colors.textDefault));
+      expect(
+        h.read('fontFamily', part: 'title'),
+        styleValue(DsFontFamily.sans),
+      );
+      expect(h.read('fontSize', part: 'title'), styleValue(DsFontSize.f18));
+      expect(
+        h.read('fontWeight', part: 'title'),
+        styleValue(DsFontWeight.f700),
+      );
+      expect(h.read('lineHeight', part: 'title'), styleValue(DsLineHeight.l24));
+      await h.dispose();
+    }
+
+    for (final colors in themes) {
+      final h = await DsCardStyleHarness.pump(
+        tester,
+        colors: colors,
+        tone: DsCardTone.success,
+        variant: DsCardVariant.outlined,
+      );
+      expect(h.read('color', part: 'title'), styleValue(colors.textDefault));
+      expect(
+        h.read('fontFamily', part: 'title'),
+        styleValue(DsFontFamily.sans),
+      );
+      expect(h.read('fontSize', part: 'title'), styleValue(DsFontSize.f18));
+      expect(
+        h.read('fontWeight', part: 'title'),
+        styleValue(DsFontWeight.f700),
+      );
+      expect(h.read('lineHeight', part: 'title'), styleValue(DsLineHeight.l24));
+      await h.dispose();
+    }
+
+    for (final colors in themes) {
+      final h = await DsCardStyleHarness.pump(
+        tester,
+        colors: colors,
+        tone: DsCardTone.success,
+        variant: DsCardVariant.elevated,
+      );
+      expect(h.read('color', part: 'title'), styleValue(colors.textDefault));
+      expect(
+        h.read('fontFamily', part: 'title'),
+        styleValue(DsFontFamily.sans),
+      );
+      expect(h.read('fontSize', part: 'title'), styleValue(DsFontSize.f18));
+      expect(
+        h.read('fontWeight', part: 'title'),
+        styleValue(DsFontWeight.f700),
+      );
+      expect(h.read('lineHeight', part: 'title'), styleValue(DsLineHeight.l24));
+      await h.dispose();
+    }
+  });
+
+  // Card.style.json, the cell at order 6.
+  testWidgets('description', (tester) async {
+    for (final colors in themes) {
+      final h = await DsCardStyleHarness.pump(
+        tester,
+        colors: colors,
+        tone: DsCardTone.neutral,
+        variant: DsCardVariant.outlined,
+      );
+      expect(
+        h.read('color', part: 'description'),
+        styleValue(colors.textMuted),
+      );
+      expect(
+        h.read('fontFamily', part: 'description'),
+        styleValue(DsFontFamily.sans),
+      );
+      expect(
+        h.read('fontSize', part: 'description'),
+        styleValue(DsFontSize.f14),
+      );
+      expect(
+        h.read('fontWeight', part: 'description'),
+        styleValue(DsFontWeight.f400),
+      );
+      expect(
+        h.read('lineHeight', part: 'description'),
+        styleValue(DsLineHeight.l20),
+      );
+      await h.dispose();
+    }
+
+    for (final colors in themes) {
+      final h = await DsCardStyleHarness.pump(
+        tester,
+        colors: colors,
+        tone: DsCardTone.neutral,
+        variant: DsCardVariant.elevated,
+      );
+      expect(
+        h.read('color', part: 'description'),
+        styleValue(colors.textMuted),
+      );
+      expect(
+        h.read('fontFamily', part: 'description'),
+        styleValue(DsFontFamily.sans),
+      );
+      expect(
+        h.read('fontSize', part: 'description'),
+        styleValue(DsFontSize.f14),
+      );
+      expect(
+        h.read('fontWeight', part: 'description'),
+        styleValue(DsFontWeight.f400),
+      );
+      expect(
+        h.read('lineHeight', part: 'description'),
+        styleValue(DsLineHeight.l20),
+      );
+      await h.dispose();
+    }
+
+    for (final colors in themes) {
+      final h = await DsCardStyleHarness.pump(
+        tester,
+        colors: colors,
+        tone: DsCardTone.success,
+        variant: DsCardVariant.outlined,
+      );
+      expect(
+        h.read('color', part: 'description'),
+        styleValue(colors.textMuted),
+      );
+      expect(
+        h.read('fontFamily', part: 'description'),
+        styleValue(DsFontFamily.sans),
+      );
+      expect(
+        h.read('fontSize', part: 'description'),
+        styleValue(DsFontSize.f14),
+      );
+      expect(
+        h.read('fontWeight', part: 'description'),
+        styleValue(DsFontWeight.f400),
+      );
+      expect(
+        h.read('lineHeight', part: 'description'),
+        styleValue(DsLineHeight.l20),
+      );
+      await h.dispose();
+    }
+
+    for (final colors in themes) {
+      final h = await DsCardStyleHarness.pump(
+        tester,
+        colors: colors,
+        tone: DsCardTone.success,
+        variant: DsCardVariant.elevated,
+      );
+      expect(
+        h.read('color', part: 'description'),
+        styleValue(colors.textMuted),
+      );
+      expect(
+        h.read('fontFamily', part: 'description'),
+        styleValue(DsFontFamily.sans),
+      );
+      expect(
+        h.read('fontSize', part: 'description'),
+        styleValue(DsFontSize.f14),
+      );
+      expect(
+        h.read('fontWeight', part: 'description'),
+        styleValue(DsFontWeight.f400),
+      );
+      expect(
+        h.read('lineHeight', part: 'description'),
+        styleValue(DsLineHeight.l20),
+      );
       await h.dispose();
     }
   });

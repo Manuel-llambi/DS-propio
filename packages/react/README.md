@@ -30,7 +30,7 @@ the same way
 | One folder per component, named after its Base UI entry point        | [ADR 0005](../../docs/ADR/0005-one-folder-per-component-named-after-its-base-ui-entry-point.md)                          |
 | `TextArea`: a native `<textarea>` over `Field.Control`, no own props | [ADR 0012](../../docs/ADR/0012-textarea-is-its-own-module-over-a-native-textarea-not-an-input-axis.md)                   |
 | `CheckboxChip`: Base UI `Checkbox` in a `<label>` pill, no own props | [ADR 0019](../../docs/ADR/0019-a-checkbox-inside-a-pill-is-its-own-module-composing-base-ui-checkbox-not-a-badge.md)     |
-| `Card`: a surface over `useRender`, with `variant` and `tone`        | [ADR 0020](../../docs/ADR/0020-card-is-a-generic-surface-with-variant-and-tone-not-a-habit-card.md)                      |
+| `Card`: a surface over `useRender`, with `variant`, `tone` and parts | [ADR 0020](../../docs/ADR/0020-card-is-a-generic-surface-with-variant-and-tone-not-a-habit-card.md)                      |
 | `Badge`: a non-interactive pill over `useRender`, with `icon`        | [ADR 0022](../../docs/ADR/0022-badge-is-a-non-interactive-surface-with-one-appearance-and-an-icon-prop.md)               |
 | React 18 and 19 are supported as peers                               | `package.json` → `peerDependencies`                                                                                      |
 | The package scope and the CSS / data-attribute prefixes              | `/ds.config.json` — never hard-code                                                                                      |
@@ -344,15 +344,49 @@ and `render` included — go to `Checkbox.Root`. The tokens are the table of the
 
 ### The Card
 
-`Card` renders a `<div>` that draws one surface — background, border or shadow, radius and padding —
-and nothing else: no parts, no behaviour, no interactive states
+`Card` renders a `<div>` that draws one surface — background, border or shadow, radius and a
+`spacing.12` padding — and stacks its children with a `spacing.8` gap. It has no behaviour and no
+interactive states
 ([ADR 0020](../../docs/ADR/0020-card-is-a-generic-surface-with-variant-and-tone-not-a-habit-card.md)).
 It is the first module with no Base UI component underneath; it is built with `useRender` from
 `../use-render`, so `render` works as on every other module (`render={<article />}` in a list of
 cards), and the ref, `className` and every other prop go to the rendered element, our class first.
 Its two props of our own, `variant` and `tone`, are listed above. The tokens are the table of the
-Figma exploration `Card / exploración`, approved by the owner on 2026-12-22.
+Figma exploration `Card / exploración`, approved by the owner on 2026-12-22, and the spacings of the
+reference `Card exploracion (Version final)` (node 143:603), approved on 2026-12-23 (rule 19).
 
+`<Card>` is the root, not `Card.Root`, and carries four optional parts as static members (rules 3
+and 15). Each renders a `<div>` by default, takes `render`, `className` and the HTML props, and has
+no prop of its own; `Card.props.json` lists them as `Card.Header`, `Card.Title`, …
+
+| Part               | What it is                                                                                                                                    |
+| ------------------ | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Card.Header`      | A row: `Card.Title` above `Card.Description` in one column, one item before them (a `Checkbox`) and one after (a `Badge`), `spacing.16` apart |
+| `Card.Title`       | `typography.title.sm` in `color.text.default`. A `<div>`: ask for a heading with `render={<h3 />}`                                            |
+| `Card.Description` | `typography.body.md` in `color.text.muted`                                                                                                    |
+| `Card.Footer`      | A row at the end of the card, its content aligned to the end                                                                                  |
+
+There is no `Card.Body`: what goes between the header and the footer is direct children of `Card`
+(rule 16). The card knows nothing of its content (rule 17): the checkbox, badge, progress bar and
+button of a habit card are system components the consumer places in the parts.
+
+- **The header lays out one item per side.** It is a grid whose columns exist only when their items
+  do. A second item on the same side goes below the first; wrap several in one element to put them
+  side by side.
+- **The header needs `Card.Title` or `Card.Description`.** Content is placed before or after them;
+  with neither, nothing is a side, and every item stacks in one column.
+- **The sides depend on CSS `:has`.** The header picks its columns with `:has()`. The repository
+  states no browser support policy; in a browser without `:has`, the header does not lay out as
+  designed.
+- **Title and description outside `Card.Header`** render with their typography but without the
+  stacking or the header's spacing. Nothing warns.
+- **The title is not a heading by default.** Without `render={<h3 />}` (or another level), the card
+  does not appear in a screen reader's heading navigation. Nothing checks it.
+- **The typography roles are written as their primitives**, as in the Badge: the title as
+  `font-family.sans`, `font-size.18`, `line-height.24`, `font-weight.700`, the description as
+  `font-family.sans`, `font-size.14`, `line-height.20`, `font-weight.400`. A change to the role does
+  not reach them.
+- **The footer sets no gap.** The space between several items in it is not decided.
 - **`tone` is appearance only.** `success` sets no role or `aria-*` attribute and adds no text or
   icon; the content has to say what it means (ADR 0020, rule 5; WCAG 1.4.1).
 - **`tone` is ignored with `elevated`.** `variant="elevated" tone="success"` is accepted and looks

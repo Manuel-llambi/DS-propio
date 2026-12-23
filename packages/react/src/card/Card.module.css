@@ -1,17 +1,27 @@
 /*
  * Card — the Figma exploration `Card / exploración` (page `↳ Card`), with the token table the owner
- * approved on 2026-12-22 (ADR 0020, rule 10). One surface, no parts and no states: it is not
- * interactive, so there is no hover, pressed, focus or disabled. Dark mode is not decided.
- * Token references and structure only (ADR 0009, rule 7).
+ * approved on 2026-12-22 (ADR 0020, rule 10), and the parts of the reference
+ * `Card exploracion (Version final)` (node 143:603), approved on 2026-12-23 (rules 15 to 20). No
+ * states: it is not interactive, so there is no hover, pressed, focus or disabled. Dark mode is not
+ * decided. Token references and structure only (ADR 0009, rule 7).
  *
  * The variant and the tone arrive as `data-ds-variant` and `data-ds-tone`, which the component
  * always sets (ADR 0020, rule 13). `tone` is read only with `outlined`: `elevated` has no border, so
  * it ignores the tone (rule 12).
+ *
+ * The card stacks its children (the header, the content, the footer) with `spacing.8`, inside a
+ * `spacing.12` padding (rule 19). The typography roles of the title (`typography.title.sm`) and the
+ * description (`typography.body.md`) are written as the four primitives each role aliases (ADR 0021,
+ * rule 2), as in Badge.module.css: `pnpm style-contract` does not read the roles' own
+ * `--ds-typography-*` properties yet.
  */
 
 .root {
   box-sizing: border-box;
-  padding: var(--ds-spacing-16);
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-spacing-8);
+  padding: var(--ds-spacing-12);
   border-radius: var(--ds-radius-24);
   background-color: var(--ds-color-surface-default);
 }
@@ -33,4 +43,95 @@
 .root[data-ds-variant='elevated'] {
   border: 0;
   box-shadow: var(--ds-shadow-md);
+}
+
+/* ── Header ───────────────────────────────────────────────────────────────── */
+
+/*
+ * A grid, because the title and the description share one column, stacked, between whatever comes
+ * before them (a checkbox) and whatever comes after (a badge), with no wrapper around the texts.
+ *
+ * - The texts go to the column named `text`: the title to row 1, the description to row 2. With
+ *   one of them absent its row is empty and, with no row gap, takes no space.
+ * - An item before the texts is a child that is neither text nor follows one; an item after them is
+ *   a child that follows a text and is not one. Each goes to its column, `leading` or `trailing`,
+ *   across both text rows and centred on them.
+ * - The columns exist only when their items do: the template is chosen with `:has`, so an absent
+ *   side leaves no empty track and no stray `spacing.16` gap. The text column takes the remaining
+ *   width, so what comes after the texts sits at the end.
+ * - One item per side. A second item on the same side goes below the first, in its own rows; to put
+ *   several side by side, wrap them in one element. A header with no text puts every item in the
+ *   `leading` column.
+ */
+.header {
+  display: grid;
+  grid-template-columns: [text] minmax(0, 1fr);
+  align-items: center;
+  gap: 0 var(--ds-spacing-16);
+}
+
+.header:has(> :not(.title, .description, .title ~ *, .description ~ *)) {
+  grid-template-columns: [leading] auto [text] minmax(0, 1fr);
+}
+
+.header:has(> :is(.title, .description) ~ :not(.title, .description)) {
+  grid-template-columns: [text] minmax(0, 1fr) [trailing] auto;
+}
+
+.header:has(> :not(.title, .description, .title ~ *, .description ~ *)):has(
+    > :is(.title, .description) ~ :not(.title, .description)
+  ) {
+  grid-template-columns: [leading] auto [text] minmax(0, 1fr) [trailing] auto;
+}
+
+.header > :not(.title, .description, .title ~ *, .description ~ *) {
+  grid-column: leading;
+  grid-row: span 2;
+}
+
+.header > :is(.title, .description) ~ :not(.title, .description) {
+  grid-column: trailing;
+  grid-row: span 2;
+}
+
+.header > .title {
+  grid-column: text;
+  grid-row: 1;
+}
+
+.header > .description {
+  grid-column: text;
+  grid-row: 2;
+}
+
+/* ADR 0020, rule 20: `typography.title.sm` with `color.text.default`. */
+.title {
+  margin: 0;
+  color: var(--ds-color-text-default);
+  font-family: var(--ds-font-family-sans);
+  font-size: var(--ds-font-size-18);
+  font-weight: var(--ds-font-weight-700);
+  line-height: var(--ds-line-height-24);
+}
+
+/* ADR 0020, rule 20: `typography.body.md` with `color.text.muted`. */
+.description {
+  margin: 0;
+  color: var(--ds-color-text-muted);
+  font-family: var(--ds-font-family-sans);
+  font-size: var(--ds-font-size-14);
+  font-weight: var(--ds-font-weight-400);
+  line-height: var(--ds-line-height-20);
+}
+
+/* ── Footer ───────────────────────────────────────────────────────────────── */
+
+/*
+ * A row with its content aligned to the end (ADR 0020, rule 15). The space between several items in
+ * it is not decided, so none is set.
+ */
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
 }

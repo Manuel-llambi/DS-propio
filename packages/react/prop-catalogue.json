@@ -6,7 +6,7 @@
     "@base-ui/react": "1.9.0",
     "typescript": "5.9.3"
   },
-  "counts": { "modules": 46, "components": 279, "distinctProps": 159, "propRows": 1635 },
+  "counts": { "modules": 46, "components": 283, "distinctProps": 159, "propRows": 1639 },
   "modules": {
     "accordion": {
       "file": "packages/react/src/accordion/Accordion.props.json",
@@ -64,7 +64,10 @@
     },
     "badge": { "file": "packages/react/src/badge/Badge.props.json", "components": ["Badge"] },
     "button": { "file": "packages/react/src/button/Button.props.json", "components": ["Button"] },
-    "card": { "file": "packages/react/src/card/Card.props.json", "components": ["Card"] },
+    "card": {
+      "file": "packages/react/src/card/Card.props.json",
+      "components": ["Card", "Card.Description", "Card.Footer", "Card.Header", "Card.Title"]
+    },
     "checkbox": {
       "file": "packages/react/src/checkbox/Checkbox.props.json",
       "components": ["Checkbox.Indicator", "Checkbox.Root"]
@@ -1523,6 +1526,10 @@
       "Badge",
       "Button",
       "Card",
+      "Card.Description",
+      "Card.Footer",
+      "Card.Header",
+      "Card.Title",
       "Checkbox.Indicator",
       "Checkbox.Root",
       "CheckboxChip",

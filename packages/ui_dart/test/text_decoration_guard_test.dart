@@ -56,6 +56,18 @@ final Map<String, List<_Case>> _cases = <String, List<_Case>>{
         child: Text('Morning walk'),
       ),
     ),
+    _Case(
+      'with parts',
+      () => const DsCard(
+        // Short texts: outside a Material the ambient style is 48 px.
+        leading: Text('A'),
+        title: Text('Walk'),
+        description: Text('Daily'),
+        trailing: Text('B'),
+        footer: Text('C'),
+        child: Text('D'),
+      ),
+    ),
   ],
   'checkbox_chip': <_Case>[
     _Case(

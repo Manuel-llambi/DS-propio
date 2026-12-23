@@ -74,15 +74,26 @@ draws the focus ring, and the check is drawn only while checked, as Base UI moun
 draws, so the consuming app needs `uses-material-design: true`. Its style harness reads the check
 from a checked chip pumped beside the one under test when that one is unchecked.
 
-`DsCard`, in `card/`, mirrors `Card` (ADR 0020, rule 9): a generic surface with no behaviour, no parts
-and no state, so it takes no gesture and no focus. Its own props are `variant` (`outlined`,
-`elevated`) and `tone` (`neutral`, `success`), with React's defaults; `child` is React's children.
-`tone` colours only the outlined border, so it is ignored with `elevated` (rule 12), and it adds no
-semantics: the content must carry any meaning (WCAG 1.4.1). As an unsized CSS `border-box`, the card
-is its content plus the padding plus the border, so an outlined card is two border widths larger
-than an elevated one around the same content. The elevated card draws no border at all, as the
-Toast card, because a Flutter side of width 0 draws a hairline where CSS `border: 0` draws nothing.
-The content inherits the ambient text style, as on the web, with no decoration.
+`DsCard`, in `card/`, mirrors `Card` (ADR 0020, rule 9): a generic surface with no behaviour and no
+state, so it takes no gesture and no focus. Its own props are `variant` (`outlined`, `elevated`) and
+`tone` (`neutral`, `success`), with React's defaults. React's parts are named parameters, all
+optional (rule 18): `leading`, `title`, `description` and `trailing` make `Card.Header`, `child` is
+the content between the header and the footer, and `footer` is `Card.Footer`. The widget lays them
+out as the CSS does: `spacing.12` padding, `spacing.8` between the header, the child and the footer,
+`spacing.16` between the header's items, the texts taking the remaining width and the footer
+aligned to the end (rule 19); the title in `typography.title.sm` and the description in
+`typography.body.md`, applied with `DsTextStyleScope` as in `DsDrawer` (rule 20). The title is not a
+heading, as `Card.Title` is a `<div>`. With parts, the card fills the width its parent gives it, as
+the CSS block card does, so it needs a bounded width, like a `Column` with an `Expanded` child; a
+card with only a `child` is that child plus the padding, as before. The header needs a `title` or a
+`description`: `leading` and `trailing` are placed on their sides, and with neither text React does
+not place them as sides. `tone` colours only the outlined border, so it is ignored with `elevated`
+(rule 12), and it adds no semantics: the content must carry any meaning (WCAG 1.4.1). As an unsized
+CSS `border-box`, the card is its content plus the padding plus the border, so an outlined card is
+two border widths larger than an elevated one around the same content. The elevated card draws no
+border at all, as the Toast card, because a Flutter side of width 0 draws a hairline where CSS
+`border: 0` draws nothing. The content inherits the ambient text style, as on the web, with no
+decoration.
 
 `DsDrawer`, in `drawer/`, mirrors `Drawer.Popup` and the parts inside it: `Drawer.Title` and
 `Drawer.Description`, with the content where `Drawer.Content` sits. `Drawer.Popup` has no own prop; `side` stands for Base
@@ -127,7 +138,7 @@ outside a `Material` has a decoration, or when a file in `lib/src/` uses `Defaul
 | Widget           | Mirrors                                                                     | Own props                                                                                    |
 | ---------------- | --------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
 | `DsButton`       | [`Button`](../react/src/button/Button.ts) of `@ds/react`                    | `variant`, `size`; plus `child`, `onPressed` (null disables it) and `icon`                   |
-| `DsCard`         | [`Card`](../react/src/card/Card.ts) of `@ds/react`                          | `variant`, `tone`; plus `child`                                                              |
+| `DsCard`         | [`Card`](../react/src/card/Card.ts) of `@ds/react`                          | `variant`, `tone`; plus `leading`, `title`, `description`, `trailing`, `child`, `footer`     |
 | `DsCheckboxChip` | [`CheckboxChip`](../react/src/checkbox-chip/CheckboxChip.ts) of `@ds/react` | none; plus `value`, `onChanged` (null disables it) and `child`                               |
 | `DsDrawer`       | [`Drawer.Popup`](../react/src/drawer/Drawer.ts) of `@ds/react`              | none; plus `side`, `title`, `description` and `child`                                        |
 | `DsInput`        | [`Input`](../react/src/input/Input.ts) of `@ds/react`                       | `leadingIcon`; plus `controller`, `hintText`, `onChanged`, `enabled`, `invalid`, `maxLength` |

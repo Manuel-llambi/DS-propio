@@ -49,7 +49,8 @@ A new widget arrives with its use cases in the same PR (rule 5).
 - **One use case per value of each axis** of its React props (rule 3). `DsButton` has
   `variant: primary` … `variant: danger` and `size: sm` … `size: lg`. `DsCard` has
   `variant: outlined`, `variant: elevated`, `tone: neutral` and `tone: success`, and
-  `composed content`, a card holding a title, a line of text, a chip and a button. `DsInput` has no axis: it
+  `parts`, a card with every part: a chip before the title and the description, a line of text
+  after them, a line of content and a ghost button in the footer. `DsInput` has no axis: it
   has `default`, and one use case for each prop or state that changes its look, `leading icon`,
   `disabled` and `invalid`. `DsTextArea` has no axis and no own prop: `default`, `disabled` and
   `invalid`. `DsCheckboxChip` has no axis and no own prop: `unchecked`, `checked` and `disabled`.
@@ -60,7 +61,8 @@ A new widget arrives with its use cases in the same PR (rule 5).
 - **Knobs for every prop.** Each use case starts at its own value and the widget's defaults for the
   rest; the knobs change any of them. `DsButton` has `variant`, `size`, `label`, `disabled` (which
   sets `onPressed` to null) and `leading icon`; `DsCard` has `variant`, `tone` (which changes
-  nothing with `elevated`), `content` and `width`; `DsInput` has `placeholder`, `leading icon`,
+  nothing with `elevated`), `leading`, `title`, `description`, `trailing`, `content`, `footer`
+  (empty or unchecked for none) and `width`; `DsInput` has `placeholder`, `leading icon`,
   `disabled`, `invalid`, `max length` and `width`, because it fills the width it is given; `DsTextArea`
   has the same without `leading icon`. `DsCheckboxChip` has `checked`, `disabled` and `label`; a tap
   toggles it as in an app, until the `checked` knob sets the value again. `DsDrawer` has `side`,

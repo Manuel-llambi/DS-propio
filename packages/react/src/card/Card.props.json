@@ -24,6 +24,46 @@
           "origin": "ds"
         }
       }
+    },
+    "Card.Description": {
+      "props": {
+        "render": {
+          "type": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, {}>",
+          "default": null,
+          "required": false,
+          "origin": "base-ui"
+        }
+      }
+    },
+    "Card.Footer": {
+      "props": {
+        "render": {
+          "type": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, {}>",
+          "default": null,
+          "required": false,
+          "origin": "base-ui"
+        }
+      }
+    },
+    "Card.Header": {
+      "props": {
+        "render": {
+          "type": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, {}>",
+          "default": null,
+          "required": false,
+          "origin": "base-ui"
+        }
+      }
+    },
+    "Card.Title": {
+      "props": {
+        "render": {
+          "type": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, {}>",
+          "default": null,
+          "required": false,
+          "origin": "base-ui"
+        }
+      }
     }
   }
 }

@@ -9,13 +9,19 @@ import 'package:ds_ui/ds_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
+const String _title = 'Title';
+const String _description = 'Description';
+const Key _leadingKey = ValueKey<String>('leading');
+const Key _childKey = ValueKey<String>('child');
+
 class DsCardStyleHarness {
   DsCardStyleHarness._(this._tester);
 
   final WidgetTester _tester;
 
-  /// Pumps a card with a line of text. The card has no state (ADR 0020,
-  /// rule 2), so any state in [states] throws.
+  /// Pumps a card with every part: a leading box, a title, a description, a
+  /// trailing box, a content box and a footer box. The card has no state
+  /// (ADR 0020, rule 2), so any state in [states] throws.
   static Future<DsCardStyleHarness> pump(
     WidgetTester tester, {
     required DsColors colors,
@@ -35,7 +41,12 @@ class DsCardStyleHarness {
             child: DsCard(
               variant: variant,
               tone: tone,
-              child: const Text('Content'),
+              leading: const SizedBox(key: _leadingKey, width: 24, height: 24),
+              title: const Text(_title),
+              description: const Text(_description),
+              trailing: const SizedBox(width: 40, height: 24),
+              footer: const SizedBox(width: 80, height: 32),
+              child: const SizedBox(key: _childKey, height: 16),
             ),
           ),
         ),
@@ -102,30 +113,86 @@ class DsCardStyleHarness {
     ]);
   }
 
-  /// The value the widget rendered for a CSS [property] of a [part]; `root`,
-  /// the only part, is the surface.
+  TextStyle _richTextStyle(Finder of) => _tester
+      .widget<RichText>(
+        find.descendant(of: of, matching: find.byType(RichText)),
+      )
+      .text
+      .style!;
+
+  /// The value the widget rendered for a CSS [property] of a [part]; `root` is
+  /// the surface, `header` the header row, `title` and `description` its texts.
   Object? read(String property, {String part = 'root', String? slot}) {
-    if (part == 'root' && slot == null) {
-      switch (property) {
-        case 'backgroundColor':
-          return _decoration.color;
-        case 'borderColor':
-          return _border.color;
-        case 'borderWidth':
-          return _border.width;
-        case 'borderStyle':
-          return _border.style;
-        case 'borderRadius':
-          return _radius;
-        case 'boxShadow':
-          return _decoration.boxShadow;
-        case 'padding':
-          return _padding;
-      }
+    switch ((part, slot)) {
+      case ('root', null):
+        return _readRoot(property);
+      case ('header', null):
+        return _readHeader(property);
+      case ('title', null):
+        return _readText(find.text(_title), property, part);
+      case ('description', null):
+        return _readText(find.text(_description), property, part);
     }
     throw UnsupportedError(
       'The harness cannot observe $property of $part${slot == null ? '' : '>$slot'}',
     );
+  }
+
+  Object? _readRoot(String property) {
+    switch (property) {
+      case 'backgroundColor':
+        return _decoration.color;
+      case 'borderColor':
+        return _border.color;
+      case 'borderWidth':
+        return _border.width;
+      case 'borderStyle':
+        return _border.style;
+      case 'borderRadius':
+        return _radius;
+      case 'boxShadow':
+        return _decoration.boxShadow;
+      case 'gap':
+        // The space between two children of the card's column: the header
+        // and the content.
+        return _tester.getRect(find.byKey(_childKey)).top -
+            _tester.getRect(find.byKey(DsCard.headerKey)).bottom;
+      case 'padding':
+        return _padding;
+    }
+    throw UnsupportedError('The harness cannot observe $property of root');
+  }
+
+  Object? _readHeader(String property) {
+    switch (property) {
+      case 'columnGap':
+        // The space between the leading item and the texts.
+        return _tester.getRect(find.text(_title)).left -
+            _tester.getRect(find.byKey(_leadingKey)).right;
+      case 'rowGap':
+        // The space between the title and the description, stacked.
+        return _tester.getRect(find.text(_description)).top -
+            _tester.getRect(find.text(_title)).bottom;
+    }
+    throw UnsupportedError('The harness cannot observe $property of header');
+  }
+
+  Object? _readText(Finder text, String property, String part) {
+    final TextStyle style = _richTextStyle(text);
+    switch (property) {
+      case 'color':
+        return style.color;
+      case 'fontFamily':
+        return style.fontFamily;
+      case 'fontSize':
+        return style.fontSize;
+      case 'fontWeight':
+        return style.fontWeight;
+      case 'lineHeight':
+        // One line of text: its laid-out height is the line height.
+        return _tester.getSize(text).height;
+    }
+    throw UnsupportedError('The harness cannot observe $property of $part');
   }
 }
 

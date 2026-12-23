@@ -1,7 +1,8 @@
 // Hand-written. The use cases of DsCard (ADR 0016, rule 3): one per value of
-// each axis of Card.props.json, `variant` and `tone`, and a card with composed
-// content, each with knobs for every prop. With `variant: elevated` the tone
-// knob changes nothing, as in React (ADR 0020, rule 12).
+// each axis of Card.props.json, `variant` and `tone`, and a card with every
+// part (ADR 0020, rule 18), each with knobs for every prop. With
+// `variant: elevated` the tone knob changes nothing, as in React (ADR 0020,
+// rule 12).
 
 import 'package:ds_tokens/ds_tokens.dart';
 import 'package:ds_ui/ds_ui.dart';
@@ -22,21 +23,22 @@ final WidgetbookComponent cardComponent = WidgetbookComponent(
         builder: (context) => _card(context, tone: tone),
       ),
     WidgetbookUseCase(
-      name: 'composed content',
-      builder: (context) => _card(context, composed: true),
+      name: 'parts',
+      builder: (context) => _card(context, parts: true),
     ),
   ],
 );
 
 /// A card whose props are all knobs; the arguments set where the knobs start.
-/// Unset, they start at the widget's own defaults.
+/// Unset, they start at the widget's own defaults. The parts start shown when
+/// [parts] is true; an empty text knob or an unchecked part knob is none.
 Widget _card(
   BuildContext context, {
   DsCardVariant? variant,
   DsCardTone? tone,
-  bool composed = false,
+  bool parts = false,
 }) {
-  const DsCard defaults = DsCard(child: SizedBox());
+  const DsCard defaults = DsCard();
   final KnobsBuilder knobs = context.knobs;
   final DsCardVariant chosenVariant = knobs.object.dropdown<DsCardVariant>(
     label: 'variant',
@@ -50,10 +52,21 @@ Widget _card(
     initialOption: tone ?? defaults.tone,
     labelBuilder: (value) => value.name,
   );
+  final bool leading = knobs.boolean(label: 'leading', initialValue: parts);
+  final String title = knobs.string(
+    label: 'title',
+    initialValue: parts ? 'Morning walk' : '',
+  );
+  final String description = knobs.string(
+    label: 'description',
+    initialValue: parts ? 'Every morning, before work.' : '',
+  );
+  final bool trailing = knobs.boolean(label: 'trailing', initialValue: parts);
   final String text = knobs.string(
     label: 'content',
-    initialValue: composed ? 'Walk for 20 minutes' : 'Card content',
+    initialValue: parts ? 'Day 6 of 10' : 'Card content',
   );
+  final bool footer = knobs.boolean(label: 'footer', initialValue: parts);
   return SizedBox(
     // The card is as wide as its content; the use case gives it a width.
     width: knobs.double.slider(
@@ -65,7 +78,26 @@ Widget _card(
     child: DsCard(
       variant: chosenVariant,
       tone: chosenTone,
-      child: composed ? _Composed(title: text) : _Body(text),
+      // A chip before the texts, as the habit card puts a checkbox there.
+      leading: leading
+          ? DsCheckboxChip(
+              value: true,
+              onChanged: (_) {},
+              child: const Text('Done'),
+            )
+          : null,
+      title: title.isEmpty ? null : Text(title),
+      description: description.isEmpty ? null : Text(description),
+      trailing: trailing ? const _Body('Floor 3') : null,
+      footer: footer
+          ? DsButton(
+              variant: DsButtonVariant.ghost,
+              size: DsButtonSize.sm,
+              onPressed: () {},
+              child: const Text('See history'),
+            )
+          : null,
+      child: text.isEmpty ? null : _Body(text),
     ),
   );
 }
@@ -88,57 +120,6 @@ class _Body extends StatelessWidget {
         fontSize: DsFontSize.f16,
         height: DsLineHeight.l24 / DsFontSize.f16,
       ),
-    );
-  }
-}
-
-/// A title, a line of muted text, a chip and a button, as an app composes a
-/// card from other widgets: the card has no parts of its own (ADR 0020,
-/// rule 3), so the spacing between them is the consumer's.
-class _Composed extends StatelessWidget {
-  const _Composed({required this.title});
-
-  final String title;
-
-  @override
-  Widget build(BuildContext context) {
-    final DsColors colors =
-        Theme.of(context).extension<DsColors>() ?? DsColors.fallback;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      mainAxisSize: MainAxisSize.min,
-      spacing: DsSpacing.s12,
-      children: <Widget>[
-        Text(
-          title,
-          style: TextStyle(
-            color: colors.textDefault,
-            fontFamily: DsFontFamily.sans,
-            fontSize: DsFontSize.f18,
-            fontWeight: DsFontWeight.f700,
-          ),
-        ),
-        Text(
-          'Every morning, before work.',
-          style: TextStyle(
-            color: colors.textMuted,
-            fontFamily: DsFontFamily.sans,
-            fontSize: DsFontSize.f14,
-            height: DsLineHeight.l20 / DsFontSize.f14,
-          ),
-        ),
-        DsCheckboxChip(
-          value: true,
-          onChanged: (_) {},
-          child: const Text('Done today'),
-        ),
-        DsButton(
-          variant: DsButtonVariant.outline,
-          size: DsButtonSize.sm,
-          onPressed: () {},
-          child: const Text('See history'),
-        ),
-      ],
     );
   }
 }

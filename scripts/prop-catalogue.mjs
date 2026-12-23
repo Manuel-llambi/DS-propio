@@ -323,6 +323,15 @@ function scan() {
       const own = readProps(checker, target, exported.name, barrel, exported.name);
       if (own) {
         components[exported.name] = { props: own };
+        // A component that is also the root of its parts (`<Card>` with `Card.Header`, ADR 0020,
+        // rule 3) carries them as static members. Each capitalised member that is a component is
+        // a part; React's own statics (`displayName`, `propTypes`, …) are lower-case.
+        const type = checker.getTypeOfSymbolAtLocation(target, barrel);
+        for (const member of checker.getPropertiesOfType(type)) {
+          const qualified = `${exported.name}.${member.name}`;
+          const props = readProps(checker, member, member.name, barrel, qualified);
+          if (props) components[qualified] = { props };
+        }
         continue;
       }
       // Not callable: a namespace of parts (`Switch.Root`, `Switch.Thumb`) or nothing of ours.
