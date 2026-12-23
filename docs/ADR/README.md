@@ -67,6 +67,8 @@ system start at **0007**.
 | [0020](./0020-card-is-a-generic-surface-with-variant-and-tone-not-a-habit-card.md)                      | `Card` es una superficie genérica propia, con los ejes `variant` y `tone` y las partes `Header`, `Title`, `Description` y `Footer`, sin Base UI debajo; no una `HabitCard` | Draft    |
 | [0021](./0021-typography-roles-are-composite-tokens-aliasing-the-primitives-not-a-text-component.md)    | Los roles tipográficos son tokens compuestos `typography` que nombran combinaciones de primitivos existentes, sin un componente `Text`                                     | Draft    |
 | [0022](./0022-badge-is-a-non-interactive-surface-with-one-appearance-and-an-icon-prop.md)               | `Badge` es un módulo propio no interactivo, con una sola apariencia y una prop `icon`, sin Base UI debajo                                                                  | Draft    |
+| [0023](./0023-the-drawer-grabber-is-a-decorative-part-of-our-own-for-the-bottom-side.md)                | El asa del cajón inferior es una parte propia y decorativa, `Drawer.Grabber`, que el consumidor coloca; no se llama `Handle` y no tiene gesto propio                       | Draft    |
+| [0024](./0024-the-drawer-header-is-a-part-of-our-own-with-a-trailing-slot.md)                           | El encabezado del `Drawer` es una parte propia, `Drawer.Header`: el título y la descripción apilados y un hueco libre a su derecha                                         | Draft    |
 
 <!-- adr-index:end -->
 
