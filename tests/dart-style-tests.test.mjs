@@ -186,6 +186,21 @@ describe('the generated tests', () => {
   });
 });
 
+describe('a widget whose cells read an ancestor part (Drawer)', () => {
+  const DRAWER_MANIFEST = join(
+    REPO_ROOT,
+    `packages/ui_dart/lib/src/drawer/${name}_drawer.contract.json`,
+  );
+  const text = () => generateFor(DRAWER_MANIFEST, { name, symbols }).text;
+  const testOf = (id) => text().split(`testWidgets('${id}'`)[1].split('testWidgets(')[0];
+
+  it('drive a state of the ancestor part as a state of the widget', () => {
+    const grabber = testOf('grabber[withinState=swipe-direction=down]');
+    expect(grabber).toContain("states: const {'swipe-direction=down'},");
+    expect(grabber).toContain("h.read('width', part: 'grabber')");
+  });
+});
+
 describe('a widget whose cells read a child part (Input)', () => {
   const text = () => generateFor(INPUT_MANIFEST, { name, symbols }).text;
   const testOf = (id) => text().split(`testWidgets('${id}'`)[1].split('testWidgets(')[0];

@@ -27,6 +27,8 @@
  *
  * STATES. A widget is driven as one unit, so a state of a child part (`childState`, the CSS
  * `:has(> .input:focus-visible)`) is a state of the widget, and `exceptChildState` is `exceptState`.
+ * So is a state of an ancestor part (`withinState`, the CSS `.popup[data-swipe-direction='down'] >
+ * .grabber`): the ancestor is drawn by the same widget.
  * A cell of a part other than `root` is read with `part:`; `root` is the widget itself. The named
  * states are DRIVABLE_STATES; `checked` is Base UI's `data-checked`, driven through the widget's
  * value. Besides the named states, a state with a value, `<attribute>=<value>` (Base UI's `data-type='success'` on a
@@ -92,6 +94,7 @@ const STATE_KEYS = new Set([
   'exceptState',
   'childState',
   'exceptChildState',
+  'withinState',
   'pointerOnly',
 ]);
 /** The states a harness drives, by their contract names. */
@@ -168,11 +171,15 @@ function keywordLiteral(keyword, prop) {
 }
 
 /**
- * The states a cell needs and the states that switch it off, with the child part's states folded
- * into the widget's (see STATES above). `unsupported` names a condition that cannot be folded.
+ * The states a cell needs and the states that switch it off, with the child part's and the
+ * ancestor part's states folded into the widget's (see STATES above). `unsupported` names a condition that cannot be folded.
  */
 function stateSets(when = {}) {
-  const required = [...(when.state ?? []), ...(when.childState?.state ?? [])];
+  const required = [
+    ...(when.state ?? []),
+    ...(when.childState?.state ?? []),
+    ...(when.withinState ?? []),
+  ];
   const excluded = [...(when.exceptState ?? []), ...(when.exceptChildState?.state ?? [])];
   const unsupported = [];
   if (when.childState?.exceptState) unsupported.push('childState.exceptState');
