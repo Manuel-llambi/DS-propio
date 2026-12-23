@@ -9,7 +9,7 @@ Code is canonical; the Figma file is synced from `main` after each merge.
 - **Tokens** (`@ds/tokens`) build to one stylesheet of CSS custom properties and to a committed Dart
   package, `ds_tokens`.
 - **Flutter** (`ds_ui`) mirrors React components one by one, only when a screen needs them:
-  `DsButton`, `DsCard`, `DsCheckboxChip`, `DsInput`, `DsTextArea` and `DsToast` so far. Their style tests are generated from the
+  `DsBadge`, `DsButton`, `DsCard`, `DsCheckboxChip`, `DsInput`, `DsTextArea` and `DsToast` so far. Their style tests are generated from the
   React style contracts, so a CSS change reaches the widget in the same PR.
 
 Scaffolded from [`weave-ds-template`](https://github.com/cris-achiardi/weave-ds-template), without
