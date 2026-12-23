@@ -17339,6 +17339,22 @@
         "dependsOn": [],
         "note": "Axes are design states and variants. @ds/react has no styling props yet (ADR 0003), so they have no counterpart in the prop catalogue."
       },
+      "Badge": {
+        "codePath": "packages/react/src/badge",
+        "file": {
+          "source": "main",
+          "key": "XsHRYuRuzQOj7FaXZ8KbIc",
+          "name": "Untitled",
+          "url": "https://www.figma.com/design/XsHRYuRuzQOj7FaXZ8KbIc/Untitled"
+        },
+        "componentSetId": "143:636",
+        "componentId": null,
+        "assetType": "component_set",
+        "variantCount": 2,
+        "axes": { "Icon": ["None", "Leading"] },
+        "dependsOn": [],
+        "note": "Not a Base UI re-export and no Base UI component underneath (ADR 0022). Icon is a prop of our own, rendered as data-ds-icon (leading | none). The Leading variant uses icon/map-pin as a stand-in; the app supplies its own icon. The master lives in the section Badge / exploración."
+      },
       "Button": {
         "codePath": "packages/react/src/button",
         "file": {
