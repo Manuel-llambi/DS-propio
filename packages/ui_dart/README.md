@@ -64,6 +64,22 @@ app decides where it is placed and when it goes away, so the contract's `viewpor
 button, and here such a button is one of the `actions`. The card draws no border at all, because a
 Flutter side of width 0 draws a hairline where CSS `border: 0` draws nothing.
 
+`DsCheckbox`, in `checkbox/`, mirrors `Checkbox.Root` and `Checkbox.Indicator`. Its own prop is
+`size` (`md`, `lg`), with React's values and default; it changes only the box, the icon, the border
+width and the radius. `value`, `indeterminate` and `onChanged` stand for Base UI's `checked`,
+`indeterminate` and `onCheckedChange`, and a null `onChanged` disables it, as for
+`DsCheckboxChip`. As in Base UI, `indeterminate` wins over `value`: the box is then neither checked
+nor unchecked, and it is announced as mixed. A tap, or Space or Enter while it has focus, calls
+`onChanged` with the opposite of `value`; ending `indeterminate` is the app's call, as with Base UI.
+The checkbox has no label: on the web the label is the consumer's element, not a part, so the app
+places one beside it and names it, as for Material's `Checkbox`. The icon is drawn only while the
+box is checked or indeterminate, as Base UI mounts `Checkbox.Indicator`: Material's `Icons.check`
+and `Icons.remove`, standing for the Lucide check and minus the stories draw, so the consuming app
+needs `uses-material-design: true`. Hover is a mouse over the box (`MouseRegion`), as
+`@media (hover: hover)` keeps it to pointers that hover. Its style harness reads the icon from a
+checked checkbox pumped beside the one under test when that one draws none. `DsCheckboxChip` draws
+its own box and check, from its own contract; the two are not shared.
+
 `DsCheckboxChip`, in `checkbox_chip/`, mirrors `CheckboxChip` (ADR 0019, rule 8), which has no own
 prop (rule 4): `value` and `onChanged` stand for Base UI's `checked` and `onCheckedChange`, and a
 null `onChanged` disables the chip, as a null `onPressed` disables `DsButton`; `child` is the label,
@@ -160,6 +176,7 @@ outside a `Material` has a decoration, or when a file in `lib/src/` uses `Defaul
 | `DsBadge`        | [`Badge`](../react/src/badge/Badge.ts) of `@ds/react`                       | `icon`; plus `child`                                                                         |
 | `DsButton`       | [`Button`](../react/src/button/Button.ts) of `@ds/react`                    | `variant`, `size`; plus `child`, `onPressed` (null disables it) and `icon`                   |
 | `DsCard`         | [`Card`](../react/src/card/Card.ts) of `@ds/react`                          | `variant`, `tone`; plus `leading`, `title`, `description`, `trailing`, `child`, `footer`     |
+| `DsCheckbox`     | [`Checkbox.Root`](../react/src/checkbox/Checkbox.ts) of `@ds/react`         | `size`; plus `value`, `indeterminate` and `onChanged` (null disables it)                     |
 | `DsCheckboxChip` | [`CheckboxChip`](../react/src/checkbox-chip/CheckboxChip.ts) of `@ds/react` | none; plus `value`, `onChanged` (null disables it) and `child`                               |
 | `DsDrawer`       | [`Drawer.Popup`](../react/src/drawer/Drawer.ts) of `@ds/react`              | none; plus `side`, `title`, `description`, `trailing`, `showGrabber` and `child`             |
 | `DsInput`        | [`Input`](../react/src/input/Input.ts) of `@ds/react`                       | `leadingIcon`; plus `controller`, `hintText`, `onChanged`, `enabled`, `invalid`, `maxLength` |
@@ -183,7 +200,7 @@ module it mirrors (`module`, `component`) and sorting **every** cell of that mod
 `pnpm dart-style-tests` reads the manifests and writes one test file per widget, with one
 `testWidgets` per implemented cell. Each test pumps the widget with the cell's variant and size,
 drives its state (hover with a mouse, pressed with a held press, focus with the keyboard, disabled,
-invalid and checked through the widget's props) through the hand-written harness, and asserts each property
+invalid, checked, unchecked and indeterminate through the widget's props) through the hand-written harness, and asserts each property
 against the token's Dart name; a colour is checked under every theme. A state of a child part
 (`childState`, the CSS `:has()`) is driven as a state of the widget, and a cell of a part other
 than `root` is read with that part's name. So is a state of an ancestor part (`withinState`, the

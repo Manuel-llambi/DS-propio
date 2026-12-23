@@ -30,6 +30,10 @@ const CHECKBOX_CHIP_MANIFEST = join(
   REPO_ROOT,
   `packages/ui_dart/lib/src/checkbox_chip/${name}_checkbox_chip.contract.json`,
 );
+const CHECKBOX_MANIFEST = join(
+  REPO_ROOT,
+  `packages/ui_dart/lib/src/checkbox/${name}_checkbox.contract.json`,
+);
 const CARD_MANIFEST = join(REPO_ROOT, `packages/ui_dart/lib/src/card/${name}_card.contract.json`);
 const BADGE_MANIFEST = join(
   REPO_ROOT,
@@ -414,5 +418,28 @@ describe('a widget with no axis whose icon part has a slot (Badge)', () => {
   it('name the part and the slot of the icon in its reads', () => {
     expect(testOf('icon>icon')).toContain("h.read('width', part: 'icon', slot: 'icon')");
     expect(testOf('icon')).toContain(`h.read('color', part: 'icon')`);
+  });
+});
+
+describe('a widget whose cells read the unchecked and indeterminate states (Checkbox)', () => {
+  const text = () => generateFor(CHECKBOX_MANIFEST, { name, symbols }).text;
+  // A long identity puts the test's name on its own line, so split on the quoted identity.
+  const testOf = (id) => text().split(`'${id}'`)[1].split('testWidgets(')[0];
+
+  it("drive Base UI's unchecked and indeterminate states", () => {
+    expect(testOf('root[state=indeterminate]')).toContain("states: const {'indeterminate'},");
+    expect(
+      testOf('root[exceptState=disabled+indeterminate,pointerOnly,state=hover+unchecked]'),
+    ).toContain("states: const {'hover', 'unchecked'},");
+  });
+
+  it('expect the indeterminate box, not the hover border, when indeterminate is added', () => {
+    const t = testOf('root[exceptState=disabled+indeterminate,pointerOnly,state=hover+unchecked]');
+    expect(t).toContain("states: const {'disabled', 'hover', 'indeterminate', 'unchecked'},");
+    expect(t).toContain("expect(h.read('borderColor'), styleValue(const Color(0x00000000)));");
+  });
+
+  it('read the size axis from Checkbox.Root', () => {
+    expect(testOf('root[size=lg]')).toContain(`size: ${P}CheckboxSize.lg,`);
   });
 });

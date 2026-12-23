@@ -76,6 +76,16 @@ final Map<String, List<_Case>> _cases = <String, List<_Case>>{
       ),
     ),
   ],
+  // DsCheckbox draws no text of its own: the label is the app's, as on the
+  // web. The icon glyph of a checked or indeterminate box is the only text
+  // it renders.
+  'checkbox': <_Case>[
+    _Case('checked', () => DsCheckbox(value: true, onChanged: (_) {})),
+    _Case(
+      'indeterminate',
+      () => DsCheckbox(value: false, indeterminate: true, onChanged: (_) {}),
+    ),
+  ],
   'checkbox_chip': <_Case>[
     _Case(
       'unchecked',

@@ -32,6 +32,7 @@ The app is never published (ADR 0016, rule 7); it runs locally.
 | `lib/badge/`         | The use cases of `DsBadge`                                                              |
 | `lib/button/`        | The use cases of `DsButton`                                                             |
 | `lib/card/`          | The use cases of `DsCard`                                                               |
+| `lib/checkbox/`      | The use cases of `DsCheckbox`                                                           |
 | `lib/checkbox_chip/` | The use cases of `DsCheckboxChip`                                                       |
 | `lib/drawer/`        | The use cases of `DsDrawer`                                                             |
 | `lib/input/`         | The use cases of `DsInput`                                                              |
@@ -55,7 +56,8 @@ A new widget arrives with its use cases in the same PR (rule 5).
   after them, a line of content and a ghost button in the footer. `DsInput` has no axis: it
   has `default`, and one use case for each prop or state that changes its look, `leading icon`,
   `disabled` and `invalid`. `DsTextArea` has no axis and no own prop: `default`, `disabled` and
-  `invalid`. `DsCheckboxChip` has no axis and no own prop: `unchecked`, `checked` and `disabled`.
+  `invalid`. `DsCheckbox` has `size: md` and `size: lg`, and one use case for each state that changes its
+  look, `checked`, `indeterminate` and `disabled`. `DsCheckboxChip` has no axis and no own prop: `unchecked`, `checked` and `disabled`.
   `DsDrawer` has no axis of its own: one use case per value of `side`, which stands for Base UI's
   `data-swipe-direction`, `side: right` and `side: bottom`, each placed against the edge of its side,
   and `trailing`, a bottom drawer with the grabber and a count after the title (ADR 0024).
@@ -67,7 +69,9 @@ A new widget arrives with its use cases in the same PR (rule 5).
   nothing with `elevated`), `leading`, `title`, `description`, `trailing`, `content`, `footer`
   (empty or unchecked for none) and `width`; `DsInput` has `placeholder`, `leading icon`,
   `disabled`, `invalid`, `max length` and `width`, because it fills the width it is given; `DsTextArea`
-  has the same without `leading icon`. `DsCheckboxChip` has `checked`, `disabled` and `label`; a tap
+  has the same without `leading icon`. `DsCheckbox` has `checked`, `indeterminate`,
+  `disabled` and `size`; a tap toggles it and ends `indeterminate`, as an app would, until a knob sets
+  the value again. `DsCheckboxChip` has `checked`, `disabled` and `label`; a tap
   toggles it as in an app, until the `checked` knob sets the value again. `DsDrawer` has `side`,
   `title`, `description` and `trailing` (empty for none), `grabber` (`showGrabber`, which changes
   nothing on the right side) and `content` (an input and a button, or none).

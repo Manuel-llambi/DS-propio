@@ -1,0 +1,24 @@
+{
+  "_doc": "Hand-written. Sorts every cell of Checkbox.style.json for DsCheckbox (ADR 0015, rule 6): implemented cells get a generated test, notApplicable cells a written reason. Cell identities are part, >slot and [conditions], as scripts/dart-style-tests.mjs prints them. `pnpm dart-style-tests:check` fails when a cell is missing here or no longer exists.",
+  "module": "checkbox",
+  "component": "Checkbox",
+  "props": "Checkbox.Root",
+  "implemented": {
+    "root": {
+      "notApplicable": {
+        "margin": "Resets the margin a browser may give the element Base UI renders for the box. A Flutter widget has no margin of its own, so there is nothing to reset and nothing to observe."
+      }
+    },
+    "root[size=lg]": {},
+    "root[state=checked]": {},
+    "root[state=indeterminate]": {},
+    "root[exceptState=disabled+indeterminate,pointerOnly,state=hover+unchecked]": {},
+    "root[exceptState=disabled,pointerOnly,state=checked+hover]": {},
+    "root[exceptState=disabled,pointerOnly,state=hover+indeterminate]": {},
+    "root[state=focus-visible]": {},
+    "root[state=disabled]": {},
+    "indicator>icon": {},
+    "indicator>icon[size=lg]": {}
+  },
+  "notApplicable": {}
+}
