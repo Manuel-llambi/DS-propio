@@ -5,6 +5,7 @@ library;
 export 'src/badge/ds_badge.dart';
 export 'src/button/ds_button.dart';
 export 'src/card/ds_card.dart';
+export 'src/checkbox/ds_checkbox.dart';
 export 'src/checkbox_chip/ds_checkbox_chip.dart';
 export 'src/drawer/ds_drawer.dart';
 export 'src/input/ds_input.dart';

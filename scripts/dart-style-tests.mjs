@@ -30,8 +30,9 @@
  * So is a state of an ancestor part (`withinState`, the CSS `.popup[data-swipe-direction='down'] >
  * .grabber`): the ancestor is drawn by the same widget.
  * A cell of a part other than `root` is read with `part:`; `root` is the widget itself. The named
- * states are DRIVABLE_STATES; `checked` is Base UI's `data-checked`, driven through the widget's
- * value. Besides the named states, a state with a value, `<attribute>=<value>` (Base UI's `data-type='success'` on a
+ * states are DRIVABLE_STATES; `checked`, `unchecked` and `indeterminate` are Base UI's
+ * `data-checked`, `data-unchecked` and `data-indeterminate`, driven through the widget's value and,
+ * for a Checkbox, its `indeterminate`. Besides the named states, a state with a value, `<attribute>=<value>` (Base UI's `data-type='success'` on a
  * Toast is `type=success`), is passed to the harness as written; the harness drives it through the
  * widget's props, and throws on one it does not know.
  *
@@ -104,7 +105,9 @@ const DRIVABLE_STATES = new Set([
   'disabled',
   'focus-visible',
   'hover',
+  'indeterminate',
   'invalid',
+  'unchecked',
 ]);
 /** A state with a value, Base UI's `data-<attribute>='<value>'`: `type=success`. */
 const VALUED_STATE = /^[a-z][a-z-]*=[a-z][a-z0-9-]*$/;
