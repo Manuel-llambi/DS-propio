@@ -74,20 +74,23 @@ prestado un color de texto o crear un token para un adorno.
 
 ## Contrato
 
-| Aspecto                      | Dónde                                                                                                             |
-| ---------------------------- | ----------------------------------------------------------------------------------------------------------------- |
-| La evidencia                 | [`docs/research/0007-drawer-grabber-and-header.md`](../research/0007-drawer-grabber-and-header.md)                |
-| La parte (reglas 1 a 3)      | [`packages/react/src/drawer/Drawer.parts.ts`](../../packages/react/src/drawer/Drawer.parts.ts) (por cambiar)      |
-| Sus estilos (reglas 4 a 6)   | [`packages/react/src/drawer/Drawer.module.css`](../../packages/react/src/drawer/Drawer.module.css) (por cambiar)  |
-| Sus celdas (regla 7)         | `Drawer.style.json`, generado; `pnpm style-contract:check`                                                        |
-| La parte en el catálogo      | `Drawer.props.json`, generado; `pnpm prop-catalogue:check`                                                        |
-| La story                     | [`Drawer.stories.tsx`](../../packages/react/src/drawer/Drawer.stories.tsx): reemplaza el `<span>` a mano          |
-| El widget Flutter (regla 8)  | `packages/ui_dart/lib/src/drawer/` (`ds_drawer.dart`, `ds_drawer.contract.json`); `pnpm dart-style-tests:check`   |
-| La descripción del widget    | [`packages/ui_dart/README.md`](../../packages/ui_dart/README.md) → `DsDrawer` (por corregir: «no token names it») |
-| El caso de uso en Widgetbook | `apps/widgetbook/lib/drawer/`                                                                                     |
+| Aspecto                      | Dónde                                                                                                                                                                                                               |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| La evidencia                 | [`docs/research/0007-drawer-grabber-and-header.md`](../research/0007-drawer-grabber-and-header.md)                                                                                                                  |
+| La parte (reglas 1 a 3)      | [`packages/react/src/drawer/Drawer.parts.ts`](../../packages/react/src/drawer/Drawer.parts.ts) → `Grabber`                                                                                                          |
+| Sus tests (regla 3)          | [`packages/react/src/drawer/Drawer.test.tsx`](../../packages/react/src/drawer/Drawer.test.tsx)                                                                                                                      |
+| Sus estilos (reglas 4 a 6)   | [`packages/react/src/drawer/Drawer.module.css`](../../packages/react/src/drawer/Drawer.module.css) → `.grabber`                                                                                                     |
+| Sus celdas (regla 7)         | [`Drawer.style.json`](../../packages/react/src/drawer/Drawer.style.json), generado; `pnpm style-contract:check`                                                                                                     |
+| La parte en el catálogo      | [`Drawer.props.json`](../../packages/react/src/drawer/Drawer.props.json), generado; `pnpm prop-catalogue:check`                                                                                                     |
+| La story                     | [`Drawer.stories.tsx`](../../packages/react/src/drawer/Drawer.stories.tsx) → `Bottom`, `BottomWithTrailing`                                                                                                         |
+| El widget Flutter (regla 8)  | [`ds_drawer.dart`](../../packages/ui_dart/lib/src/drawer/ds_drawer.dart) (`showGrabber`), [`ds_drawer.contract.json`](../../packages/ui_dart/lib/src/drawer/ds_drawer.contract.json); `pnpm dart-style-tests:check` |
+| Sus tests en Flutter         | [`packages/ui_dart/test/drawer/`](../../packages/ui_dart/test/drawer/)                                                                                                                                              |
+| La descripción del widget    | [`packages/ui_dart/README.md`](../../packages/ui_dart/README.md) → `DsDrawer`                                                                                                                                       |
+| El caso de uso en Widgetbook | [`apps/widgetbook/lib/drawer/drawer_use_cases.dart`](../../apps/widgetbook/lib/drawer/drawer_use_cases.dart)                                                                                                        |
 
-Hoy ninguno de esos archivos tiene la parte: el registro es Draft hasta que exista. Nada comprueba
-que `Drawer.Grabber` sea el primer hijo del popup ni que esté fuera de `Drawer.Content`.
+Nada comprueba que `Drawer.Grabber` sea el primer hijo del popup ni que esté fuera de
+`Drawer.Content`. La celda del asa depende del lado del popup (`withinState`); el generador de tests
+de Dart la conduce como un estado del widget.
 
 ## Consecuencias
 

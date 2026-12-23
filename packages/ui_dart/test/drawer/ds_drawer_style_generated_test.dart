@@ -96,7 +96,42 @@ void main() {
     }
   });
 
+  // Drawer.style.json, the cell at order 5.
+  testWidgets('grabber[withinState=swipe-direction=down]', (tester) async {
+    for (final colors in themes) {
+      final h = await DsDrawerStyleHarness.pump(
+        tester,
+        colors: colors,
+        states: const {'swipe-direction=down'},
+      );
+      expect(
+        h.read('backgroundColor', part: 'grabber'),
+        styleValue(colors.borderStrong),
+      );
+      expect(
+        h.read('borderRadius', part: 'grabber'),
+        styleValue(DsRadius.full),
+      );
+      expect(h.read('height', part: 'grabber'), styleValue(DsSize.s4));
+      expect(h.read('width', part: 'grabber'), styleValue(DsSize.s40));
+      await h.dispose();
+    }
+  });
+
   // Drawer.style.json, the cell at order 6.
+  testWidgets('header', (tester) async {
+    {
+      final h = await DsDrawerStyleHarness.pump(
+        tester,
+        colors: DsColors.fallback,
+      );
+      expect(h.read('columnGap', part: 'header'), styleValue(DsSpacing.s16));
+      expect(h.read('rowGap', part: 'header'), styleValue(DsSpacing.s4));
+      await h.dispose();
+    }
+  });
+
+  // Drawer.style.json, the cell at order 8.
   testWidgets('title', (tester) async {
     for (final colors in themes) {
       final h = await DsDrawerStyleHarness.pump(tester, colors: colors);
@@ -111,7 +146,7 @@ void main() {
     }
   });
 
-  // Drawer.style.json, the cell at order 7.
+  // Drawer.style.json, the cell at order 9.
   testWidgets('description', (tester) async {
     for (final colors in themes) {
       final h = await DsDrawerStyleHarness.pump(tester, colors: colors);

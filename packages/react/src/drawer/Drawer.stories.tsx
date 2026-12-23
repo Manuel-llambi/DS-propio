@@ -8,14 +8,9 @@ import { Drawer } from './Drawer';
 const meta: Meta = { title: 'Components/Drawer' };
 export default meta;
 
-// The header, the fields and the bottom sheet's handle are drawn in Figma but are not Base UI parts,
-// so this story lays them out with tokens.
-const header: CSSProperties = { display: 'flex', justifyContent: 'space-between' };
-const text: CSSProperties = {
-  display: 'flex',
-  flexDirection: 'column',
-  gap: 'var(--ds-spacing-4)',
-};
+// The grabber and the header are parts of our own, `Drawer.Grabber` (ADR 0023) and
+// `Drawer.Header` (ADR 0024). The fields are drawn in Figma but are no part of the module, so this
+// story lays them out with tokens.
 const field: CSSProperties = {
   display: 'flex',
   flexDirection: 'column',
@@ -27,11 +22,12 @@ const label: CSSProperties = {
   fontWeight: 'var(--ds-font-weight-500)',
   lineHeight: 'var(--ds-line-height-20)',
 };
-const handle: CSSProperties = {
-  width: 40,
-  height: 4,
-  borderRadius: 'var(--ds-radius-full)',
-  background: 'var(--ds-color-border-strong)',
+// The header gives what follows the texts no typography (ADR 0024, rule 3): the consumer sets it.
+const count: CSSProperties = {
+  color: 'var(--ds-color-text-muted)',
+  fontSize: 'var(--ds-font-size-14)',
+  fontWeight: 'var(--ds-font-weight-400)',
+  lineHeight: 'var(--ds-line-height-20)',
 };
 
 function Fields() {
@@ -57,15 +53,13 @@ export const Right: StoryObj = {
         <Drawer.Backdrop />
         <Drawer.Viewport>
           <Drawer.Popup>
-            <div style={header}>
-              <div style={text}>
-                <Drawer.Title>Edit details</Drawer.Title>
-                <Drawer.Description>Changes save when you close.</Drawer.Description>
-              </div>
+            <Drawer.Header>
+              <Drawer.Title>Edit details</Drawer.Title>
+              <Drawer.Description>Changes save when you close.</Drawer.Description>
               <Drawer.Close render={<Button variant="ghost" size="sm" />} aria-label="Close">
                 <XIcon aria-hidden />
               </Drawer.Close>
-            </div>
+            </Drawer.Header>
             <Fields />
           </Drawer.Popup>
         </Drawer.Viewport>
@@ -82,12 +76,36 @@ export const Bottom: StoryObj = {
         <Drawer.Backdrop />
         <Drawer.Viewport>
           <Drawer.Popup>
-            <span style={handle} aria-hidden />
-            <div style={text}>
+            <Drawer.Grabber />
+            <Drawer.Header>
               <Drawer.Title>Share file</Drawer.Title>
               <Drawer.Description>Anyone with the link can view.</Drawer.Description>
-            </div>
+            </Drawer.Header>
             <Fields />
+          </Drawer.Popup>
+        </Drawer.Viewport>
+      </Drawer.Portal>
+    </Drawer.Root>
+  ),
+};
+
+// What follows the texts in the header sits at the end, centred on them (ADR 0024).
+export const BottomWithTrailing: StoryObj = {
+  render: () => (
+    <Drawer.Root swipeDirection="down">
+      <Drawer.Trigger render={<Button variant="outline" />}>See my buildings</Drawer.Trigger>
+      <Drawer.Portal>
+        <Drawer.Backdrop />
+        <Drawer.Viewport>
+          <Drawer.Popup>
+            <Drawer.Grabber />
+            <Drawer.Header>
+              <Drawer.Title>See my buildings</Drawer.Title>
+              <span style={count}>1 building</span>
+            </Drawer.Header>
+            <Drawer.Content>
+              <Drawer.Description>Atlas, 12 floors, owned by Jordan Diaz.</Drawer.Description>
+            </Drawer.Content>
           </Drawer.Popup>
         </Drawer.Viewport>
       </Drawer.Portal>

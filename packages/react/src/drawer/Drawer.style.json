@@ -70,16 +70,36 @@
       }
     },
     {
+      "part": "grabber",
+      "within": "popup",
+      "when": { "withinState": ["swipe-direction=down"] },
+      "order": 5,
+      "specificity": [0, 3, 0],
+      "props": {
+        "backgroundColor": { "token": "color.border.strong" },
+        "borderRadius": { "token": "radius.full" },
+        "height": { "token": "size.4" },
+        "width": { "token": "size.40" }
+      }
+    },
+    {
+      "part": "header",
+      "when": {},
+      "order": 6,
+      "specificity": [0, 1, 0],
+      "props": { "columnGap": { "token": "spacing.16" }, "rowGap": { "token": "spacing.4" } }
+    },
+    {
       "part": "content",
       "when": {},
-      "order": 5,
+      "order": 7,
       "specificity": [0, 1, 0],
       "props": { "gap": { "token": "spacing.16" } }
     },
     {
       "part": "title",
       "when": {},
-      "order": 6,
+      "order": 8,
       "specificity": [0, 1, 0],
       "props": {
         "color": { "token": "color.text.default" },
@@ -92,7 +112,7 @@
     {
       "part": "description",
       "when": {},
-      "order": 7,
+      "order": 9,
       "specificity": [0, 1, 0],
       "props": {
         "color": { "token": "color.text.muted" },

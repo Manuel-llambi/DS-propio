@@ -7,7 +7,11 @@
  * `'right'`, Bottom is `'down'` (Base UI's default). No prop of our own. `'left'` and `'up'` are not
  * drawn, so they are not styled. The side drawer's width is `panel-width.xs`, added for it (approved
  * by the owner 2026-12-04). The backdrop and the stacking order are not drawn; they read the tokens
- * named for them, as Dialog does. The header and the bottom sheet's handle are not Base UI parts.
+ * named for them, as Dialog does.
+ *
+ * Two parts are our own, because Base UI has neither: `.grabber`, the bar at the top of the bottom
+ * drawer (ADR 0023), and `.header`, the row of the title, the description and what follows them
+ * (ADR 0024). Their values are existing tokens; none was created for them.
  */
 
 .backdrop {
@@ -60,7 +64,7 @@
   transform: translateX(var(--drawer-swipe-movement-x, 0));
 }
 
-/* Side=Bottom: full width against the bottom edge, rounded on top, the handle centred above. */
+/* Side=Bottom: full width against the bottom edge, rounded on top, the grabber centred above. */
 .popup[data-swipe-direction='down'] {
   width: 100%;
   align-items: center;
@@ -71,6 +75,86 @@
 }
 
 .popup[data-swipe-direction='down'] > :not(:first-child) {
+  align-self: stretch;
+}
+
+/* ── Grabber ──────────────────────────────────────────────────────────────── */
+
+/*
+ * ADR 0023: decorative, drawn only on the bottom side, as the popup's first child, which the popup
+ * centres (rules 2 and 4). Its space is the popup's: the `spacing.12` top padding above it and the
+ * popup's `spacing.16` gap below it; the part adds no margin (rule 6). The colour is
+ * `color.border.strong`, 2.17:1 on `surface.overlay` in light, accepted for a decorative part.
+ */
+.popup[data-swipe-direction='down'] > .grabber {
+  flex-shrink: 0;
+  width: var(--ds-size-40);
+  height: var(--ds-size-4);
+  border-radius: var(--ds-radius-full);
+  background-color: var(--ds-color-border-strong);
+}
+
+/* On any other side it is not drawn and takes no space, not even the popup's gap (rule 4). */
+.popup:not([data-swipe-direction='down']) > .grabber {
+  display: none;
+}
+
+/* ── Header ───────────────────────────────────────────────────────────────── */
+
+/*
+ * ADR 0024: a grid, so the title and the description share one column, stacked, with whatever
+ * follows them in a second column at the end, with no wrapper around the texts (rule 2). The same
+ * criterion as Card.Header, without its leading column (rule 4); the two share no code (rule 9).
+ *
+ * - The texts go to the first column, which takes the remaining width; the title above the
+ *   description, `spacing.4` apart (rule 6).
+ * - An item after the texts is a child that follows a text and is not one. It goes to the second
+ *   column, `spacing.16` from the texts, centred on both text rows (rule 6). The second column
+ *   exists only when such an item does, so a header with only texts is the texts alone (rule 5).
+ * - The trailing item spans the two text rows only when both texts are there: with one of them,
+ *   there is one row, and no empty row adds a stray `spacing.4`.
+ * - One trailing item. A second one goes below the first; to put several side by side, wrap them in
+ *   one element.
+ */
+.header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: var(--ds-spacing-4) var(--ds-spacing-16);
+}
+
+.header:has(> :is(.title, .description) ~ :not(.title, .description)) {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+
+.header > :is(.title, .description) {
+  grid-column: 1;
+}
+
+/*
+ * Rows are explicit, as in Card.Header: auto-placement would put an item locked to column 2 on the
+ * cursor's row, the description's, and span it into an empty third row.
+ */
+.header > :is(.title, .description) ~ :not(.title, .description) {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.header:has(> .title):has(> .description) > .title {
+  grid-row: 1;
+}
+
+.header:has(> .title):has(> .description) > .description {
+  grid-row: 2;
+}
+
+.header:has(> .title):has(> .description) > :is(.title, .description) ~ :not(.title, .description) {
+  grid-row: 1 / span 2;
+}
+
+/* On the bottom side the popup centres its first child, the grabber's place; the header stretches
+   even when there is no grabber, so its trailing item sits at the end. */
+.popup[data-swipe-direction='down'] > .header {
   align-self: stretch;
 }
 

@@ -6,7 +6,7 @@
     "@base-ui/react": "1.9.0",
     "typescript": "5.9.3"
   },
-  "counts": { "modules": 46, "components": 283, "distinctProps": 159, "propRows": 1639 },
+  "counts": { "modules": 46, "components": 285, "distinctProps": 159, "propRows": 1641 },
   "modules": {
     "accordion": {
       "file": "packages/react/src/accordion/Accordion.props.json",
@@ -168,6 +168,8 @@
         "Drawer.Close",
         "Drawer.Content",
         "Drawer.Description",
+        "Drawer.Grabber",
+        "Drawer.Header",
         "Drawer.Indent",
         "Drawer.IndentBackground",
         "Drawer.Popup",
@@ -1589,6 +1591,8 @@
       "Drawer.Close",
       "Drawer.Content",
       "Drawer.Description",
+      "Drawer.Grabber",
+      "Drawer.Header",
       "Drawer.Indent",
       "Drawer.IndentBackground",
       "Drawer.Popup",
