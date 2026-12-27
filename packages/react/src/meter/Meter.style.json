@@ -50,28 +50,11 @@
       "when": {},
       "order": 4,
       "specificity": [0, 1, 0],
-      "props": { "borderRadius": { "token": "radius.full" }, "height": { "literal": "100%" } }
-    },
-    {
-      "part": "indicator",
-      "when": { "level": "low" },
-      "order": 5,
-      "specificity": [0, 3, 0],
-      "props": { "backgroundColor": { "token": "color.success.default" } }
-    },
-    {
-      "part": "indicator",
-      "when": { "level": "medium" },
-      "order": 6,
-      "specificity": [0, 3, 0],
-      "props": { "backgroundColor": { "token": "color.warning.default" } }
-    },
-    {
-      "part": "indicator",
-      "when": { "level": "high" },
-      "order": 7,
-      "specificity": [0, 3, 0],
-      "props": { "backgroundColor": { "token": "color.danger.default" } }
+      "props": {
+        "backgroundColor": { "token": "color.brand.default" },
+        "borderRadius": { "token": "radius.full" },
+        "height": { "literal": "100%" }
+      }
     }
   ]
 }

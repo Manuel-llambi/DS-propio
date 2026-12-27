@@ -73,12 +73,6 @@
           "required": false,
           "origin": "base-ui"
         },
-        "level": {
-          "type": "\"low\" | \"medium\" | \"high\"",
-          "default": "'low'",
-          "required": false,
-          "origin": "ds"
-        },
         "locale": {
           "type": "LocalesArgument",
           "default": null,

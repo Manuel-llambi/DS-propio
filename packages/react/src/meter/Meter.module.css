@@ -1,11 +1,11 @@
 /*
- * Meter — the Figma component set `Meter` (7:7956): axis Level (Low, Medium, High).
+ * Meter — the Figma component set `Meter` (7:7956).
  * Every value is the token bound to that property in Figma, mapped through .figma/maps/tokens.json.
  * Token references and structure only (ADR 0009, rule 7).
  *
- * Level is a prop of our own on Root, `level`, which arrives as `data-ds-level` and is always set
- * (ADR 0011 pattern; approved by the owner 2026-12-04, Figma report 24:2080): Base UI's Meter writes
- * no data attribute and takes only a number. The track's height is `size.8`, added for it.
+ * The indicator is always `color.brand.default`, whatever the value. The `level` prop (low, medium,
+ * high), approved on 2026-12-04, was removed by the owner on 2026-12-27; Figma's `Level` axis is
+ * pending removal in the Figma sync after the merge. The track's height is `size.8`, added for it.
  *
  * Figma lays the label and the value in a row above the track; that row is not a Base UI part, so the
  * root is a grid: label at the start, value at the end, track across both.
@@ -46,18 +46,5 @@
 .indicator {
   height: 100%;
   border-radius: var(--ds-radius-full);
-}
-
-/* ── Levels ────────────────────────────────────────────────────────────────── */
-
-.root[data-ds-level='low'] .indicator {
-  background-color: var(--ds-color-success-default);
-}
-
-.root[data-ds-level='medium'] .indicator {
-  background-color: var(--ds-color-warning-default);
-}
-
-.root[data-ds-level='high'] .indicator {
-  background-color: var(--ds-color-danger-default);
+  background-color: var(--ds-color-brand-default);
 }

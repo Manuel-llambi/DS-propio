@@ -249,7 +249,6 @@ set the pattern.
 | `CheckboxGroup`                                     | `orientation` | `'vertical' \| 'horizontal'` (`CheckboxGroupOrientation`) | `'vertical'` | `data-ds-orientation`, always set                                | `Orientation` (`Vertical`, `Horizontal`)                                             | By the owner, 2026-12-04 |
 | `Menu.Item` (and `ContextMenu.Item`, the same part) | `variant`     | `'default' \| 'danger'` (`MenuItemVariant`)               | `'default'`  | `data-ds-variant`, always set                                    | `Type` (`Danger`; every other action type is `'default'`)                            | By the owner, 2026-12-04 |
 | `Dialog.Popup`                                      | `size`        | `'sm' \| 'md'` (`DialogPopupSize`)                        | `'md'`       | `data-ds-size`, always set                                       | `Size` (`sm`, `md`); widths are the `panel-width` tokens                             | By the owner, 2026-12-04 |
-| `Meter.Root`                                        | `level`       | `'low' \| 'medium' \| 'high'` (`MeterLevel`)              | `'low'`      | `data-ds-level`, always set                                      | `Level` (`Low`, `Medium`, `High`)                                                    | By the owner, 2026-12-04 |
 | `Toggle`                                            | `layout`      | `'icon' \| 'label'` (`ToggleLayout`)                      | `'icon'`     | `data-ds-layout`, always set                                     | `State` (`With label`; every other state is `'icon'`)                                | By the owner, 2026-12-06 |
 | `RadioGroup`                                        | `orientation` | `'vertical' \| 'horizontal'` (`RadioGroupOrientation`)    | `'vertical'` | `data-ds-orientation`, always set                                | `Orientation` (`Vertical`, `Horizontal`)                                             | By the owner, 2026-12-06 |
 | `Toast.Root`                                        | `appearance`  | `'default' \| 'card'` (`ToastRootAppearance`)             | `'default'`  | `data-ds-appearance`, always set                                 | `Appearance` (`Default`, `Card`), in the exploration `Toast / exploración` (74:2298) | By the owner, 2026-12-10 |
@@ -263,6 +262,10 @@ set the pattern.
 (`radius.4` → `radius.12`); colours, focus, hover, disabled and the checked and indeterminate fills
 are the same at both sizes. `CheckboxChip` composes Base UI's `Checkbox.Root`, not ours, so it does
 not take `size`.
+
+`Meter.Root` took a `level` prop (`'low' | 'medium' | 'high'`, approved 2026-12-04) until the owner
+removed it on 2026-12-27: the indicator is always `color.brand.default`, whatever the value. Figma's
+`Level` axis on `Meter` (7:7956) is removed in the Figma sync after the merge.
 
 `leadingIcon` and `Badge`'s `icon` are decorative: the component wraps each in `aria-hidden`, so it
 carries no meaning a screen reader would miss. Icons come from `lucide-react`
