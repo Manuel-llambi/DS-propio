@@ -1,8 +1,11 @@
-// Hand-written. The use cases of DsCard (ADR 0016, rule 3): one per value of
-// each axis of Card.props.json, `variant` and `tone`, and a card with every
-// part (ADR 0020, rule 18), each with knobs for every prop. With
-// `variant: elevated` the tone knob changes nothing, as in React (ADR 0020,
-// rule 12).
+// Hand-written. The use cases of DsCard: the same three variants as the Figma
+// component set (`.figma/maps/components.json` → Card) and the stories of
+// @ds/react, every part shown. They cover each value of each axis of
+// Card.props.json, `variant` and `tone` (ADR 0016, rule 3), each with knobs
+// for every prop. Tone is ignored with `variant: elevated`, so there is no
+// elevated/success use case (ADR 0020, rule 12). The leading checkbox, the
+// trailing badge, the content and the footer button mirror the Figma
+// instance-swap defaults; they are examples, not part of the widget's API.
 
 import 'package:ds_tokens/ds_tokens.dart';
 import 'package:ds_ui/ds_ui.dart';
@@ -12,32 +15,33 @@ import 'package:widgetbook/widgetbook.dart';
 final WidgetbookComponent cardComponent = WidgetbookComponent(
   name: 'DsCard',
   useCases: <WidgetbookUseCase>[
-    for (final DsCardVariant variant in DsCardVariant.values)
-      WidgetbookUseCase(
-        name: 'variant: ${variant.name}',
-        builder: (context) => _card(context, variant: variant),
-      ),
-    for (final DsCardTone tone in DsCardTone.values)
-      WidgetbookUseCase(
-        name: 'tone: ${tone.name}',
-        builder: (context) => _card(context, tone: tone),
-      ),
     WidgetbookUseCase(
-      name: 'parts',
-      builder: (context) => _card(context, parts: true),
+      name: 'outlined',
+      builder: (context) => _card(
+        context,
+        variant: DsCardVariant.outlined,
+        tone: DsCardTone.neutral,
+      ),
+    ),
+    WidgetbookUseCase(
+      name: 'outlined success',
+      builder: (context) => _card(
+        context,
+        variant: DsCardVariant.outlined,
+        tone: DsCardTone.success,
+      ),
+    ),
+    WidgetbookUseCase(
+      name: 'elevated',
+      builder: (context) => _card(context, variant: DsCardVariant.elevated),
     ),
   ],
 );
 
 /// A card whose props are all knobs; the arguments set where the knobs start.
-/// Unset, they start at the widget's own defaults. The parts start shown when
-/// [parts] is true; an empty text knob or an unchecked part knob is none.
-Widget _card(
-  BuildContext context, {
-  DsCardVariant? variant,
-  DsCardTone? tone,
-  bool parts = false,
-}) {
+/// Unset, they start at the widget's own defaults. Every part starts shown; an
+/// empty text knob or an unchecked part knob is none.
+Widget _card(BuildContext context, {DsCardVariant? variant, DsCardTone? tone}) {
   const DsCard defaults = DsCard();
   final KnobsBuilder knobs = context.knobs;
   final DsCardVariant chosenVariant = knobs.object.dropdown<DsCardVariant>(
@@ -52,21 +56,18 @@ Widget _card(
     initialOption: tone ?? defaults.tone,
     labelBuilder: (value) => value.name,
   );
-  final bool leading = knobs.boolean(label: 'leading', initialValue: parts);
-  final String title = knobs.string(
-    label: 'title',
-    initialValue: parts ? 'Morning walk' : '',
-  );
+  final bool leading = knobs.boolean(label: 'leading', initialValue: true);
+  final String title = knobs.string(label: 'title', initialValue: 'Card title');
   final String description = knobs.string(
     label: 'description',
-    initialValue: parts ? 'Every morning, before work.' : '',
+    initialValue: 'Card description',
   );
-  final bool trailing = knobs.boolean(label: 'trailing', initialValue: parts);
+  final bool trailing = knobs.boolean(label: 'trailing', initialValue: true);
   final String text = knobs.string(
     label: 'content',
-    initialValue: parts ? 'Day 6 of 10' : 'Card content',
+    initialValue: 'Consumer content',
   );
-  final bool footer = knobs.boolean(label: 'footer', initialValue: parts);
+  final bool footer = knobs.boolean(label: 'footer', initialValue: true);
   return SizedBox(
     // The card is as wide as its content; the use case gives it a width.
     width: knobs.double.slider(
@@ -78,23 +79,18 @@ Widget _card(
     child: DsCard(
       variant: chosenVariant,
       tone: chosenTone,
-      // A chip before the texts, as the habit card puts a checkbox there.
       leading: leading
-          ? DsCheckboxChip(
-              value: true,
-              onChanged: (_) {},
-              child: const Text('Done'),
-            )
+          ? DsCheckbox(value: false, onChanged: (_) {}, size: DsCheckboxSize.lg)
           : null,
       title: title.isEmpty ? null : Text(title),
       description: description.isEmpty ? null : Text(description),
-      trailing: trailing ? const _Body('Floor 3') : null,
+      trailing: trailing ? const DsBadge(child: Text('Badge')) : null,
       footer: footer
           ? DsButton(
               variant: DsButtonVariant.ghost,
               size: DsButtonSize.sm,
               onPressed: () {},
-              child: const Text('See history'),
+              child: const Text('Action'),
             )
           : null,
       child: text.isEmpty ? null : _Body(text),
