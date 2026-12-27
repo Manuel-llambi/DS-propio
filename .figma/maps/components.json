@@ -334,17 +334,14 @@
       "source": "main",
       "codePath": "packages/react/src/meter",
       "pageId": "6:3388",
-      "componentSetId": "7:7956",
-      "componentId": null,
+      "componentSetId": null,
+      "componentId": "7:7940",
       "componentKey": null,
-      "assetType": "component_set",
-      "variantCount": 3,
-      "axes": {
-        "Level": ["Low", "Medium", "High"]
-      },
+      "assetType": "component",
+      "variantCount": null,
       "dependsOn": [],
-      "note": "Axes are design states and variants. @ds/react has no styling props yet (ADR 0003), so they have no counterpart in the prop catalogue.",
-      "generatedAt": "2026-12-02"
+      "note": "A single component, no variants. The Level axis was removed on 2026-12-27 with the level prop (PR #69); the indicator is always color/brand/default.",
+      "generatedAt": "2026-12-27"
     },
     "NavigationMenu": {
       "source": "main",
