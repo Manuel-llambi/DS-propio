@@ -143,6 +143,12 @@ final Map<String, List<_Case>> _cases = <String, List<_Case>>{
       needsMaterial: true,
     ),
   ],
+  'meter': <_Case>[
+    _Case(
+      'label and value',
+      () => const DsMeter(value: 68, label: Text('Storage'), showValue: true),
+    ),
+  ],
   'text_area': <_Case>[
     _Case(
       'hint',

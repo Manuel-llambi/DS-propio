@@ -36,6 +36,7 @@ The app is never published (ADR 0016, rule 7); it runs locally.
 | `lib/checkbox_chip/` | The use cases of `DsCheckboxChip`                                                       |
 | `lib/drawer/`        | The use cases of `DsDrawer`                                                             |
 | `lib/input/`         | The use cases of `DsInput`                                                              |
+| `lib/meter/`         | The use cases of `DsMeter`                                                              |
 | `lib/text_area/`     | The use cases of `DsTextArea`                                                           |
 | `lib/toast/`         | The use cases of `DsToast`                                                              |
 | `web/`               | The web entry `flutter create --platforms=web` wrote; the only platform the app targets |
@@ -61,6 +62,7 @@ A new widget arrives with its use cases in the same PR (rule 5).
   `DsDrawer` has no axis of its own: one use case per value of `side`, which stands for Base UI's
   `data-swipe-direction`, `side: right` and `side: bottom`, each placed against the edge of its side,
   and `trailing`, a bottom drawer with the grabber and a count after the title (ADR 0024).
+  `DsMeter` has no axis and no own prop: `default`, starting at 32.
   `DsToast` has `appearance: default` and `appearance: card`, and `plot selection`, the
   neutral card with two buttons that the app's plot screen shows.
 - **Knobs for every prop.** Each use case starts at its own value and the widget's defaults for the
@@ -74,7 +76,9 @@ A new widget arrives with its use cases in the same PR (rule 5).
   the value again. `DsCheckboxChip` has `checked`, `disabled` and `label`; a tap
   toggles it as in an app, until the `checked` knob sets the value again. `DsDrawer` has `side`,
   `title`, `description` and `trailing` (empty for none), `grabber` (`showGrabber`, which changes
-  nothing on the right side) and `content` (an input and a button, or none).
+  nothing on the right side) and `content` (an input and a button, or none). `DsMeter` has `value`,
+  `label` and `valueText` (empty for none), `showValue` and `width`, because it fills the
+  width it is given.
   `DsToast` has
   `appearance`, `type`, `title`, `description` (empty for none), `icon`, `actions` (one button in
   the default appearance, two in the card) and `width`.

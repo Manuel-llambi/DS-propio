@@ -1,5 +1,5 @@
 // Rendered to static markup with react-dom/server, so no DOM environment is needed. What is checked
-// is what Meter.Root writes onto the element: the level attribute and the merged class.
+// is what Meter.Root writes onto the element: the merged class, and no attribute of our own.
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import { Meter } from './Meter';
@@ -16,16 +16,8 @@ function attributesOf(markup: string): Record<string, string> {
 const render = (element: React.ReactElement) => attributesOf(renderToStaticMarkup(element));
 
 describe('Meter.Root', () => {
-  it('sets the level attribute to its default', () => {
-    expect(render(<Meter.Root value={10} />)['data-ds-level']).toBe('low');
-  });
-
-  it('sets the level attribute to the value passed', () => {
-    expect(render(<Meter.Root value={90} level="high" />)['data-ds-level']).toBe('high');
-  });
-
-  it('does not forward level as an attribute of its own', () => {
-    expect(render(<Meter.Root value={50} level="medium" />)).not.toHaveProperty('level');
+  it('writes no level attribute: the indicator colour does not depend on the value', () => {
+    expect(render(<Meter.Root value={90} />)).not.toHaveProperty('data-ds-level');
   });
 
   it('places a string className after ours', () => {

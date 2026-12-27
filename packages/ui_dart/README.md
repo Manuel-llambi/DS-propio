@@ -157,6 +157,24 @@ child the widget draws but the grabber stretches, as the CSS stretches every chi
 drawer but the first. `Drawer.Content`'s gap is `notApplicable` too: it spaces the content's own children, and the widget
 takes the content as one `child`, so content with several children lays them out itself.
 
+`DsMeter`, in `meter/`, mirrors `Meter.Root` and the parts inside it: `Meter.Label`, `Meter.Value`,
+`Meter.Track` and `Meter.Indicator`. Like `Meter.Root`, it has no own prop: the indicator is always
+`color.brand.default`, whatever the value (the owner removed `level` on 2026-12-27). `value`, `min` and `max` are Base UI's, with its defaults (0 and 100): the indicator
+fills the share of the track the value takes, clamped to the range, from the inline start. `label`
+is `Meter.Label`'s children, and `showValue` (false by default) stands for placing `Meter.Value`, as
+`showGrabber` stands for `Drawer.Grabber`; the row above the track is drawn only with one of them, as
+the CSS grid places no row for parts that are not there, and the value stays at the end without a
+label. `valueText` stands for Base UI's formatted value (`format`, `getAriaValueText`): the text the
+value part draws and the meter announces. Without it, the widget writes the clamped share rounded to
+a whole percent (`32%`), which is what Base UI's default `Intl` percent format gives in English;
+Flutter has no `Intl` here, so other locales are not formatted as the web formats them; the owner
+chose this fixed format over adding `intl` as a dependency. The meter is
+one semantics node named by the label, with the value and the range (`minValue`, `maxValue`), and
+the value part is excluded, as `aria-hidden` on the web. Flutter has no `meter` role, and the widget
+sets none, by the owner's choice: `progressBar` is a different ARIA role. The indicator's `height: 100%` is checked by the
+hand-written test, not a generated one: a percentage has no Dart literal to compare with. As the CSS
+grid, the meter fills the width its parent gives it, so it needs a bounded width.
+
 ## Text style: never an inherited decoration
 
 Every widget applies the style of its text with `DsTextStyleScope` (`lib/src/ds_text_style_scope.dart`,
@@ -180,6 +198,7 @@ outside a `Material` has a decoration, or when a file in `lib/src/` uses `Defaul
 | `DsCheckboxChip` | [`CheckboxChip`](../react/src/checkbox-chip/CheckboxChip.ts) of `@ds/react` | none; plus `value`, `onChanged` (null disables it) and `child`                               |
 | `DsDrawer`       | [`Drawer.Popup`](../react/src/drawer/Drawer.ts) of `@ds/react`              | none; plus `side`, `title`, `description`, `trailing`, `showGrabber` and `child`             |
 | `DsInput`        | [`Input`](../react/src/input/Input.ts) of `@ds/react`                       | `leadingIcon`; plus `controller`, `hintText`, `onChanged`, `enabled`, `invalid`, `maxLength` |
+| `DsMeter`        | [`Meter.Root`](../react/src/meter/Meter.ts) of `@ds/react`                  | none; plus `value`, `min`, `max`, `label`, `showValue` and `valueText`                       |
 | `DsTextArea`     | [`TextArea`](../react/src/text-area/TextArea.ts) of `@ds/react`             | none; plus `controller`, `hintText`, `onChanged`, `enabled`, `invalid`, `maxLength`          |
 | `DsToast`        | [`Toast.Root`](../react/src/toast/Toast.ts) of `@ds/react`                  | `appearance`; plus `type`, `icon`, `title`, `description`, `actions`                         |
 
