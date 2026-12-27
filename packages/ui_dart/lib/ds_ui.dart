@@ -9,5 +9,6 @@ export 'src/checkbox/ds_checkbox.dart';
 export 'src/checkbox_chip/ds_checkbox_chip.dart';
 export 'src/drawer/ds_drawer.dart';
 export 'src/input/ds_input.dart';
+export 'src/meter/ds_meter.dart';
 export 'src/text_area/ds_text_area.dart';
 export 'src/toast/ds_toast.dart';
